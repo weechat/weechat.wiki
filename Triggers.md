@@ -38,3 +38,8 @@ customise QUIT message:
 customise NICK message:
 
     /trigger add irc_nick modifier 2000|weechat_print "${tg_tags} =~ ,irc_nick," "/.*irc_nick1_([^,]*),irc_nick2_([^,]*).*/You are now known as $2, formerly known as $1/tg_tags /.*/${tg_prefix}\t${tg_tags}"
+
+
+block query from nick "FlashCode". Channel has to be the name of message receiver (own nick!). In example the own nick is "nils_2":
+
+    /trigger add block_query_FlashCode modifier "irc_in_privmsg" "${tg_modifier_data} == freenode && ${nick} == FlashCode && ${channel} == nils_2" "/.*//" ""
