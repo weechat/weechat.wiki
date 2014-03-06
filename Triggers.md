@@ -43,3 +43,12 @@ customise NICK message:
 block query from nick "FlashCode". Channel has to be the name of message receiver (own nick!). In example the own nick is "nils_2":
 
     /trigger add block_query_FlashCode modifier "irc_in_privmsg" "${tg_modifier_data} == freenode && ${nick} == FlashCode && ${channel} == nils_2" "/.*//" ""
+
+### Set and unset away on relay client connect/disconnect
+
+Clear away on relay connect
+
+    /trigger add relay_awayclear signal relay_client_connected "" "" "/away -all"
+Set away on relay disconnect
+
+    /trigger add relay_setaway signal relay_client_connected "" "" "/away -all"
