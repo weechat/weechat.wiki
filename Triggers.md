@@ -51,4 +51,4 @@ Clear away on relay connect
     /trigger add relay_awayclear signal relay_client_connected "" "" "/away -all"
 Set away on relay disconnect
 
-    /trigger add relay_setaway signal relay_client_connected "" "" "/away -all"
+    /trigger add relay_setaway signal relay_client_disconnected "" "" "/away -all I am away"
