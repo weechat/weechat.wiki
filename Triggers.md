@@ -6,7 +6,7 @@ Display URLs in green:
 
 Modify messages starting with '>' to display green text:
 
-    /trigger add greentext modifier "weechat_print" "{tg_tags} =~ ,irc_privmsg," "/^>(.*)/{color:green}/tg_message_nocolor /.*/{tg_prefix}\t{tg_message_nocolor}" ""
+    /trigger add greentext modifier weechat_print "${tg_notify}" "/^(>.*)/${color:green}$1/tg_message_nocolor /.*/${tg_prefix}\t${tg_message_nocolor}"
 
 Darken join messages (with color 237):
 
