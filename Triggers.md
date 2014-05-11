@@ -98,4 +98,5 @@ The above can be made generic using /alias like in the first example. irc_in_* i
 ### Stuck?
 
 Don't forget about /trigger monitor trigger_name and /debug tags (set again to disable)
+
 Return to Documentation here: http://www.weechat.org/files/doc/devel/weechat_user.en.html#trigger_plugin
