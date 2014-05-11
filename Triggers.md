@@ -80,3 +80,22 @@ Block query from nick "FlashCode". Channel has to be the name of message receive
 Auto-respond with "pong" to "ping" queries:
 
     /trigger add pong print "" "${type} == private && ${tg_message} == ping" "" "pong"
+
+### Automode (in Alias) & Temporary Topic Lock Examples
+
+Create an Alias called aop that allows you to op (or any other mode +o, +v) a user based on their host on channel join (useful for networks without services):
+
+    /alias aop /trigger addreplace opme$2 signal *,irc_in_join "${server}.${channel}.${host} =~ $server.$channel.$1" "" "/quote -server $server mode $channel +o ${nick}"
+
+    /aop *!*@example.org name
+
+Sometimes you want people to be able to change the topic in your channel but you'd like to enforce a delay before the topic can be set again, thus when topic changes set +t, wait, set -t -- Example for channel ##vp on server named "freenode" (look at /help wait to adjust the delay):
+
+    /trigger addreplace topiclock signal *,irc_in_topic "${server}.${channel} =~ freenode.##vp" "" "/quote -server freenode mode ##vp +t;/wait 2m /quote -server freenode mode ##vp -t"
+
+The above can be made generic using /alias like in the first example. irc_in_* is a signal name, this can be very useful, as you can see irc_in_join and irc_in_topic were used, but there are many more, just look at the tags.
+
+### Stuck?
+
+Don't forget about /trigger monitor trigger_name and /debug tags (set again to disable)
+Return to Documentation here: http://www.weechat.org/files/doc/devel/weechat_user.en.html#trigger_plugin
