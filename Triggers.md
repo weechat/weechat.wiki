@@ -85,7 +85,7 @@ Auto-respond with "pong" to "ping" queries:
 
 Create an Alias called aop that allows you to op (or any other mode +o, +v) a user based on their host on channel join (useful for networks without services):
 
-    /alias aop /trigger addreplace opme$2 signal *,irc_in_join "${server}.${channel}.${host} =~ $server.$channel.$1" "" "/quote -server $server mode $channel +o ${nick}"
+    /alias aop /trigger addreplace opme$2 signal *,irc_in_join "${server}.${channel}.${host} =~ $server.$channel.$1" "" "/quote -server ${server} mode ${channel} +o ${nick}"
 
     /aop *!*@example.org name
 
