@@ -81,6 +81,10 @@ Auto-respond with "pong" to "ping" queries:
 
     /trigger add pong print "" "${type} == private && ${tg_message} == ping" "" "pong"
 
+Auto-respond with "nick: bar" to someone saying ".foo":
+
+    /trigger add foobar print "" "${tg_notify} && ${tg_tag_nick} && ${tg_message_nocolor} == .foo" "" "${tg_tag_nick}: bar"
+
 ### Automode (in Alias) & Temporary Topic Lock Examples
 
 Create an Alias called aop that allows you to op (or any other mode +o, +v) a user based on their host on channel join (useful for networks without services) -- You have to use /aop on the buffer you want the auto op on, also this now works on networks other than freenode but you will need at least WeeChat 1.0-dev (git: v0.4.3-566-gfe872f2) [May 28th] as there was a bug originally:
