@@ -14,7 +14,7 @@ Darken join messages (with color 237):
 
 Customize JOIN message:
 
-    /trigger add irc_join modifier 2000|weechat_print "${tg_tags} =~ ,irc_join," "/.*[^(](\(.*\)).*/${color:237}${tg_tag_nick} with host $1 joined ${channel}/tg_message_nocolor /.*/${tg_prefix}\t${tg_message_nocolor}"
+    /trigger add irc_join modifier 2000|weechat_print "${tg_tags} =~ ,irc_join," "/.*[^(]\((.*)\).*/${color:237}${tg_tag_nick} with host $1 joined ${channel}/tg_message_nocolor /.*/${tg_prefix}\t${tg_message_nocolor}"
 
 Customize PART message:
 
@@ -22,7 +22,7 @@ Customize PART message:
 
 Customize QUIT message:
 
-    /trigger add irc_quit modifier 2000|weechat_print "${tg_tags} =~ ,irc_quit," "/.*[^(](\(.*\)).*\ (\(.*\))/${color:237}${tg_tag_nick} with host $1 quit ${channel} with message $2/tg_message_nocolor /.*/${tg_prefix}\t${tg_message_nocolor}"
+    /trigger add irc_quit modifier 2000|weechat_print "${tg_tags} =~ ,irc_quit," "/.*[^(]\((.*)\).*\ (\(.*\))/${color:237}${tg_tag_nick} with host $1 quit ${channel} with message $2/tg_message_nocolor /.*/${tg_prefix}\t${tg_message_nocolor}"
 
 Customize NICK message:
 
