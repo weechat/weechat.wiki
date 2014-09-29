@@ -21,6 +21,10 @@ Toggle date in timestamps:
 
 	/alias toggletime /togglestr weechat.look.buffer_time_format!${color:240}%H${color:239}%M${color:236}%S!${color:238}%d${color:237}%m${color:240}%H${color:239}%M${color:236}%S
 
+Toggle truncating long nicks when they are aligned:
+
+	/alias togglelongnicks /toggleint weechat.look.prefix_align_max!12!0
+
 Toggle away status:
 
 	/alias toggleaway /perlexec weechat::command('', weechat::buffer_get_string($buffer,'localvar_away') ? '/away -all' : '/away -all $*');
@@ -72,5 +76,4 @@ Append the host of a nick to a command:
 Arguments for the aliases are included in perl code so don't use them with unknown input.
 
 Inspired by http://wouter.coekaerts.be/irssi/aliases.
-
 
