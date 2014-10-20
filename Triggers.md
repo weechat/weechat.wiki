@@ -1,12 +1,13 @@
 ### Change messages displayed
 
-Display URLs in green:
+Display URLs in color 32 (blue):
 
-    /trigger add url_color modifier weechat_print "${tg_notify}" ";\w+://\S+;${color:green}$0${color:reset};"
+	/trigger add url_color modifier "weechat_print" "${tg_tags} !~ irc_quit" ";[a-z]+://\S+;${color:32}$0${color:reset};" ""
 
 Modify messages starting with '>' to display green text:
 
-    /trigger add greentext modifier weechat_print "${tg_notify} && ${tg_message_nocolor} =~ ^>" "/(.*)/${tg_prefix}\t${color:green}${tg_message}"
+	/trigger add greentext modifier "weechat_print" "${tg_message_nocolor} =~ ^>[^:._]" "/(.*)/${tg_prefix} ${color:34}${tg_message}" ""
+
 
 Darken join messages (with color 237):
 
@@ -28,31 +29,14 @@ Customize NICK message:
 
     /trigger add irc_nick modifier 2000|weechat_print "${tg_tags} =~ ,irc_nick," "/.*irc_nick1_([^,]*),irc_nick2_([^,]*).*/You are now known as $2, formerly known as $1/tg_tags /.*/${tg_prefix}\t${tg_tags}"
 
-Colors for join/part/quit (append to trigger.conf):
+Colors for join/part/quit/nick/mode/disconnect:
 ![join/part/quit colors](http://weechat.arza.us/joinpartquit-colors.png)
 
-    join.arguments = "2000|weechat_print"
-    join.command = ""
-    join.conditions = "${tg_tags} =~ irc_join"
-    join.enabled = on
-    join.hook = modifier
-    join.regex = ";\(\x1927([a-zA-Z0-9~@:./_-]+)[^a-z]+\);${color:28}(${color:22}$1${color:28}); ;(#\S+);${color:0}$1;"
-    join.return_code = ok
-    part.arguments = "2000|weechat_print"
-    part.command = ""
-    part.conditions = "${tg_tags} =~ irc_part"
-    part.enabled = on
-    part.hook = modifier
-    part.regex = ";\(\x1927([a-zA-Z0-9~@:./_-]+)[^a-z]+\);${color:124}(${color:88}$1${color:124}); ;\(\x19...([^@]+)\x19..\);${color:124}(${color:88}$1${color:124}); ;(#\S+);${color:233}$1;"
-    part.return_code = ok
-    quit.arguments = "2000|weechat_print"
-    quit.command = ""
-    quit.conditions = "${tg_tags} =~ irc_quit"
-    quit.enabled = on
-    quit.hook = modifier
-    quit.regex = ";\(\x1927([a-zA-Z0-9~@:./_-]+)[^a-z]+\);${color:88}(${color:52}$1${color:88}); ;\(\x19...([^@]+)\x19..\);${color:88}(${color:52}$1${color:88});"
-    quit.return_code = ok
-
+	/trigger add join modifier "weechat_print" "${tg_tags} =~ irc_join|irc_nick_back" ";\(\x1927([a-zA-Z0-9^~@:./_-]+)[^a-z]+\);${color:28}(${color:22}$1${color:28}); ;([#&!]\S+);${color:0}$1;" ""
+	/trigger add part modifier "weechat_print" "${tg_tags} =~ irc_part" ";\(\x1927([a-zA-Z0-9^~@:./_-]+)[^a-z]+\);${color:124}(${color:88}$1${color:124}); ;\(\x19...([^@]+)\x19..\);${color:124}(${color:88}$1${color:124}); ;([#&]\S+);${color:238}$1; ;([#&]\S+$);${color:0}$1;" ""
+	/trigger add quit modifier "weechat_print" "${tg_tags} =~ irc_quit" ";\(\x1927([a-zA-Z0-9^~@:./_-]+)[^a-z]+\);${color:88}(${color:52}$1${color:88}); ;\(\x19...([^@]+)\x19..\);${color:88}(${color:52}$1${color:88});" ""
+	/trigger add mode modifier "weechat_print" "${tg_tags} =~ irc_mode" ";Mode;${color:240}Mode; ; by ; ${color:240}by ; ;(\+\S+);${color:29}$1; ;\[\W+(-\S+);[${color:137}$1;" ""
+	/trigger add nick modifier "weechat_print" "${tg_tags} =~ irc_nick" ";is now known as;${color:242}is now known as;" ""
 
 
 ### Notify
@@ -70,6 +54,13 @@ Clear away on relay connect:
 Set away on relay disconnect:
 
     /trigger add relay_setaway signal relay_client_disconnected "" "" "/away -all I am away"
+
+
+### Relaybot
+\<botnick\> \<foo\> message  -->  \<foo\> message
+
+	/trigger add relaybot modifier "irc_in2_privmsg" "${nick} == botnick" "/^(:)(botnick)(!\S+@\S+ )(PRIVMSG #channel :)<(\S+)> (.*)/$1$5$3$4$6/" ""
+
 
 ### Other triggers
 
