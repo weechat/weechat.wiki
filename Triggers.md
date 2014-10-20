@@ -37,6 +37,8 @@ Colors for join/part/quit/nick/mode/disconnect:
 	/trigger add quit modifier "weechat_print" "${tg_tags} =~ irc_quit" ";\(\x1927([a-zA-Z0-9^~@:./_-]+)[^a-z]+\);${color:88}(${color:52}$1${color:88}); ;\(\x19...([^@]+)\x19..\);${color:88}(${color:52}$1${color:88});" ""
 	/trigger add mode modifier "weechat_print" "${tg_tags} =~ irc_mode" ";Mode;${color:240}Mode; ; by ; ${color:240}by ; ;(\+\S+);${color:29}$1; ;\[\W+(-\S+);[${color:137}$1;" ""
 	/trigger add nick modifier "weechat_print" "${tg_tags} =~ irc_nick" ";is now known as;${color:242}is now known as;" ""
+	/trigger add disconnect modifier "weechat_print" "${tg_tags} !~ . && ${tg_buffer} !~ irc.server." "; irc: disconnected from server;\t$${color:240}irc: disconnected from server$;" ""
+
 
 
 ### Notify
