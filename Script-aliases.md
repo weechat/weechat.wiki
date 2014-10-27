@@ -30,6 +30,10 @@ Toggle away status:
 	/alias toggleaway /perlexec weechat::command('', weechat::buffer_get_string($buffer,'localvar_away') ? '/away -all' : '/away -all $*');
 	/key bind meta-A /toggleaway afk for a few hours
 
+Toggle hiding buffer:
+
+	/alias togglehidden /perlexec weechat::command($buffer, weechat::buffer_get_integer($buffer, "hidden") ? "/buffer unhide" : "/buffer hide");
+
 Close current buffer if it isn't a server buffer:
 
 	/alias closeifnotserver /perlexec if(weechat::buffer_get_string($buffer, "localvar_type") ne "server"){ weechat::command($buffer, "/close")\; }
