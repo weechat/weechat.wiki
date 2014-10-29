@@ -1,3 +1,5 @@
+## Triggers (for WeeChat <= 1.0.x)
+
 ### Change messages displayed
 
 Display URLs in color 32 (blue):
