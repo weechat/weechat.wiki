@@ -80,7 +80,7 @@ Auto-respond with "nick: bar" to someone saying ".foo":
 
     /trigger add foobar print "" "${tg_notify} && ${tg_tag_nick} && ${tg_message_nocolor} == .foo" "" "${tg_tag_nick}: bar"
 
-Replace outoing IRC messages, in same fashion as script text_replace.py:
+Replace outgoing IRC messages, in same fashion as script text_replace.py:
 
     /trigger add replacebox modifier irc_out1_PRIVMSG "" "/\[x\]/☑/ /\[ \]/☐"
 
