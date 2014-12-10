@@ -56,6 +56,10 @@ Set away on relay disconnect:
 
     /trigger add relay_setaway signal relay_client_disconnected "" "" "/away -all I am away"
 
+Set away when last relay client disconnects:
+
+    /trigger add relay_setaway signal relay_client_disconnected "${info:relay_client_count,connected} == 0" "" "/away -all I am away"
+
 ### Relaybot
 \<botnick\> \<foo\> message  -->  \<foo\> message
 
