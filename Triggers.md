@@ -44,7 +44,7 @@ Colors for join/part/quit/nick/mode/disconnect:
 
 Remove spaces at the end of messages/commands sent:
 
-    /trigger addreplace spaces_out modifier "input_text_for_buffer" "" "/ +$//"
+    /trigger add spaces_out modifier "input_text_for_buffer" "" "/ +$//"
 
 ### Notify
 
