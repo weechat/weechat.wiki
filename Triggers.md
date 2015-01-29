@@ -8,7 +8,7 @@ Display URLs in color 32 (blue):
 
 Modify messages starting with '>' to display green text:
 
-	/trigger add greentext modifier "weechat_print" "${tg_message_nocolor} =~ ^>[^:._]" "/(.*)/${tg_prefix} ${color:34}${tg_message}" ""
+	/trigger add greentext modifier "weechat_print" "${tg_message_nocolor} =~ ^>[^:._]" "/(.*)/${tg_prefix}\t${color:34}${tg_message}" ""
 
 Darker join messages (with color 237):
 
