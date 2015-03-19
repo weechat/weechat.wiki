@@ -40,6 +40,10 @@ Colors for join/part/quit/nick/mode/disconnect:
     /trigger add nick modifier "weechat_print" "${tg_tags} =~ irc_nick" ";is now known as;${color:242}is now known as;" ""
     /trigger add disconnect modifier "weechat_print" "${tg_tags} !~ . && ${tg_buffer} !~ irc.server." "; irc: disconnected from server;\t$${color:240}irc: disconnected from server$;" ""
 
+Respond a given text embedded in (( ))
+
+    /trigger add respond print "" "${tg_message_nocolor} =~ \(\((.*)\)\)" "/.*\(\((.*)\)\).*/${re:1}/" "your text: ${tg_message}" "ok"
+
 ### Input
 
 Remove spaces at the end of messages/commands sent:
