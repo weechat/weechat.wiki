@@ -17,6 +17,10 @@ Toggle multi-row bars:
 	/toggleint weechat.bar.title.size!1!0
 	/toggleint weechat.bar.input.size_max!1!0
 
+Toggle multi-colomn bars:
+
+	/togglestr weechat.bar.buffers.filling_left_right!vertical!columns_vertical
+
 Toggle date in timestamps:
 
 	/alias toggletime /togglestr weechat.look.buffer_time_format!${color:240}%H${color:239}%M${color:236}%S!${color:238}%d${color:237}%m${color:240}%H${color:239}%M${color:236}%S
@@ -24,6 +28,10 @@ Toggle date in timestamps:
 Toggle truncating long nicks when they are aligned:
 
 	/alias togglelongnicks /toggleint weechat.look.prefix_align_max!12!0
+
+Toggle nick alignment:
+
+	/alias togglealign /togglestr weechat.look.prefix_align!right!none
 
 Toggle away status:
 
@@ -33,7 +41,7 @@ Toggle away status:
 Toggle hiding buffer:
 
 	/alias togglehidden /perlexec weechat::command($buffer, weechat::buffer_get_integer($buffer, "hidden") ? "/buffer unhide" : "/buffer hide");
-
+	
 Close current buffer if it isn't a server buffer:
 
 	/alias closeifnotserver /perlexec if(weechat::buffer_get_string($buffer, "localvar_type") ne "server"){ weechat::command($buffer, "/close")\; }
@@ -80,4 +88,3 @@ Append the host of a nick to a command:
 Arguments for the aliases are included in perl code so don't use them with unknown input.
 
 Inspired by http://wouter.coekaerts.be/irssi/aliases.
-
