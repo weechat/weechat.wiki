@@ -116,7 +116,7 @@ This is an attempt at porting [toggle_time.py][] to trigger:
 /trigger set cmd_toggle_time regex /.*/${weechat.look.buffer_time_format}\n/tg_argv0 /^[^\n]+\n$//tg_argv0 /^\n$/${tg_argv1}/tg_argv0
 /trigger set cmd_toggle_time command /mute /set weechat.look.buffer_time_format "${tg_argv0}"
 ```
-The `\n` in the regex part is needed because WeeChat's regex can not replace empty string (`/^$/${tg_argv1}/tg_argv_eol0` doesn't work).
+The `\n` in the regex part is needed because WeeChat's regex can not replace empty string (`/^$/${tg_argv1}/tg_argv0` doesn't work).
 
 After creating this trigger you can run `/toggle_time` followed by format of time. For example: `/toggle_time %H:%M%S`
 
