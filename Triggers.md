@@ -107,6 +107,21 @@ Sometimes you want people to be able to change the topic in your channel but you
 
 The above can be made generic using /alias like in the first example. irc_in_* is a signal name, this can be very useful, as you can see irc_in_join and irc_in_topic were used, but there are many more, just look at the tags.
 
+### Toggle time display on buffer
+
+This is an attempt at porting [toggle_time.py][] to trigger:
+
+```
+/trigger add cmd_toggle_time command toggle_time
+/trigger set cmd_toggle_time regex /.*/${weechat.look.buffer_time_format}\n/tg_argv0 /^[^\n]+\n$//tg_argv0 /^\n$/${tg_argv1}/tg_argv0
+/trigger set cmd_toggle_time command /mute /set weechat.look.buffer_time_format "${tg_argv0}"
+```
+The `\n` in the regex part is needed because WeeChat's regex can not replace empty string (`/^$/${tg_argv1}/tg_argv_eol0` doesn't work).
+
+After creating this trigger you can run `/toggle_time` followed by format of time. For example: `/toggle_time %H:%M%S`
+
+[toggle_time.py]: https://www.weechat.org/files/temp/scripts/toggle_time.py
+
 ### Stuck?
 
 Don't forget about /trigger monitor trigger_name and /debug tags (set again to disable)
