@@ -118,9 +118,59 @@ This is an attempt at porting [toggle_time.py][] to trigger:
 ```
 The `\n` in the regex part is needed because WeeChat's regex can not replace empty string (`/^$/${tg_argv1}/tg_argv0` doesn't work).
 
-After creating this trigger you can run `/toggle_time` followed by format of time. For example: `/toggle_time %H:%M%S`
+After creating this trigger you can run `/toggle_time` followed by format of time. For example: `/toggle_time %H:%M:%S`
 
 [toggle_time.py]: https://www.weechat.org/files/temp/scripts/toggle_time.py
+
+### Auto-away
+
+We can use trigger to automatically set away status after certain amount of inactivity. A `timer` trigger will be used for checking `${info:inactivity}` (variable that contains the amount of seconds with no key/mouse activity) and setting the away status. For removing the away status, we'll use a `signal key_pressed` trigger. There is one problem with `signal key_pressed`. Weechat treats special keys like arrow up/F1/Home/etc as multiple "keys" (for example, arrow up is `^[`, `[`, and `A`) and will call the trigger multiple times. This mean we can not simply use `/away` inside this trigger to remove the away status because it will send IRC command `AWAY` to server multiple times. We're going to need a custom away command:
+
+```
+/trigger add cmd_custom_away command custom_away
+/trigger set cmd_custom_away conditions (${tg_argv_eol1} && ${plugins.var.trigger.away_flag} != on) || (${tg_argv_eol1} == && ${plugins.var.trigger.away_flag} == on)
+/trigger set cmd_custom_away regex /.+/${tg_argv1}\n/tg_argv0 /^.+\n$/on/tg_argv0 /^\n$/off/tg_argv0
+/trigger set cmd_custom_away command /mute /away -all ${tg_argv_eol1};/mute /set plugins.var.trigger.away_flag ${tg_argv0}
+```
+
+That `${tg_argv_eol1} == &&` in the `condition` isn't a typo. That's how to check if a variable is not set inside trigger.
+
+If you're using Weechat >= 1.2 you can replace `plugins.var.trigger.away_flag` with environment variable  (so you won't clutter `plugins.conf`). For example:
+
+```
+/trigger set cmd_custom_away conditions (${tg_argv_eol1} && ${env:weechat_away} != on) || (${tg_argv_eol1} == && ${env:weechat_away} == on)
+/trigger set cmd_custom_away command /mute /away -all ${tg_argv_eol1};/mute /set env weechat_away ${tg_argv0}
+```
+
+You can test the new command by running:
+
+```
+/custom_away foo
+/custom_away bar
+/custom_away
+/custom_away
+```
+
+If the trigger is correctly set, only the first and the third command will have any effect.
+
+Now we create the timer trigger and set its interval to 5 minutes (300000 ms):
+
+```
+/trigger addoff autoaway_idle_timer timer 300000;0;0
+/trigger set autoaway_idle_timer conditions ${info:inactivity} >= 300
+/trigger set autoaway_idle_timer command /custom_away Auto-away after 5 min. of no activity;/mute /trigger enable autoaway_idle_key;/wait 1s /mute /trigger disable autoaway_idle_timer
+```
+
+The `/wait 1s` is needed because Weechat prevent a trigger from disabling itself while it's still running.
+
+Next is the key pressed trigger:
+
+```
+/trigger addoff autoaway_idle_key signal key_pressed
+/trigger set autoaway_idle_key command /custom_away;/mute /trigger enable autoaway_idle_timer;/wait 1s /mute /trigger disable autoaway_idle_key
+```
+
+Finally to test it just run `/trigger enable autoaway_idle_timer` and idle for 5 minutes.
 
 ### Stuck?
 
