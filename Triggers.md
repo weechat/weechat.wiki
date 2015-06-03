@@ -124,7 +124,7 @@ After creating this trigger you can run `/toggle_time` followed by format of tim
 
 ### Auto-away
 
-We can use trigger to automatically set away status after certain amount of inactivity. A `timer` trigger will be used for checking `${info:inactivity}` (variable that contains the amount of seconds with no key/mouse activity) and setting the away status. For removing the away status, we'll use a `signal key_pressed` trigger. There is one problem with `signal key_pressed`. Weechat treats special keys like arrow up/F1/Home/etc as multiple "keys" (for example, arrow up is `^[`, `[`, and `A`) and will call the trigger multiple times. This mean we can not simply use `/away` inside this trigger to remove the away status because it will send IRC command `AWAY` to server multiple times. We're going to need a custom away command:
+We can use trigger to automatically set away status after certain amount of inactivity. A `timer` trigger will be used for checking `${info:inactivity}` (variable that contains the amount of seconds with no key/mouse activity) and setting the away status. For removing the away status, we'll use a `signal key_pressed` trigger. There is one problem with `signal key_pressed`. Weechat treats special keys like arrow up/F1/Home/etc as multiple "keys" (for example, arrow up is `^[`, `[`, and `A`) and will call the trigger multiple times. This means we can not simply use `/away` inside this trigger to remove the away status because it will send IRC command `AWAY` to server multiple times. We're going to need a custom away command:
 
 ```
 /trigger add cmd_custom_away command custom_away
@@ -133,7 +133,7 @@ We can use trigger to automatically set away status after certain amount of inac
 /trigger set cmd_custom_away command /mute /away -all ${tg_argv_eol1};/mute /set plugins.var.trigger.away_flag ${tg_argv0}
 ```
 
-That `${tg_argv_eol1} == &&` in the `condition` isn't a typo. That's how to check if a variable is not set inside trigger.
+That `${tg_argv_eol1} == ` in the `condition` isn't a typo. That's how to check if a variable is not set inside trigger.
 
 If you're using Weechat >= 1.2 you can replace `plugins.var.trigger.away_flag` with environment variable  (so you won't clutter `plugins.conf`). For example:
 
