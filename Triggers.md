@@ -124,7 +124,7 @@ After creating this trigger you can run `/toggle_time` followed by format of tim
 
 ### Tab-complete last nickname who sent message in a channel
 
-Similar to script [zerotab.py][], this will tab-complete the last nickname who sent message in a channel. It needs two triggers. The first one is for watching incoming message and putting the nickname who sent that message into buffer's localvar `last_nick`:
+Similar to script [zerotab.py][], this will complete the last nickname who sent message in a channel if you press Tab while Weechat's input is empty. It needs two triggers. The first one is for watching incoming message and putting the nickname who sent that message into buffer's localvar `last_nick`:
 
 ```
 /trigger add last_nick print irc.*;notify_message
