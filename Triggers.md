@@ -122,6 +122,26 @@ After creating this trigger you can run `/toggle_time` followed by format of tim
 
 [toggle_time.py]: https://www.weechat.org/files/temp/scripts/toggle_time.py
 
+### Tab-complete last nickname who sent message in a channel
+
+Similar to script [zerotab.py][], this will tab-complete the last nickname who sent message in a channel. It needs two triggers. The first one is for watching incoming message and putting the nickname who sent that message into buffer's localvar `last_nick`:
+
+```
+/trigger add last_nick print irc.*;notify_message
+/trigger set last_nick conditions ${tg_displayed} && ${type} == channel && ${tg_tag_nick} != ${nick}
+/trigger set last_nick command /buffer set localvar_set_last_nick ${tg_tag_nick}
+```
+
+The second one is for inserting the value of localvar `last_nick` to input bar when pressing tab without any text:
+
+```
+/trigger add complete_last_nick command_run "/input complete_next"
+/trigger set complete_last_nick conditions ${type} == channel && ${buffer.input_buffer_length} == 0 && ${last_nick}
+/trigger set complete_last_nick command /input insert ${last_nick}
+```
+
+[zerotab.py]: https://github.com/weechat/scripts/blob/master/python/zerotab.py
+
 ### Auto-away
 
 We can use trigger to automatically set away status after certain amount of inactivity. A `timer` trigger will be used for checking `${info:inactivity}` (variable that contains the amount of seconds with no key/mouse activity) and setting the away status. For removing the away status, we'll use a `signal key_pressed` trigger. There is one problem with `signal key_pressed`. Weechat treats special keys like arrow up/F1/Home/etc as multiple "keys" (for example, arrow up is `^[`, `[`, and `A`) and will call the trigger multiple times. This means we can not simply use `/away` inside this trigger to remove the away status because it will send IRC command `AWAY` to server multiple times. We're going to need a custom away command:
