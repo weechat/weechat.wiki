@@ -132,7 +132,7 @@ Similar to script [zerotab.py][], this will complete the last nickname who sent 
 /trigger set last_nick command /buffer set localvar_set_last_nick ${tg_tag_nick}
 ```
 
-The second one is for inserting the value of localvar `last_nick` to input bar when pressing tab without any text:
+The second one is for inserting the value of localvar `last_nick` to input bar:
 
 ```
 /trigger add complete_last_nick command_run "/input complete_next"
