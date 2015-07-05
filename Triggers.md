@@ -44,9 +44,9 @@ Respond a given text embedded in "((my text))"
 
     /trigger add respond print "" "${tg_message_nocolor} =~ \(\((.*)\)\)" "/.*\(\((.*)\)\).*/${re:1}/" "your text: ${tg_message}" "ok"
 
-### Block all IRC CTCP messages
+### Block all IRC CTCP messages except ACTION (`/me`)
 
-    /trigger add block_ctcp modifier "irc_in_privmsg" "${arguments} =~ ^[^ ]+ :${\x01}.*${\x01}$" "/.*//"
+    /trigger add block_ctcp modifier "irc_in_privmsg" "${arguments} =~ ^[^ ]+ :${\x01}.*${\x01}$ && ${arguments} !~ ^[^ ]+ :${\x01}ACTION" "/.*//"
 
 ### Input
 
