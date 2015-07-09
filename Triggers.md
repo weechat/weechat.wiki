@@ -202,6 +202,12 @@ Finally to test it just run `/trigger enable autoaway_idle_timer` and idle for 5
 /trigger add quakenet_undernet_pm signal quakenet,irc_in_privmsg;undernet,irc_in_privmsg "${host} !~ (users.quakenet.org|users.undernet.org|znc@znc.in) && ${channel} == ${info:irc_nick,${server}}" "" "/msg -server ${server} ${nick} Please set the umode +x to chat with me.;/quote -server ${server} silence +${host}" "ok"
 ```
 
+### Upgrade scripts at midnight
+
+```
+/trigger add upgrade_scripts signal day_changed "" "" "/script update;/wait 10s /script upgrade" "ok"
+```
+
 ### Stuck?
 
 Don't forget about /trigger monitor trigger_name and /debug tags (set again to disable)
