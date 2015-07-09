@@ -81,9 +81,9 @@ Set away when last relay client disconnects:
 
 ### Other triggers
 
-Block query from nick "FlashCode". Channel has to be the name of message receiver (own nick!). In example the own nick is "nils_2":
+Block query from nick "FlashCode". Channel has to be the name of message receiver (own nick!):
 
-    /trigger add block_query_FlashCode modifier "irc_in_privmsg" "${tg_modifier_data} == freenode && ${nick} == FlashCode && ${channel} == nils_2" "/.*//" ""
+    /trigger add block_query_FlashCode modifier "irc_in_privmsg" "${tg_modifier_data} == freenode && ${nick} == FlashCode && ${channel} == ${info:irc_nick,${server}}" "/.*//" ""
 
 Auto-respond with "pong" to "ping" queries:
 
