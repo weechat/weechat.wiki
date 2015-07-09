@@ -196,6 +196,12 @@ Next is the key pressed trigger:
 
 Finally to test it just run `/trigger enable autoaway_idle_timer` and idle for 5 minutes.
 
+### Silence users with no +x umode (QuakeNet and UnderNet)
+
+```
+/trigger add quakenet_undernet_pm signal quakenet,irc_in_privmsg;undernet,irc_in_privmsg "${host} !~ (users.quakenet.org|users.undernet.org|znc@znc.in) && ${channel} == ${info:irc_nick,${server}}" "" "/msg -server ${server} ${nick} Please set the umode +x to chat with me.;/quote -server ${server} silence +${host}" "ok"
+```
+
 ### Stuck?
 
 Don't forget about /trigger monitor trigger_name and /debug tags (set again to disable)
