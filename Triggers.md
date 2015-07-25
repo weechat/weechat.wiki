@@ -219,7 +219,7 @@ Finally to test it just run `/trigger enable autoaway_idle_timer` and idle for 5
 ### Auto kick ban a user with his host when you press 'B' on a nick in cursor mode (you need the perlexec.pl script)
 
 ```
-/key bindctxt cursor @item(buffer_nicklist):b /window ${_window_number};/perlexec my $infolist=weechat::infolist_get("irc_nick", "", "${server},${channel},${nick}")\;weechat::infolist_next($infolist)\;my $hostname = (split("@", weechat::infolist_string($infolist, "host")))[1]\;weechat::command("", "/trigger add auto_kb_${server}_${channel}_${nick} signal ${server},irc_in_join \"\\${channel} =~ ${channel} && \\${host} =~ $hostname\" \"\" \"/quote -server ${server} MODE ${channel} +b *!*\@$hostname\;/command -buffer irc.${server}.${channel} irc /kick ${channel} ${nick} bye bye\" \"ok\"")\;weechat::command("", "/kickban ${channel} ${nick} bye bye")\;weechat::infolist_free($infolist);/cursor stop
+/key bindctxt cursor @item(buffer_nicklist):b /window ${_window_number};/perlexec my $infolist=weechat::infolist_get("irc_nick", "", "${server},${channel},${nick}")\;weechat::infolist_next($infolist)\;my $hostname = (split("@", weechat::infolist_string($infolist, "host")))[1]\;weechat::command("", "/trigger addreplace auto_kb_${server}_${channel}_${nick} signal ${server},irc_in_join \"\\${channel} =~ ${channel} && \\${host} =~ $hostname\" \"\" \"/quote -server ${server} MODE ${channel} +b *!*\@$hostname\;/command -buffer irc.${server}.${channel} irc /kick ${channel} ${nick} bye bye\" \"ok\"")\;weechat::command("", "/kickban ${channel} ${nick} bye bye")\;weechat::infolist_free($infolist);/cursor stop
 ```
 
 ### Stuck?
