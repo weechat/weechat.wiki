@@ -55,6 +55,10 @@ Remove spaces at the end of messages/commands sent:
 
     /trigger add spaces_out modifier "input_text_for_buffer" "" "/ +$//"
 
+Different color for commands:
+
+    /trigger add input_command_color modifier "input_text_display" "${tg_string} =~ ^/($|[^/])" "#/(.+)#${color:39}/${color:74}${re:1}#"
+
 ### Notify
 
 Execute a command when "FlashCode" joins Channel #weechat on freenode:
