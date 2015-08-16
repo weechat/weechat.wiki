@@ -125,6 +125,28 @@ Sometimes you want people to be able to change the topic in your channel but you
 
 The above can be made generic using /alias like in the first example. irc_in_* is a signal name, this can be very useful, as you can see irc_in_join and irc_in_topic were used, but there are many more, just look at the tags.
 
+### Send WHOIS when a query buffer is opened
+
+This trigger requires Weechat 1.3
+
+```
+/trigger add whois_on_query signal irc_pv_opened
+/trigger set whois_on_query command /command -buffer ${buffer[${tg_signal_data}].full_name} * wii ${buffer[${tg_signal_data}].local_variables.channel}
+```
+
+Few notes:
+
+1. In a signal trigger, `${buffer}` always points to current buffer not the buffer where the signal occurred. 
+2. Because of point 1, we have to use `/command -buffer` to prevent Weechat from executing the command in the 
+   wrong buffer.
+3. To get the buffer where the signal occurred and all its properties we have to use the hdata syntax: 
+   `${buffer[<pointer>].<property>}`. In `irc_pv_opened` signal, the variable `${tg_signal_data}` contains
+   the newly created buffer pointer so we use that.
+4. `irc_pv_opened` signal doesn't have variable for the target/recipient nickname of a query buffer. There is 
+   `${nick}` but it's for your own nickname. The only way to get the target nickname is by accessing buffer's 
+   local variable `channel` (not to be confused with IRC channel). That's why we use
+   `${buffer[${tg_signal_data}].local_variables.channel}` for `/wii` parameter.
+
 ### Toggle time display on buffer
 
 This is an attempt at porting [toggle_time.py][] to trigger:
