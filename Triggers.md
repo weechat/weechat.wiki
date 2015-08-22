@@ -45,6 +45,20 @@ Respond a given text embedded in "((my text))"
 
     /trigger add respond print "" "${tg_message_nocolor} =~ \(\((.*)\)\)" "/.*\(\((.*)\)\).*/${re:1}/" "your text: ${tg_message}" "ok"
 
+##### Append label to message from certain users
+
+```
+/trigger add userlabel modifier "weechat_print" "" "/^[^@]+@(.+)$/${re:1}/tg_tag_host /^.+$/${re:0} ${color:darkgray}${plugins.var.trigger.userlabel.${tg_tag_host}}" ""
+```
+
+This trigger uses hostname of user from variable `${tg_tag_host}` to determine what label should be appended. Since the variable contains both username and host, we strip it off using the first regex. The second regex is for appending the label that is stored in option `plugins.var.trigger.userlabel.*`.
+
+For test, set label `[idiot]` for user with host `unaffiliated/tomoe-mami/x-1769741`:
+
+```
+/set plugins.var.trigger.userlabel.unaffiliated/tomoe-mami/x-1769741 [idiot]
+```
+
 ### Block all IRC CTCP messages except ACTION (`/me`)
 
     /trigger add block_ctcp modifier "irc_in_privmsg" "${arguments} =~ ^[^ ]+ :${\x01}.*${\x01}$ && ${arguments} !~ ^[^ ]+ :${\x01}ACTION" "/.*//"
