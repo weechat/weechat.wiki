@@ -88,6 +88,10 @@ Execute a command when "FlashCode" joins Channel #weechat on freenode:
 
     /trigger add jnotify signal *,irc_in_join "${server}.${channel}.${nick} =~ freenode.#weechat.FlashCode" "" "/shell beep -f 400"
 
+Show a libnotify desktop notification via `notify-send`:
+
+    /trigger add osd print "" "${tg_highlight}" "/.*/${weechat.look.nick_prefix}${tg_prefix_nocolor}${weechat.look.nick_suffix} ${tg_message_nocolor}/ /&/&amp;/ /</&lt;/ />/&gt;/" "/exec -norc -nosw notify-send -i weechat '${buffer.full_name}' '${tg_message}'"
+
 ### Relay
 
 Clear away on relay connect:
