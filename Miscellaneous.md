@@ -29,7 +29,7 @@ Swap two non-active windows
 Scroll an hour up/down
 
 	/key bind meta-P /window scroll -1h
-	/key bint meta-N /window scroll +1h
+	/key bind meta-N /window scroll +1h
 		
 Test a pending script
 
