@@ -26,7 +26,7 @@ Swap two non-active windows
 
 	/window swap -window 2 right
 	
-Scroll an hour up/down
+Scroll an hour up/down (be careful, this overwrites the default alt-P/N keys to jump to highlights in buffer)
 
 	/key bind meta-P /window scroll -1h
 	/key bind meta-N /window scroll +1h
