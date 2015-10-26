@@ -2,17 +2,17 @@ Tips, aliases, keybindings, ideas...
 	
 Set yourself away and detach
 
-	/alias /detach /away -all away; /exec -bg tmux detach
+	/alias add /detach /away -all away; /exec -bg tmux detach
 	
 Fast-forward your buffer
 
-	/alias /ff /repeat -interval 500 $1 /window scroll +1
+	/alias add /ff /repeat -interval 500 $1 /window scroll +1
 	
 /on, /off, /toggle
 
-	/alias /on /set $1 on
-	/alias /off /set $1 off
-	/alias /toggle set $1 toggle
+	/alias add /on /set $1 on
+	/alias add /off /set $1 off
+	/alias add /toggle set $1 toggle
 	
 Modify a key binding
 
@@ -33,12 +33,6 @@ Scroll an hour up/down (be careful, this overwrites the default alt-P/N keys to 
 		
 Test a pending script
 
-	/alias /runpendingscript /exec -norc wget -P /tmp/ 'http://weechat.org/files/scripts/pending/$1' ; /wait 1 /script load /tmp/$1
-	
-	
-	
-	
-	
-	
-	
-	
+	/alias add /runpendingscript /exec -norc wget -P /tmp/ 'http://weechat.org/files/scripts/pending/$1' ; /wait 1 /script load /tmp/$1
+
+
