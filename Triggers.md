@@ -110,8 +110,13 @@ Set away when last relay client disconnects:
 
 ### Relaybot
 \<botnick\> \<foo\> message  -->  \<foo\> message
+IRC message level change:
 
 	/trigger add relaybot modifier "irc_in2_privmsg" "${nick} == botnick" "/^(:)(botnick)(!\S+@\S+ )(PRIVMSG #channel :)<(\S+)> (.*)/${re:1}${re:5}${re:3}${re:4}${re:6}/" ""
+
+weechat_print level change:
+
+	/trigger add relaybot2 modifier weechat_print "${tg_tag_host} == ~bot@botmask" "/.*<([^>]+)> (.*)/${re:1}\t${re:2}/"
 
 ### Other triggers
 
