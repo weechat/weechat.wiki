@@ -35,4 +35,9 @@ Test a pending script
 
 	/alias add /runpendingscript /exec -norc wget -P /tmp/ 'http://weechat.org/files/scripts/pending/$1' ; /wait 1 /script load /tmp/$1
 
+Enable hotlist changes for buffers displayed in inactive windows
+
+	/script install perlexec.pl	
+	/set weechat.look.hotlist_add_conditions "${away} || ${buffer} != ${window.buffer}"
+	/trigger addreplace windowswitch signal window_switch "" "" "/perlexec weechat::buffer_set(weechat::window_get_pointer('${tg_signal_data}','buffer'), 'hotlist', -1);"
 
