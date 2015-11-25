@@ -26,11 +26,13 @@
 
 	/window swap -window 2 right
 	
-**Scroll an hour up/down (be careful, this overwrites the default alt-P/N keys to jump to highlights in buffer)**
+**Scroll an hour up/down**
 
 	/key bind meta-P /window scroll -1h
 	/key bind meta-N /window scroll +1h
-		
+
+(alt-shift-p/n)
+
 **Test a pending script**
 
 	/alias add /runpendingscript /exec -norc wget -P /tmp/ 'http://weechat.org/files/scripts/pending/$1' ; /wait 1 /script load /tmp/$1
