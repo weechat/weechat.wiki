@@ -48,7 +48,9 @@ To test, set label `[idiot]` for user with host `unaffiliated/tomoe-mami/x-17697
 
 	/set plugins.var.trigger.userlabel.unaffiliated/tomoe-mami/x-1769741 [idiot]
 
-##### Relaybot - \<botnick\> \<foo\> message  -->  \<foo\> message
+##### Relaybot
+
+\<botnick\> \<foo\> message  -->  \<foo\> message
 
 weechat_print level change:
 
@@ -279,3 +281,4 @@ There is a little problem: we /who the user in case his host do not figure in th
 Remember /trigger monitor trigger_name and /debug tags (run again to disable).
 
 Documentation: http://weechat.org/files/doc/devel/weechat_user.en.html#trigger_plugin
+
