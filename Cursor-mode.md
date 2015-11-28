@@ -12,3 +12,29 @@ By default there are two ways to enter cursor mode:
 ### New bindings
 To make entering cursor mode easier you could create a binding such as:
 * `/key bind meta-c /cursor go chat` - binds alt+C to enter cursor mode in current chat window
+
+## Opening URLs
+It is possible to set up easy URL opening from cursor mode.
+### Setup
+You need a trigger:
+```
+/trigger add cursor_url hsignal chat_url_open "" "" "/exec -bg firefox '${_chat_word}'"
+```
+(replace `firefox` with the browser of your choice)
+
+You need a keybinding:
+```
+/key bindctxt cursor @chat:u hsignal:chat_url_open
+```
+
+If you are running WeeChat inside `screen` and want to open links in a terminal browser in other screen windows, use this trigger instead:
+```
+/trigger addreplace cursor_url hsignal chat_url_open "" "" "/exec -bg screen -X screen elinks '${_chat_word}'"
+```
+(replace `elinks` with the terminal browser of your choice)
+
+### Usage
+1. Enter cursor mode.
+2. Navigate to a link in the chat area with arrow keys.
+3. Press `u`.
+4. Exit cursor mode.
