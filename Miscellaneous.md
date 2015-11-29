@@ -44,3 +44,8 @@
 	/trigger addreplace windowswitch signal window_switch "" "" "/perlexec weechat::buffer_set(weechat::window_get_pointer('${tg_signal_data}','buffer'), 'hotlist', -1);"
 
 
+**Append to a setting**
+
+	/alias add append /eval /set $1 ${$1}$2-
+
+
