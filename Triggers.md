@@ -72,8 +72,15 @@ Shows messages in pink when a woman is talking and blue if he's a man. You need 
 	/trigger add color_my_lines modifier "weechat_print" "${tg_tags} =~ ,nick_YOURNICK," "/.*/${tg_prefix}\t${color:196}${tg_message_nocolor}" ""
 
 ##### Dim messages coming from a certain nick (alternative to ignoring)
-	/alias add dim trigger addreplace dim_$server_$1 modifier weechat_print "${tg_tag_nick} == $1 && ${server} == $server" "/(.*)/${color:darkgray}${tg_prefix_nocolor}\t${color:darkgray}${tg_message_nocolor}/"; print \--\t$1 is now dimmed on $server
-	/alias add undim trigger del dim_$server_$1; print \--\t$1 is longer dimmed on $server
+Adds /dim and /undim commands
+	/alias add dim trigger addreplace dim_$server_$1 modifier weechat_print "${tg_tag_nick} == $1 && \${server} == $server" "/(.*)/${color:darkgray}${tg_prefix_nocolor}\t${color:darkgray}${tg_message_nocolor}/"; print \---\t$1 is now dimmed on $server
+	/alias add undim trigger del dim_$server_$1; print \---\t$1 is longer dimmed
+
+Modifies dim trigger when the user changes nick
+	/trigger addreplace dim_change_nick signal *,irc_in_nick "" "" "/trigger rename dim_${server}_${nick} dim_${server}_${text}; /trigger set dim_${server}_${text} conditions \"\${tg_tag_nick} == ${text} && \${server} == ${server}\""
+
+Hides core.weechat messages for dim_ triggers (so your core buffer doensn't get spammed with "trigger not found", "trigger renamed" and "trigger modified" messages)
+	/filter add block_dim_messages core.weechat no_trigger dim_
 
 The above creates /dim and /undim aliases that create the triggers
 
