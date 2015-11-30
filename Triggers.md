@@ -87,8 +87,6 @@ Hides core.weechat messages for dim_ triggers (so your core buffer doensn't get 
 
 	/filter add block_dim_messages core.weechat no_trigger dim_
 
-The above creates /dim and /undim aliases that create the triggers
-
 ## React to incoming messages
 
 ##### Execute a command when "FlashCode" joins Channel #weechat on freenode
