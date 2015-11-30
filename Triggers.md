@@ -72,8 +72,8 @@ Shows messages in pink when a woman is talking and blue if he's a man. You need 
 	/trigger add color_my_lines modifier "weechat_print" "${tg_tags} =~ ,nick_YOURNICK," "/.*/${tg_prefix}\t${color:196}${tg_message_nocolor}" ""
 
 ##### Dim messages coming from a certain nick (alternative to ignoring)
-	/alias add dim trigger addreplace dim_$1 modifier weechat_print "\${tg_tags} =~ ,irc_privmsg, && \${tg_tag_nick} == $1" "/(.*)/\${color:darkgray}\${tg_prefix_nocolor}\t\${color:darkgray}\${tg_message_nocolor}/"; print \---\t$1 is now dimmed
-	/alias add undim trigger del dim_$1; print \---\t$1 is longer dimmed
+	/alias add dim trigger addreplace dim_$server_$1 modifier weechat_print "${tg_tag_nick} == $1 && \${server} == $server" "/(.*)/${color:darkgray}${tg_prefix_nocolor}\t${color:darkgray}${tg_message_nocolor}/"; print \---\t$1 is now dimmed on $server
+	/alias add undim trigger del dim_$server_$1; print \---\t$1 is longer dimmed
 
 The above creates /dim and /undim aliases that create the triggers
 
