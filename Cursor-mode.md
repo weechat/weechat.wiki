@@ -18,9 +18,8 @@ It is possible to set up easy URL opening from cursor mode.
 ### Setup
 You need a trigger:
 ```
-/trigger add cursor_url hsignal chat_url_open "" "" "/exec -bg firefox '${_chat_word}'"
+/trigger add cursor_url hsignal chat_url_open "" "" "/exec -bg xdg-open '${_chat_word}'"
 ```
-(replace `firefox` with the browser of your choice)
 
 You need a keybinding:
 ```
