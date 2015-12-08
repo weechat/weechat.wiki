@@ -37,3 +37,9 @@ If you are running WeeChat inside `screen` and want to open links in a terminal 
 2. Navigate to a link in the chat area with arrow keys.
 3. Press `u`.
 4. Exit cursor mode.
+
+## Opening URLs with mouse
+You can use the same trigger from last section to also bind `ctrl-button1` to open links with
+```
+/key bindctxt mouse @chat:ctrl-button1 hsignal:chat_url_open
+```
