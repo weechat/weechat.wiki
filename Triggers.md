@@ -99,6 +99,10 @@ Hides core.weechat messages for dim_ triggers (so your core buffer doensn't get 
 
 	/trigger add osd print '' '${tg_highlight}' '/.*/${weechat.look.nick_prefix}${tg_prefix_nocolor}${weechat.look.nick_suffix} ${tg_message_nocolor}/ /["\\]/${esc:\\}${re:0}/ /[\\]{2}/${re:0}${re:0}/ /&/&amp;/ /</&lt;/ />/&gt;/' '/exec -norc -nosw notify-send -i weechat "${buffer.full_name}" "${tg_message}"'
 
+Also notify on private messages:
+
+	/trigger add osd2 print '' '${tg_highlight} || ${tg_tag_notify} == private' '/.*/${weechat.look.nick_prefix}${tg_prefix_nocolor}${weechat.look.nick_suffix} ${tg_message_nocolor}/ /["\\]/${esc:\\}${re:0}/ /[\\]{2}/${re:0}${re:0}/ /&/&amp;/ /</&lt;/ />/&gt;/' '/exec -norc -nosw notify-send -i weechat "${buffer.full_name}" "${tg_message}"'
+
 ##### Auto-respond with "pong" to "ping" queries
 
 	/trigger add pong print "" "${type} == private && ${tg_message} == ping" "" "pong"
