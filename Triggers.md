@@ -60,6 +60,12 @@ IRC message level change:
 
 	/trigger add relaybot2 modifier "irc_in2_privmsg" "${nick} == botnick" "/^(:)(botnick)(!\S+@\S+ )(PRIVMSG #channel :)<(\S+)> (.*)/${re:1}${re:5}${re:3}${re:4}${re:6}/" ""
 
+##### Relaybot 2
+
+	/trigger add relaybot modifier "weechat_print" "${tg_tag_nick} =~ ${plugins.var.trigger.relaybot.nick}" "/^([^\t]*)\t<([^>]+)>\s?(.*)$/ ${info:irc_nick_color,${re:2}}${re:2}\t${re:3}/" ""
+
+Create option `plugins.var.trigger.relaybot.nick` and into it write a regex by which nicknames are matched for relay bots, for example `^relaybot*$`.
+
 ##### Colors messages based on gender
 
 Shows messages in pink when a woman is talking and blue if he's a man. You need to enable the mouse. Then press the middle-click button on a nickname in the nicklist and press 'f' if she's a woman or 'm' for a man.
