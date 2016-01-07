@@ -222,6 +222,17 @@ The second one is for inserting the value of localvar `last_nick` to input bar.
 [zerotab.py]: https://github.com/weechat/scripts/blob/master/python/zerotab.py
 
 
+## Keys
+
+##### Run on key combo
+Prints `TEST` to core buffer when `meta-t` is pressed:
+
+	/trigger add key_test signal key_combo_default "${tg_signal_data} == ${\01}[t" "" "/print -core TEST"
+
+To use modifiers in `key_combo_*` signal triggers the following has to be taken into account:
+* `meta-` should be checked as `${\01}[`
+* `ctrl-` should be checked as `${\01}`
+
 ## Relay
 
 ##### Clear away on relay connect
