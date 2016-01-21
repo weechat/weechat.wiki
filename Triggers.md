@@ -93,6 +93,9 @@ Hides core.weechat messages for dim_ triggers (so your core buffer doensn't get 
 
 	/filter add block_dim_messages core.weechat no_trigger dim_
 
+##### Remove colors from nick and message (in channel #weechat)
+	/trigger add no_color modifier "weechat_print" "${channel} =~ #weechat && ${tg_tags} =~ ,irc_privmsg," "/(.*)/${tg_prefix_nocolor}\t${tg_message_nocolor}" ""
+
 ## React to incoming messages
 
 ##### Execute a command when "FlashCode" joins Channel #weechat on freenode
