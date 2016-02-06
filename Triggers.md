@@ -197,6 +197,11 @@ After creating this trigger you can run `/toggle_time` followed by format of tim
 
 [toggle_time.py]: https://www.weechat.org/files/temp/scripts/toggle_time.py
 
+##### Enable hotlist changes for buffers displayed in inactive windows (requires perlexec.pl)
+
+	/set weechat.look.hotlist_add_conditions "${away} || ${buffer} != ${window.buffer}"
+	/trigger addreplace windowswitch signal window_switch "" "" "/perlexec weechat::buffer_set(weechat::window_get_pointer('${tg_signal_data}','buffer'), 'hotlist', -1);"
+
 
 ## Input line
 
@@ -320,4 +325,5 @@ There is a little problem: we /who the user in case his host do not figure in th
 Remember /trigger monitor trigger_name and /debug tags (run again to disable).
 
 Documentation: http://weechat.org/files/doc/devel/weechat_user.en.html#trigger_plugin
+
 
