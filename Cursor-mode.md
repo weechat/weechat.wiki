@@ -43,3 +43,22 @@ You can use the same trigger from last section to also bind `ctrl-button1` to op
 ```
 /key bindctxt mouse @chat:ctrl-button1 hsignal:chat_url_open
 ```
+
+## Joining channels
+It is possible to set up easy channel joining from cursor mode.
+### Setup
+You need a trigger:
+```
+/trigger add cursor_channel hsignal chat_channel_open "" "" "/join -server ${_buffer_localvar_server} ${_chat_word}"
+```
+
+You need a keybinding:
+```
+/key bindctxt cursor @chat:j hsignal:chat_channel_open
+```
+
+### Usage
+1. Enter cursor mode.
+2. Navigate to a channel name in the chat area with arrow keys.
+3. Press `j`.
+4. Exit cursor mode.
