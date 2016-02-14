@@ -32,6 +32,11 @@ If you are running WeeChat inside `screen` and want to open links in a terminal 
 ```
 (replace `elinks` with the terminal browser of your choice) ([screen reference](http://aperiodic.net/screen/quick_reference#scripting))
 
+If you're running WeeChat on OSX, use this trigger instead:
+```
+/trigger add cursor_url hsignal chat_url_open "" "" "/exec -bg open '${_chat_word}'"
+```
+
 ### Usage
 1. Enter cursor mode.
 2. Navigate to a link in the chat area with arrow keys.
