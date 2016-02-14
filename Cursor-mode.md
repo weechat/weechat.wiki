@@ -26,12 +26,14 @@ You need a keybinding:
 /key bindctxt cursor @chat:u hsignal:chat_url_open
 ```
 
+### screen
 If you are running WeeChat inside `screen` and want to open links in a terminal browser in other screen windows, use this trigger instead:
 ```
 /trigger addreplace cursor_url hsignal chat_url_open "" "" "/exec -bg screen -X screen elinks '${_chat_word}'"
 ```
 (replace `elinks` with the terminal browser of your choice) ([screen reference](http://aperiodic.net/screen/quick_reference#scripting))
 
+### OSX
 If you're running WeeChat on OSX, use this trigger instead:
 ```
 /trigger add cursor_url hsignal chat_url_open "" "" "/exec -bg open '${_chat_word}'"
