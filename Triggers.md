@@ -319,6 +319,23 @@ There is a little problem: we /who the user in case his host do not figure in th
 
 	/key bindctxt cursor @item(buffer_nicklist):B /window ${_window_number};/who ${nick};/wait 2s /perlexec my $infolist=weechat::infolist_get("irc_nick", "", '${server},${channel},${nick}')\;weechat::infolist_next($infolist)\;my $hostname = (split("@", weechat::infolist_string($infolist, "host")))[1]\;weechat::command("", '/trigger addreplace auto_kb_${server}_${channel}_${nick}_${date:%Y_%m_%d_%H_%M_%S} signal ${server},irc_in_join "\\${channel} =~ ${channel} && \\${host} =~ ' . $hostname . '" "" "/quote -server ${server} MODE ${channel} +b *!*@' . $hostname . '\;/command -buffer irc.${server}.${channel} irc /kick ${channel} ${nick} bye bye" "ok"')\;weechat::command("", '/kickban ${channel} ${nick} bye bye')\;weechat::infolist_free($infolist);/cursor stop
 
+#### Post-join Commands
+
+Use this to run a command *after* joining a channel, through `autojoin` or manually:
+
+    /trigger add [name] signal "irc_channel_opened" "${buffer[${tg_signal_data}].full_name} ~= [channel_name]" "" "[command]"
+
+Replace `[name]`, `[channel_name]`, and `[command]` with what you're after, of course.
+
+As as example, you may want to login to a channel bot, but said channel bot won't let you login to it unless you're in the same channel that it's in. Not a problem. Replace `[command]` with something like `/msg -server [server_name] [bot_nick] [msg_command]`, like this:
+
+    /msg -server freenode foobot login myname mypass
+
+Put it all together and the trigger should look close to this:
+
+    /trigger add postjoincmd signal "irc_channel_opened" "${buffer[${tg_signal_data}].full_name} ~= #funtimes" "" "/msg -server freenode chanbot login myname mypass"
+
+*Huge thanks to nils_2 and sims642 in `#weechat` for the information needed to put this together.*
 
 ## Stuck?
 
