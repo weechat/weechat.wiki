@@ -41,3 +41,6 @@
 
 	/alias add append /eval /set $1 ${$1}$2-
 
+##### Add colors to places without a dedicated color setting
+
+	/eval /set weechat.look.hotlist_prefix "${color:red}H: "
