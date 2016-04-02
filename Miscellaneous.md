@@ -44,3 +44,8 @@
 ##### Add colors to places without a dedicated color setting
 
 	/eval /set weechat.look.hotlist_prefix "${color:red}H: "
+
+##### Add current channel to autojoin
+
+	/alias add addautojoin  /eval /set irc.server.$server.autojoin ${irc.server.$server.autojoin},$channel
+
