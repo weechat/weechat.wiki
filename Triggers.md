@@ -323,7 +323,7 @@ There is a little problem: we /who the user in case his host do not figure in th
 
 Use this to run a command *after* joining a channel, through `autojoin` or manually:
 
-    /trigger add [name] signal "irc_channel_opened" "${buffer[${tg_signal_data}].full_name} ~= [channel_name]" "" "[command]"
+    /trigger add [name] signal "irc_channel_opened" "${buffer[${tg_signal_data}].full_name} =~ [channel_name]" "" "[command]"
 
 Replace `[name]`, `[channel_name]`, and `[command]` with what you're after, of course.
 
@@ -333,7 +333,7 @@ As as example, you may want to login to a channel bot, but said channel bot won'
 
 Put it all together and the trigger should look close to this:
 
-    /trigger add postjoincmd signal "irc_channel_opened" "${buffer[${tg_signal_data}].full_name} ~= #funtimes" "" "/msg -server freenode chanbot login myname mypass"
+    /trigger add postjoincmd signal "irc_channel_opened" "${buffer[${tg_signal_data}].full_name} =~ #funtimes" "" "/msg -server freenode chanbot login myname mypass"
 
 *Huge thanks to nils_2 and sims642 in `#weechat` for the information needed to put this together.*
 
