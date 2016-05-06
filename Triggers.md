@@ -319,7 +319,7 @@ There is a little problem: we /who the user in case his host do not figure in th
 
 	/key bindctxt cursor @item(buffer_nicklist):b /window ${_window_number};/who ${channel};/wait 2s /perlexec my $infolist = weechat::infolist_get("irc_nick", "", q(${server},${channel},${nick}))\;weechat::infolist_next($infolist)\;my $host = (split("@", weechat::infolist_string($infolist, "host")))[1]\;if (!defined($host)) { weechat::command("", q(/print -core I dont have the host of ${nick} please try again))\; } else { weechat::command("", q(/trigger addreplace auto_kb_${server}_${channel}_${date:%Y_%m_%d_%H_%M_%S} signal ${server},irc_in_join "\${channel} =~ ${channel} && \${host} =~ ) . $host . q(" "" "/command -buffer irc.${server}.${channel} irc /kickban ${channel} ${nick}!*@) . $host . q( bye bye" "ok"))\;weechat::command("", q(/kickban ${channel} ${nick} bye bye))\; } weechat::infolist_free($infolist);/cursor stop
 
-#### Post-join Commands
+##### Post-join Commands
 
 Use this to run a command *after* joining a channel, through `autojoin` or manually:
 
@@ -335,7 +335,13 @@ Put it all together and the trigger should look close to this:
 
     /trigger add postjoincmd signal "irc_channel_opened" "${buffer[${tg_signal_data}].full_name} =~ #funtimes" "" "/msg -server freenode chanbot login myname mypass"
 
-*Huge thanks to nils_2 and sims642 in `#weechat` for the information needed to put this together.*
+*Huge thanks to nils_2 and sim642 in `#weechat` for the information needed to put this together.*
+
+##### Show closed buffers
+Prints full buffer names into core buffer when they are closed. Useful for seeing what buffer you closed if you used `/close` accidentally.
+```
+/trigger add close_report signal "buffer_closing" "" "" "/print -core Buffer closed: ${buffer[${tg_signal_data}].full_name}"
+```
 
 ## Stuck?
 
