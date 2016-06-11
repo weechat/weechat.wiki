@@ -195,7 +195,7 @@ The `\n` in the regex part is needed because WeeChat's regex can not replace emp
 
 After creating this trigger you can run `/toggle_time` followed by format of time. For example: `/toggle_time %H:%M:%S`
 
-[toggle_time.py]: https://www.weechat.org/files/temp/scripts/toggle_time.py
+[toggle_time.py]: https://weechat.org/files/temp/scripts/toggle_time.py
 
 ##### Enable hotlist changes for buffers displayed in inactive windows (requires perlexec.pl)
 
@@ -347,6 +347,4 @@ Prints full buffer names into core buffer when they are closed. Useful for seein
 
 Remember /trigger monitor trigger_name and /debug tags (run again to disable).
 
-Documentation: http://weechat.org/files/doc/devel/weechat_user.en.html#trigger_plugin
-
-
+Documentation: https://weechat.org/files/doc/devel/weechat_user.en.html#trigger_plugin
