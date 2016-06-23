@@ -160,7 +160,7 @@ The above can be made generic using /alias like in the first example. irc_in_* i
 
 ##### Automatically try rejoining when blocked by join throttle
 
-	/trigger addreplace jointhrottle_retry signal *,irc_in2_480 "" "" "/print -buffer irc.server.${server} Attempting rejoin to ${channel} in 1 minute; /wait 60 /join -server ${server} ${channel}"
+	/trigger addreplace jointhrottle_retry signal *,irc_in2_480 "" "" "/print -buffer irc.server.${server} Attempting rejoin to ${channel} in 1 minute; /wait 60 /join -noswitch -server ${server} ${channel}"
 
 
 ## Block incoming messages
