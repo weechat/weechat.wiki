@@ -206,6 +206,10 @@ After creating this trigger you can run `/toggle_time` followed by format of tim
 	/set weechat.look.hotlist_add_conditions "${away} || ${buffer} != ${window.buffer}"
 	/trigger addreplace windowswitch signal window_switch "" "" "/perlexec weechat::buffer_set(weechat::window_get_pointer('${tg_signal_data}','buffer'), 'hotlist', -1);"
 
+##### under some circumstances its possible you see some artefacts after a buffer switch.
+
+/trigger add force_redraw signal "window_switch;buffer_switch" "" "" "/wait 1ms /redraw"
+
 
 ## Input line
 
