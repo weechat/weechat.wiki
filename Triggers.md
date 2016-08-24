@@ -1,3 +1,5 @@
+**IMPORTANT**: all these triggers require WeeChat >= 1.1.
+
 ## Change messages displayed
 
 ##### Display URLs in color 32 (blue)
