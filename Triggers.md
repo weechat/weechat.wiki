@@ -164,6 +164,10 @@ The above can be made generic using /alias like in the first example. irc_in_* i
 
 	/trigger addreplace jointhrottle_retry signal *,irc_in2_480 "" "" "/print -buffer irc.server.${server} Attempting rejoin to ${channel} in 1 minute; /wait 60 /join -noswitch -server ${server} ${channel}"
 
+##### Away log - print highlights to server buffer when you're away
+
+	/trigger add awaylog print "" "${tg_highlight} && ${away}" "" "/print -buffer server.${server} ${color:darkgray}${buffer.short_name} ${tg_prefix}${color:${weechat.color.chat_nick_suffix}}${weechat.look.nick_suffix} ${tg_message}"
+
 
 ## Block incoming messages
 
