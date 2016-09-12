@@ -98,6 +98,11 @@ Hides core.weechat messages for dim_ triggers (so your core buffer doensn't get 
 ##### Remove colors from nick and message (in channel #weechat)
 	/trigger add no_color modifier "weechat_print" "${channel} =~ #weechat && ${tg_tags} =~ ,irc_privmsg," "/(.*)/${tg_prefix_nocolor}\t${tg_message_nocolor}" ""
 
+##### Move znc messages to server buffer
+
+	/trigger add znctoserver modifier "irc_in_privmsg" "${host} == *status!znc@znc.in || ${host} == *controlpanel!znc@znc.in || ${host} == *identfile!znc@znc.in || ${host} == *q!znc@znc.in" "/.*//" "/print -buffer server.${server} znc: ${text}"
+
+
 ## React to incoming messages
 
 ##### Execute a command when "FlashCode" joins Channel #weechat on freenode
