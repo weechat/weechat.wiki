@@ -49,3 +49,7 @@
 
 	/alias add addautojoin  /eval /set irc.server.$server.autojoin ${irc.server.$server.autojoin},$channel
 
+##### Filter nick changes in which only letter case changes
+
+	/filter add changesamenick * irc_nick ^(\S+) is now known as \1$
+
