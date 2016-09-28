@@ -1,5 +1,8 @@
 ## Tips, aliases, keybindings, ideas...
-	
+
+##### Image of color settings
+![settings](http://anti.teamidiot.de/static/nei/*/Code/WeeChat/weechat-color-settings.png)
+
 ##### Set yourself away and detach
 
 	/alias add /detach /away -all away; /exec -bg tmux detach
