@@ -254,6 +254,10 @@ The second one is for inserting the value of localvar `last_nick` to input bar.
 
 [zerotab.py]: https://github.com/weechat/scripts/blob/master/python/zerotab.py
 
+##### Prevent sending commands as messages when preceded by space
+
+	/trigger add spacecmd modifier input_text_for_buffer "${tg_string} =~ ^\s+/" /.*// "/print "${tg_string_nocolor}" prevented"
+
 
 ## Keys
 
