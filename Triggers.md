@@ -366,6 +366,12 @@ Prints full buffer names into core buffer when they are closed. Useful for seein
 /trigger add close_report signal "buffer_closing" "" "" "/print -core Buffer closed: ${buffer[${tg_signal_data}].full_name}"
 ```
 
+##### Run /upgrade -quit on signal SIGTERM
+
+To run the command `/upgrade -quit` when SIGTERM is received by WeeChat:
+
+    /trigger add sigterm signal "2000|signal_sigterm" "" "" "/upgrade -quit" "ok_eat" "none"
+
 ## Stuck?
 
 Remember /trigger monitor trigger_name and /debug tags (run again to disable).
