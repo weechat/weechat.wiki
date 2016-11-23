@@ -1,4 +1,4 @@
-** weather: **
+**weather:**
 /alias add weather /exec -noflush curl -s http://wttr\.in/$1
 
 ##### Calculator (output to local buffer):
