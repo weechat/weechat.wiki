@@ -372,7 +372,7 @@ To run the command `/upgrade -quit` when SIGTERM is received by WeeChat:
 
     /trigger add sigterm signal "2000|signal_sigterm" "" "" "/upgrade -quit" "ok_eat" "none"
 
-#### jump to buffer with command: /<nn>
+#### jump to buffer with command: /\<nn\>
 /trigger add numberjump modifier "2000|input_text_for_buffer" "${tg_string} =~ ^/[0-9]+$" "=\/([0-9]+)=/buffer *${re:1}=" "" "" "none"
 
 ## Stuck?
