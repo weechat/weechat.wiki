@@ -332,6 +332,14 @@ Finally to test it just run `/trigger enable autoaway_idle_timer` and idle for 5
 	/trigger add upgrade_scripts signal day_changed "" "" "/script update;/wait 10s /script upgrade" "ok"
 
 
+## JOIN and PART
+
+##### will add/del a channel to autojoin option (trigger needs autojoinem.py script!)
+
+	/trigger add autojoin signal "*,irc_in_join" "" "" "/autojoinem add ${server} ${channel};/mute save" "ok" "none"
+	/trigger add autopart signal "*,irc_in_part" "" "" "/autojoinem del ${server} ${channel};/mute save" "ok" "none"
+
+
 ## Other
 
 ##### Kickban with mouse
