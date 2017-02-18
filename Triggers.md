@@ -6,6 +6,8 @@
 
 	/trigger add url_color modifier "weechat_print" "${tg_tags} !~ irc_quit" ";[a-z]+://\S+;${color:32}${re:0}${color:reset};" ""
 
+**Note:** Replace \S with [^ ] if you are on FreeBSD, otherwise links wont't be fully colored.
+
 ##### Modify messages starting with '>' to display green text
 
 	/trigger add greentext modifier "weechat_print" "${tg_message_nocolor} =~ ^>[^:._]" "/(.*)/${tg_prefix}\t${color:34}${tg_message}" ""
