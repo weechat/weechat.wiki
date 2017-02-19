@@ -1,48 +1,48 @@
 **IMPORTANT**: all these triggers require WeeChat >= 1.1.
 
+**Note:** You may need to replace `\S` with `[^ ]` on non-GNU platform (eg. FreeBSD).
+
 ## Change messages displayed
 
-##### Display URLs in color 32 (blue)
+#### Display URLs in color 32 (blue)
 
 	/trigger add url_color modifier "weechat_print" "${tg_tags} !~ irc_quit" ";[a-z]+://\S+;${color:32}${re:0}${color:reset};" ""
 
-**Note:** Replace \S with [^ ] if you are on FreeBSD, otherwise links wont't be fully colored.
-
-##### Modify messages starting with '>' to display green text
+#### Modify messages starting with '>' to display green text
 
 	/trigger add greentext modifier "weechat_print" "${tg_message_nocolor} =~ ^>[^:._]" "/(.*)/${tg_prefix}\t${color:34}${tg_message}" ""
 
-##### Darker join messages (with color 237)
+#### Darker join messages (with color 237)
 
 	/trigger add irc_join modifier 2000|weechat_print "${tg_tags} =~ ,irc_join," "/.*/${tg_prefix}\t${color:237}${tg_message_nocolor}"
 
-##### Customize JOIN message
+#### Customize JOIN message
 
 	/trigger add irc_join modifier 2000|weechat_print "${tg_tags} =~ ,irc_join," "/.*[^(]\((.*)\).*/${color:237}${tg_tag_nick} with host ${re:1} joined ${channel}/tg_message_nocolor /.*/${tg_prefix}\t${tg_message_nocolor}"
 
-##### Customize PART message
+#### Customize PART message
 
 	/trigger add irc_part modifier 2000|weechat_print "${tg_tags} =~ ,irc_part," "/.*[^(]\((.*)\).*\ (.*)/${color:237}${tg_tag_nick} with host ${re:1} part ${channel} with message ${re:2}/tg_message_nocolor /.*/${tg_prefix}\t${tg_message_nocolor}"
 
-##### Customize QUIT message
+#### Customize QUIT message
 
 	/trigger add irc_quit modifier 2000|weechat_print "${tg_tags} =~ ,irc_quit," "/.*[^(]\((.*)\).*\ (\(.*\))/${color:237}${tg_tag_nick} with host ${re:1} quit ${channel} with message ${re:2}/tg_message_nocolor /.*/${tg_prefix}\t${tg_message_nocolor}"
 
-##### Customize NICK message
+#### Customize NICK message
 
 	/trigger add irc_nick modifier 2000|weechat_print "${tg_tags} =~ ,irc_nick," "/.*irc_nick1_([^,]*),irc_nick2_([^,]*).*/You are now known as ${re:2}, formerly known as ${re:1}/tg_tags /.*/${tg_prefix}\t${tg_tags}"
 
-##### Colors for join/part/quit/nick/mode/disconnect
+#### Colors for join/part/quit/nick/mode/disconnect
 ![join/part/quit colors](http://weechat.arza.us/joinpartquit-colors.png)
 
 	/trigger add join modifier "weechat_print" "${tg_tags} =~ irc_join|irc_nick_back" ";\(\x1927([a-zA-Z0-9^~@:./_-]+)[^a-z]+\);${color:28}(${color:22}${re:1}${color:28}); ;([#&!]\S+);${color:0}${re:1};" ""
 	/trigger add part modifier "weechat_print" "${tg_tags} =~ irc_part" ";\(\x1927([a-zA-Z0-9^~@:./_-]+)[^a-z]+\);${color:124}(${color:88}${re:1}${color:124}); ;\(\x19...([^@]+)\x19..\);${color:124}(${color:88}${re:1}${color:124}); ;([#&]\S+);${color:238}${re:1}; ;([#&]\S+$);${color:0}${re:1};" ""
 	/trigger add quit modifier "weechat_print" "${tg_tags} =~ irc_quit" ";\(\x1927([a-zA-Z0-9^~@:./_-]+)[^a-z]+\);${color:88}(${color:52}${re:1}${color:88}); ;\(\x19...([^@]+)\x19..\);${color:88}(${color:52}${re:1}${color:88});" ""
-	/trigger add mode modifier "weechat_print" "${tg_tags} =~ irc_mode" ";Mode;${color:240}Mode; ; by ; ${color:240}by ; ;(\+\S+);${color:29}${re:1}; ;\[\W+(-\S+);[${color:137}${re:1};" ""
+	/trigger add mode modifier "weechat_print" "${tg_tags} =~ irc_mode" ";Mode;${color:240}Mode; ; by ; ${color:240}by ; ;(\+\S+);${color:29}${re:1}; ;\[\x1c(-\S+);[${color:137}${re:1};" ""
 	/trigger add nick modifier "weechat_print" "${tg_tags} =~ irc_nick" ";is now known as;${color:242}is now known as;" ""
 	/trigger add disconnect modifier "weechat_print" "${tg_tags} !~ . && ${tg_buffer} !~ irc.server." "; irc: disconnected from server;\t$${color:240}irc: disconnected from server$;" ""
 
-##### Append a label to messages from a certain user
+#### Append a label to messages from a certain user
 
 	/trigger add userlabel modifier "weechat_print" "" "/^[^@]+@(.+)$/${re:1}/tg_tag_host /^.+$/${re:0} ${color:darkgray}${plugins.var.trigger.userlabel.${tg_tag_host}}" ""
 
@@ -52,7 +52,7 @@ To test, set label `[idiot]` for user with host `unaffiliated/tomoe-mami/x-17697
 
 	/set plugins.var.trigger.userlabel.unaffiliated/tomoe-mami/x-1769741 [idiot]
 
-##### Relaybot
+#### Relaybot
 
 \<botnick\> \<foo\> message  -->  \<foo\> message
 
@@ -64,24 +64,24 @@ IRC message level change:
 
 	/trigger add relaybot2 modifier "irc_in2_privmsg" "${nick} == botnick" "/^(:)(botnick)(!\S+@\S+ )(PRIVMSG #channel :)<(\S+)> (.*)/${re:1}${re:5}${re:3}${re:4}${re:6}/" ""
 
-##### Relaybot 2
+#### Relaybot 2
 
 	/trigger add relaybot modifier "weechat_print" "${tg_tag_nick} =~ ${plugins.var.trigger.relaybot.nick}" "/^([^\t]*)\t<([^>]+)>\s?(.*)$/ ${info:irc_nick_color,${re:2}}${re:2}\t${re:3}/" ""
 
 Create option `plugins.var.trigger.relaybot.nick` and into it write a regex by which nicknames are matched for relay bots, for example `^relaybot*$`.
 
-##### Colors messages based on gender
+#### Colors messages based on gender
 
 Shows messages in pink when a woman is talking and blue if he's a man. You need to enable the mouse. Then press the middle-click button on a nickname in the nicklist and press 'f' if she's a woman or 'm' for a man.
 
 	/key bindctxt cursor @item(buffer_nicklist):f /window ${_window_number};/trigger add female_${nick} modifier weechat_print "\${tg_tags} =~ ,irc_privmsg, && \${tg_tag_nick} == ${nick}" "/(.*)/\${tg_prefix}\t\${color:magenta}\${tg_message}/";/cursor stop
 	/key bindctxt cursor @item(buffer_nicklist):m /window ${_window_number};/trigger add male_${nick} modifier weechat_print "\${tg_tags} =~ ,irc_privmsg, && \${tg_tag_nick} == ${nick}" "/(.*)/\${tg_prefix}\t\${color:lightblue}\${tg_message}/";/cursor stop
 
-##### Color your own messages
+#### Color your own messages
 
 	/trigger add color_my_lines modifier "weechat_print" "${tg_tags} =~ ,nick_YOURNICK," "/.*/${tg_prefix}\t${color:196}${tg_message_nocolor}" ""
 
-##### Dim messages coming from a certain nick (alternative to ignoring)
+#### Dim messages coming from a certain nick (alternative to ignoring)
 Adds /dim and /undim commands
 
 ![screenshot of dimmed user](https://jii.moe/Vk6XBqV4l.png)
@@ -97,21 +97,21 @@ Hides core.weechat messages for dim_ triggers (so your core buffer doensn't get 
 
 	/filter add block_dim_messages core.weechat no_trigger dim_
 
-##### Remove colors from nick and message (in channel #weechat)
+#### Remove colors from nick and message (in channel #weechat)
 	/trigger add no_color modifier "weechat_print" "${channel} =~ #weechat && ${tg_tags} =~ ,irc_privmsg," "/(.*)/${tg_prefix_nocolor}\t${tg_message_nocolor}" ""
 
-##### Move znc messages to server buffer
+#### Move znc messages to server buffer
 
 	/trigger add znctoserver modifier "irc_in_privmsg" "${host} == *status!znc@znc.in || ${host} == *controlpanel!znc@znc.in || ${host} == *identfile!znc@znc.in || ${host} == *q!znc@znc.in" "/.*//" "/print -buffer server.${server} znc: ${text}"
 
 
 ## React to incoming messages
 
-##### Execute a command when "FlashCode" joins Channel #weechat on freenode
+#### Execute a command when "FlashCode" joins Channel #weechat on freenode
 
 	/trigger add jnotify signal *,irc_in_join "${server}.${channel}.${nick} =~ freenode.#weechat.FlashCode" "" "/shell beep -f 400"
 
-##### Show a libnotify desktop notification via `notify-send`
+#### Show a libnotify desktop notification via `notify-send`
 
 *More complicated than it needs to be because it HTML escapes "\", """, "&", "<" and ">" because of [libnotify oddities](https://wiki.ubuntu.com/NotificationDevelopmentGuidelines#If_a_notification_uses_a_.2BIBw.3C.2BIB0_or_.2BIBw.26.2BIB0_character.2C_and_it_has_missing_or_wrong_text) and uses `tg_message` as a temporary variable.*
 
@@ -121,19 +121,19 @@ Also notify on private messages:
 
 	/trigger add osd2 print '' '(${tg_highlight} || ${tg_tag_notify} == private) && ${buffer.notify} > 0' '/.*/${weechat.look.nick_prefix}${tg_prefix_nocolor}${weechat.look.nick_suffix} ${tg_message_nocolor}/ /&/&amp;/ /[\\]/&#92;/ /"/&quot;/ /</&lt;/ />/&gt;/' '/exec -norc -nosw notify-send -i weechat "${buffer.full_name}" "${tg_message}"'
 
-##### Auto-respond with "pong" to "ping" queries
+#### Auto-respond with "pong" to "ping" queries
 
 	/trigger add pong print "" "${type} == private && ${tg_message} == ping" "" "pong"
 
-##### Auto-respond with "nick: bar" to someone saying ".foo"
+#### Auto-respond with "nick: bar" to someone saying ".foo"
 
 	/trigger add foobar print "" "${tg_notify} && ${tg_tag_nick} && ${tg_message_nocolor} == .foo" "" "${tg_tag_nick}: bar"
 
-##### Respond a given text embedded in "((my text))"
+#### Respond a given text embedded in "((my text))"
 
 	/trigger add respond print "" "${tg_message_nocolor} =~ \(\((.*)\)\)" "/.*\(\((.*)\)\).*/${re:1}/" "your text: ${tg_message}" "ok"
 
-##### Run /whois when a query buffer is opened (v. 1.3+)
+#### Run /whois when a query buffer is opened (v. 1.3+)
 
 	/trigger add whois_on_query signal irc_pv_opened
 	/trigger set whois_on_query command /command -buffer ${buffer[${tg_signal_data}].full_name} * wii ${buffer[${tg_signal_data}].local_variables.channel}
@@ -151,7 +151,7 @@ A few notes:
    local variable `channel` (not to be confused with IRC channel). That's why we use
    `${buffer[${tg_signal_data}].local_variables.channel}` for `/wii` parameter.
 
-##### Automatic mode
+#### Automatic mode
 
 Create an Alias called aop that allows you to op (or any other mode +o, +v) a user based on their host on channel join (useful for networks without services) -- You have to use /aop on the buffer you want the auto op on, also this now works on networks other than freenode but you will need at least WeeChat 1.0-dev (git: v0.4.3-566-gfe872f2) [May 28th] as there was a bug originally.
 
@@ -159,7 +159,7 @@ Create an Alias called aop that allows you to op (or any other mode +o, +v) a us
 
 	/aop *!*@example.org name
 
-##### Temporary topic lock
+#### Temporary topic lock
 
 Sometimes you want people to be able to change the topic in your channel but you'd like to enforce a delay before the topic can be set again, thus when topic changes set +t, wait, set -t -- Example for channel ##vp on server named "freenode" (look at /help wait to adjust the delay):
 
@@ -167,42 +167,42 @@ Sometimes you want people to be able to change the topic in your channel but you
 
 The above can be made generic using /alias like in the first example. irc_in_* is a signal name, this can be very useful, as you can see irc_in_join and irc_in_topic were used, but there are many more, just look at the tags.
 
-##### Automatically try rejoining when blocked by join throttle
+#### Automatically try rejoining when blocked by join throttle
 
 	/trigger addreplace jointhrottle_retry signal *,irc_in2_480 "" "" "/print -buffer irc.server.${server} Attempting rejoin to ${channel} in 1 minute; /wait 60 /join -noswitch -server ${server} ${channel}"
 
-##### Away log - print highlights to server buffer when you're away
+#### Away log - print highlights to server buffer when you're away
 
 	/trigger add awaylog print "" "${tg_highlight} && ${away}" "" "/print -buffer server.${server} ${color:darkgray}${buffer.short_name} ${tg_prefix}${color:${weechat.color.chat_nick_suffix}}${weechat.look.nick_suffix} ${tg_message}"
 
 
 ## Block incoming messages
 
-##### Block all IRC CTCP messages except ACTION (`/me`)
+#### Block all IRC CTCP messages except ACTION (`/me`)
 
 	/trigger add block_ctcp modifier "irc_in_privmsg" "${arguments} =~ ^[^ ]+ :${\x01}.*${\x01}$ && ${arguments} !~ ^[^ ]+ :${\x01}ACTION" "/.*//"
 
-##### Block query from nick "FlashCode"
+#### Block query from nick "FlashCode"
 
 "channel" has to be your own nick
 
 	/trigger add block_query_FlashCode modifier "irc_in_privmsg" "${tg_modifier_data} == freenode && ${nick} == FlashCode && ${channel} == ${info:irc_nick,${server}}" "/.*//" ""
 
-##### Block private messages from users without +x usermode (QuakeNet and UnderNet)
+#### Block private messages from users without +x usermode (QuakeNet and UnderNet)
 
 	/trigger add quakenet_undernet_pm signal quakenet,irc_in_privmsg;undernet,irc_in_privmsg "${host} !~ (users.quakenet.org|users.undernet.org|znc@znc.in) && ${channel} == ${info:irc_nick,${server}}" "" "/msg -server ${server} ${nick} Please set the umode +x to chat with me.;/quote -server ${server} silence +${host}" "ok"
 
 
 ## Modify outgoing messages
 
-##### Replace outgoing IRC messages, like text_replace.py
+#### Replace outgoing IRC messages, like text_replace.py
 
 	/trigger add replacebox modifier irc_out1_PRIVMSG "" "/\[x\]/☑/ /\[ \]/☐"
 
 
 ## Display
 
-##### Toggle time display on buffer, like [toggle_time.py][]
+#### Toggle time display on buffer, like [toggle_time.py][]
 
 	/trigger add cmd_toggle_time command toggle_time
 	/trigger set cmd_toggle_time regex /.*/${weechat.look.buffer_time_format}\n/tg_argv0 /^[^\n]+\n$//tg_argv0 /^\n$/${tg_argv1}/tg_argv0
@@ -214,33 +214,33 @@ After creating this trigger you can run `/toggle_time` followed by format of tim
 
 [toggle_time.py]: https://weechat.org/files/temp/scripts/toggle_time.py
 
-##### Enable hotlist changes for buffers displayed in inactive windows (requires perlexec.pl)
+#### Enable hotlist changes for buffers displayed in inactive windows (requires perlexec.pl)
 
 	/set weechat.look.hotlist_add_conditions "${away} || ${buffer} != ${window.buffer}"
 	/trigger addreplace windowswitch signal window_switch "" "" "/perlexec weechat::buffer_set(weechat::window_get_pointer('${tg_signal_data}','buffer'), 'hotlist', -1);"
 
-##### Fix artefacts seen in some circumstances after a buffer switch
+#### Fix artefacts seen in some circumstances after a buffer switch
 
 	/trigger add force_redraw signal "window_switch;buffer_switch" "" "" "/wait 1ms /redraw"
 
 
 ## Input line
 
-##### Remove spaces at the end of message/command sent
+#### Remove spaces at the end of message/command sent
 
 	/trigger add spaces_out modifier "input_text_for_buffer" "" "/ +$//"
 
-##### Different color for commands
+#### Different color for commands
 
 	/trigger add input_command_color modifier "input_text_display" "${tg_string} =~ ^/($|[^/])" "#/(.+)#${color:39}/${color:74}${re:1}#"
 
-##### Preview colors of `weechat.color.chat_nick_colors` in input bar ([demo](http://gfycat.com/EquatorialDenseGoldenretriever))
+#### Preview colors of `weechat.color.chat_nick_colors` in input bar ([demo](http://gfycat.com/EquatorialDenseGoldenretriever))
 
 	/trigger add preview_nick_colors modifier 2000|input_text_display
 	/trigger set preview_nick_colors conditions ${tg_string} =~ ^/set\s+weechat\.color\.chat_nick_colors\s+
 	/trigger set preview_nick_colors regex /^\S+\s+\S+(.+)$/${re:1}/tg_string_nocolor /([^",]+)/${color:${re:1}}${re:1}${color:default}/tg_string_nocolor /^(\S+\s+\S+).*$/${re:1}${tg_string_nocolor}/tg_string
 
-##### Tab-complete to the last nickname who sent a message to current channel
+#### Tab-complete to the last nickname who sent a message to current channel
 
 Similar to script [zerotab.py][], this will complete the last nickname who sent message to current channel if you press Tab while Weechat's input is empty. It needs two triggers. The first one is for watching incoming message and putting the nickname who sent that message into buffer's localvar `last_nick`.
 
@@ -256,14 +256,14 @@ The second one is for inserting the value of localvar `last_nick` to input bar.
 
 [zerotab.py]: https://github.com/weechat/scripts/blob/master/python/zerotab.py
 
-##### Prevent sending commands as messages when preceded by space
+#### Prevent sending commands as messages when preceded by space
 
 	/trigger add spacecmd modifier input_text_for_buffer "${tg_string} =~ ^\s+/" /.*// "/print "${tg_string_nocolor}" prevented"
 
 
 ## Keys
 
-##### Run on key combo
+#### Run on key combo
 Prints `TEST` to core buffer when `meta-t` is pressed:
 
 	/trigger add key_test signal key_combo_default "${tg_signal_data} == ${\01}[t" "" "/print -core TEST"
@@ -274,22 +274,22 @@ To use modifiers in `key_combo_*` signal triggers the following has to be taken 
 
 ## Relay
 
-##### Clear away on relay connect
+#### Clear away on relay connect
 
 	/trigger add relay_awayclear signal relay_client_connected "" "" "/away -all"
 
-##### Set away on relay disconnect
+#### Set away on relay disconnect
 
 	/trigger add relay_setaway signal relay_client_disconnected "" "" "/away -all I am away"
 
-##### Set away when last relay client disconnects
+#### Set away when last relay client disconnects
 
 	/trigger add relay_setaway signal relay_client_disconnected "${info:relay_client_count,connected} == 0" "" "/away -all I am away"
 
 
 ## Timers
 
-##### Auto-away
+#### Auto-away
 
 We can use trigger to automatically set away status after certain amount of inactivity. A `timer` trigger will be used for checking `${info:inactivity}` (variable that contains the amount of seconds with no key/mouse activity) and setting the away status. For removing the away status, we'll use a `signal key_pressed` trigger. There is one problem with `signal key_pressed`. Weechat treats special keys like arrow up/F1/Home/etc as multiple "keys" (for example, arrow up is `^[`, `[`, and `A`) and will call the trigger multiple times. This means we can not simply use `/away` inside this trigger to remove the away status because it will send IRC command `AWAY` to server multiple times. We're going to need a custom away command.
 
@@ -329,22 +329,15 @@ Next is the key pressed trigger:
 
 Finally to test it just run `/trigger enable autoaway_idle_timer` and idle for 5 minutes.
 
-##### Upgrade scripts at midnight
+#### Upgrade scripts at midnight
 
 	/trigger add upgrade_scripts signal day_changed "" "" "/script update;/wait 10s /script upgrade" "ok"
 
 
-## JOIN and PART
-
-##### will add/del a channel to autojoin option (trigger needs autojoinem.py script!)
-
-	/trigger add autojoin signal "*,irc_in_join" "" "" "/autojoinem add ${server} ${channel};/mute save" "ok" "none"
-	/trigger add autopart signal "*,irc_in_part" "" "" "/autojoinem del ${server} ${channel};/mute save" "ok" "none"
-
 
 ## Other
 
-##### Kickban with mouse
+#### Kickban with mouse
 
 Auto kick ban a user with his host when you press 'B' on a nick in cursor mode (you need the perlexec.pl script).
 
@@ -352,38 +345,45 @@ There is a little problem: we /who the user in case his host do not figure in th
 
 	/key bindctxt cursor @item(buffer_nicklist):b /window ${_window_number};/who ${channel};/wait 2s /perlexec my $infolist = weechat::infolist_get("irc_nick", "", q(${server},${channel},${nick}))\;weechat::infolist_next($infolist)\;my $host = (split("@", weechat::infolist_string($infolist, "host")))[1]\;if (!defined($host)) { weechat::command("", q(/print -core I dont have the host of ${nick} please try again))\; } else { weechat::command("", q(/trigger addreplace auto_kb_${server}_${channel}_${date:%Y_%m_%d_%H_%M_%S} signal ${server},irc_in_join "\${channel} =~ ${channel} && \${host} =~ ) . $host . q(" "" "/command -buffer irc.${server}.${channel} irc /kickban ${channel} ${nick}!*@) . $host . q( bye bye" "ok"))\;weechat::command("", q(/kickban ${channel} ${nick} bye bye))\; } weechat::infolist_free($infolist);/cursor stop
 
-##### Post-join Commands
+#### Post-join Commands
 
 Use this to run a command *after* joining a channel, through `autojoin` or manually:
 
-    /trigger add [name] signal "irc_channel_opened" "${buffer[${tg_signal_data}].full_name} =~ [channel_name]" "" "[command]"
+	/trigger add [name] signal "irc_channel_opened" "${buffer[${tg_signal_data}].full_name} =~ [channel_name]" "" "[command]"
 
 Replace `[name]`, `[channel_name]`, and `[command]` with what you're after, of course.
 
 As as example, you may want to login to a channel bot, but said channel bot won't let you login to it unless you're in the same channel that it's in. Not a problem. Replace `[command]` with something like `/msg -server [server_name] [bot_nick] [msg_command]`, like this:
 
-    /msg -server freenode foobot login myname mypass
+	/msg -server freenode foobot login myname mypass
 
 Put it all together and the trigger should look close to this:
 
-    /trigger add postjoincmd signal "irc_channel_opened" "${buffer[${tg_signal_data}].full_name} =~ #funtimes" "" "/msg -server freenode chanbot login myname mypass"
+	/trigger add postjoincmd signal "irc_channel_opened" "${buffer[${tg_signal_data}].full_name} =~ #funtimes" "" "/msg -server freenode chanbot login myname mypass"
 
 *Huge thanks to nils_2 and sim642 in `#weechat` for the information needed to put this together.*
 
-##### Show closed buffers
+#### Show closed buffers
 Prints full buffer names into core buffer when they are closed. Useful for seeing what buffer you closed if you used `/close` accidentally.
-```
-/trigger add close_report signal "buffer_closing" "" "" "/print -core Buffer closed: ${buffer[${tg_signal_data}].full_name}"
-```
 
-##### Run /upgrade -quit on signal SIGTERM
+	/trigger add close_report signal "buffer_closing" "" "" "/print -core Buffer closed: ${buffer[${tg_signal_data}].full_name}"
+
+
+#### Run /upgrade -quit on signal SIGTERM
 
 To run the command `/upgrade -quit` when SIGTERM is received by WeeChat:
 
-    /trigger add sigterm signal "2000|signal_sigterm" "" "" "/upgrade -quit" "ok_eat" "none"
+	/trigger add sigterm signal "2000|signal_sigterm" "" "" "/upgrade -quit" "ok_eat" "none"
 
-#### jump to buffer with command: /\<nn\>
-/trigger add numberjump modifier "2000|input_text_for_buffer" "${tg_string} =~ ^/[0-9]+$" "=\/([0-9]+)=/buffer *${re:1}=" "" "" "none"
+#### Jump to buffer with command: /\<nn\>
+
+	/trigger add numberjump modifier "2000|input_text_for_buffer" "${tg_string} =~ ^/[0-9]+$" "=\/([0-9]+)=/buffer *${re:1}=" "" "" "none"
+
+#### Add/remove a channel to autojoin option (requires autojoinem.py)
+
+	/trigger add autojoin signal "*,irc_in_join" "" "" "/autojoinem add ${server} ${channel};/mute save" "ok" "none"
+	/trigger add autopart signal "*,irc_in_part" "" "" "/autojoinem del ${server} ${channel};/mute save" "ok" "none"
+
 
 ## Stuck?
 
