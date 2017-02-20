@@ -219,6 +219,9 @@ After creating this trigger you can run `/toggle_time` followed by format of tim
 	/set weechat.look.hotlist_add_conditions "${away} || ${buffer} != ${window.buffer}"
 	/trigger addreplace windowswitch signal window_switch "" "" "/perlexec weechat::buffer_set(weechat::window_get_pointer('${tg_signal_data}','buffer'), 'hotlist', -1);"
 
+#### Reset read marker when switching away from a buffer displayed in an inactive window (requires perlexec.pl)
+	/trigger add bufferswitch signal "buffer_switch" "" "" "/perlexec weechat::buffer_set(weechat::hdata_get_list(weechat::hdata_get('buffer'),'gui_buffer_last_displayed'), 'unread', 0)\;"
+
 #### Fix artefacts seen in some circumstances after a buffer switch
 
 	/trigger add force_redraw signal "window_switch;buffer_switch" "" "" "/wait 1ms /redraw"
