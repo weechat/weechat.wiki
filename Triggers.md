@@ -109,7 +109,7 @@ Hides core.weechat messages for dim_ triggers (so your core buffer doensn't get 
 
 #### Execute a command when "FlashCode" joins Channel #weechat on freenode
 
-	/trigger add jnotify signal *,irc_in_join "${server}.${channel}.${nick} =~ freenode.#weechat.FlashCode" "" "/shell beep -f 400"
+	/trigger add jnotify signal *,irc_in_join "${server}.${channel}.${nick} =~ freenode.#weechat.FlashCode" "" "/exec -bg beep -f 400"
 
 #### Show a libnotify desktop notification via `notify-send`
 
