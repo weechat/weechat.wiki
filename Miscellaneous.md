@@ -1,58 +1,59 @@
 ## Tips, aliases, keybindings, ideas...
 
-##### Image of color settings
+#### Image of color settings
 ![settings](http://anti.teamidiot.de/static/nei/*/Code/WeeChat/weechat-color-settings.png)
 
-##### Set yourself away and detach
+#### Set yourself away and detach
 
 	/alias add /detach /away -all away; /exec -bg tmux detach
 	
-##### Fast-forward your buffer
+#### Fast-forward your buffer
 
 	/alias add /ff /repeat -interval 500 $1 /window scroll +1
 	
-##### /on, /off, /toggle
+#### /on, /off, /toggle
 
 	/alias add /on /set $1 on
 	/alias add /off /set $1 off
 	/alias add /toggle set $1 toggle
 	
-##### Modify a key binding
+#### Modify a key binding
 
 	/key bind meta-+ /input insert /bind\x20; /input grab_key_command
 	
-##### Go to cursor mode on the last chat line
+#### Go to cursor mode on the last chat line
 
 	/cursor go status ; /cursor move up ; /cursor move area_right ; /cursor move up ; /cursor move up
 	
-##### Swap two non-active windows
+#### Swap two non-active windows
 
 	/window swap -window 2 right
 	
-##### Scroll an hour up/down
+#### Scroll an hour up/down
 
 	/key bind meta-P /window scroll -1h
 	/key bind meta-N /window scroll +1h
 
 (alt-shift-p/n)
 
-##### Test a pending script
+#### Test a pending script
 
 	/alias add /runpendingscript /exec -norc wget -P /tmp/ 'http://weechat.org/files/scripts/pending/$1' ; /wait 1 /script load /tmp/$1
 
-##### Append to a setting
+#### Append to a setting
 
 	/alias add append /eval /set $1 ${$1}$2-
 
-##### Add colors to places without a dedicated color setting
+#### Add colors to places without a dedicated color setting
 
 	/eval /set weechat.look.hotlist_prefix "${color:red}H: "
 
-##### Add current channel to autojoin
+#### Add current channel to autojoin
 
 	/alias add addautojoin  /eval /set irc.server.$server.autojoin ${irc.server.$server.autojoin},$channel
 
-##### Filter nick changes in which only letter case changes
+#### Filter nick changes in which only letter case changes
 
 	/filter add changesamenick * irc_nick ^(\S+) is now known as \1$
+
 
