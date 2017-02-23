@@ -56,4 +56,8 @@
 
 	/filter add changesamenick * irc_nick ^(\S+) is now known as \1$
 
+#### Use normal nick suffix in same nick prefix
+
+	/eval /set weechat.look.prefix_same_nick ${color:${weechat.color.chat_nick_suffix}}${weechat.look.nick_suffix}
+
 
