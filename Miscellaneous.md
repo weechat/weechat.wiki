@@ -14,11 +14,11 @@
 
 	/alias add /ff /repeat -interval 500 $1 /window scroll +1
 	
-#### /on, /off, /toggle
+#### /on, /off, /toggle an option (boolean)
 
 	/alias add /on /set $1 on
 	/alias add /off /set $1 off
-	/alias add /toggle set $1 toggle
+	/alias add /toggle /set $1 toggle
 
 #### Append to a setting
 
