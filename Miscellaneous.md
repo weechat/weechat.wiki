@@ -52,13 +52,15 @@
 
 	/alias add addautojoin  /eval /set irc.server.$server.autojoin ${irc.server.$server.autojoin},$channel
 
+## Filter
+
 #### Filter nick changes in which only letter case changes
 
 	/filter add changesamenick * irc_nick ^(\S+) is now known as \1$
 
 #### filter join/left/quit/nick messages in backlog (for english only!)
 
-       /filter add backlogtidy * logger_backlog ^\S+ \(\S+\) has (joined|left|quit) |^\S+ is now known as \S+$
+        /filter add backlogtidy * logger_backlog ^\S+ \(\S+\) has (joined|left|quit) |^\S+ is now known as \S+$
 
 #### Use normal nick suffix in same nick prefix
 
