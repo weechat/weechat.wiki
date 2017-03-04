@@ -4,7 +4,7 @@
 ![settings](http://anti.teamidiot.de/static/nei/*/Code/WeeChat/weechat-color-settings.png)
 
 
-## aliases
+## Aliases
 
 #### Set yourself away and detach
 
@@ -33,7 +33,7 @@
 	/alias add /runpendingscript /exec -norc wget -P /tmp/ 'http://weechat.org/files/scripts/pending/$1' ; /wait 1 /script load /tmp/$1
 
 
-## keybindings
+## Keybindings
 	
 #### Modify a key binding
 
@@ -56,7 +56,7 @@
         /filter add backlogtidy * logger_backlog ^\S+ \(\S+\) has (joined|left|quit) |^\S+ is now known as \S+$
 
 
-## miscellaneous
+## Miscellaneous
 
 #### Go to cursor mode on the last chat line
 
