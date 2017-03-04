@@ -56,16 +56,14 @@
 
 	/filter add changesamenick * irc_nick ^(\S+) is now known as \1$
 
+#### filter join/left/quit/nick messages in backlog (for english only!)
+
+       /filter add backlogtidy * logger_backlog ^\S+ \(\S+\) has (joined|left|quit) |^\S+ is now known as \S+$
+
 #### Use normal nick suffix in same nick prefix
 
 	/eval /set weechat.look.prefix_same_nick ${color:${weechat.color.chat_nick_suffix}}${weechat.look.nick_suffix}
 
-
 #### backup weechat configs
 
        tar --exclude ~/.weechat/logs -acvf ~/weechat-backup-$(date +%y-%m-%d).tar.gz ~/.weechat
-
-
-#### filter join/left/quit/nick messages in backlog (for english only!)
-
-       /filter add backlogtidy * logger_backlog ^\S+ \(\S+\) has (joined|left|quit) |^\S+ is now known as \S+$
