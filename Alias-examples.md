@@ -1,6 +1,6 @@
-##### weather:
+##### show weather forecast (localisation in example is german):
 
-/alias add weather /exec -noflush curl -s http://wttr\.in/$1
+/alias add weather /exec -noflush curl -s http://wttr\.in/$1?lang=de
 
 ##### Calculator (output to local buffer):
 
@@ -12,7 +12,7 @@
 
 ##### shorten url (output to channel):
 
-/alias add shoren /exec -o -norc curl -s http://tinyurl.com/api-create.php?url=$1
+/alias add shorten /exec -o -norc curl -s http://tinyurl.com/api-create.php?url=$1
 
 #### filter a nick for 2 hours
 
