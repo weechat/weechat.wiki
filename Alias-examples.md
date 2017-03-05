@@ -13,3 +13,33 @@
 ##### shorten url (output to channel):
 
 /alias add shoren /exec -o -norc curl -s http://tinyurl.com/api-create.php?url=$1
+
+#### filter a nick for 2 hours
+
+/alias nf /mute filter add $1 * nick_$1,irc_nick2_$1  * ; /mute /filter add $1_2 * * $1 ;/wait 2h /mute filter del $1 ;/wait 2h /mute filter del $1_2
+
+#### Set yourself away and detach
+
+	/alias add /detach /away -all away; /exec -bg tmux detach
+	
+#### Fast-forward your buffer
+
+	/alias add /ff /repeat -interval 500 $1 /window scroll +1
+	
+#### /on, /off, /toggle an option (boolean)
+
+	/alias add /on /set $1 on
+	/alias add /off /set $1 off
+	/alias add /toggle /set $1 toggle
+
+#### Append to a setting
+
+	/alias add append /eval /set $1 ${$1}$2-
+
+#### Add current channel to autojoin
+
+	/alias add addautojoin  /eval /set irc.server.$server.autojoin ${irc.server.$server.autojoin},$channel
+
+#### Test a pending script
+
+	/alias add /runpendingscript /exec -norc wget -P /tmp/ 'http://weechat.org/files/scripts/pending/$1' ; /wait 1 /script load /tmp/$1
