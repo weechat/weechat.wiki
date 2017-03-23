@@ -1,23 +1,3 @@
-##### show weather forecast (localisation in example is german):
-
-/alias add weather /exec -noflush curl -s http://wttr\.in/$1?lang=de
-
-##### Calculator (output to local buffer):
-
-/alias add calc /exec -norc awk -vstring="$* = " "BEGIN{ print string, $* }"
-
-##### Calculator 2 (output to channel):
-
-/alias add calc /exec -sh -o echo '$*' | bc
-
-##### shorten url (output to channel):
-
-/alias add shorten /exec -o -norc curl -s http://tinyurl.com/api-create.php?url=$1
-
-#### filter a nick for 2 hours
-
-/alias nf /mute filter add $1 * nick_$1,irc_nick2_$1  * ; /mute /filter add $1_2 * * $1 ;/wait 2h /mute filter del $1 ;/wait 2h /mute filter del $1_2
-
 #### Set yourself away and detach
 
 	/alias add /detach /away -all away; /exec -bg tmux detach
@@ -43,3 +23,24 @@
 #### Test a pending script
 
 	/alias add /runpendingscript /exec -norc wget -P /tmp/ 'http://weechat.org/files/scripts/pending/$1' ; /wait 1 /script load /tmp/$1
+
+#### Show weather forecast (localisation in example is german):
+
+	/alias add weather /exec -noflush curl -s http://wttr\.in/$1?lang=de
+
+#### Calculator (output to local buffer):
+
+	/alias add calc /exec -norc awk -vstring="$* = " "BEGIN{ print string, $* }"
+
+#### Calculator 2 (output to channel):
+
+	/alias add calc /exec -sh -o echo '$*' | bc
+
+#### Shorten url (output to channel):
+
+	/alias add shorten /exec -o -norc curl -s http://tinyurl.com/api-create.php?url=$1
+
+#### Filter a nick for 2 hours
+
+	/alias nf /mute filter add $1 * nick_$1,irc_nick2_$1  * ; /mute /filter add $1_2 * * $1 ;/wait 2h /mute filter del $1 ;/wait 2h /mute filter del $1_2
+
