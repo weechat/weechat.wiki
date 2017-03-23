@@ -1,30 +1,7 @@
 ## Tips, keybindings, ideas...
 
 #### Image of color settings
-![settings](http://anti.teamidiot.de/static/nei/*/Code/WeeChat/weechat-color-settings.png)
-
-
-## autostart tmux + WeeChat
-```
-## Environment
-# To avoid having to type absolute paths, append output of `printf "$PATH"`
-PATH=
-# Locale you wish to use
-LANG=fi_FI.UTF-8
-# Timezone
-TZ=Europe/Helsinki
-
-# The actual autostart magic
-@reboot sleep 500 && tmux -2u new-session -s auto -d && tmux send -t auto weechat ENTER
-```
-
--    `@reboot` = tell cron to do this on reboot
--    `sleep 500` = the shell where I intent to use this primarily is using NFS and I think it’s reasonable to expect everything to be mounted in five minutes.
--    `tmux -2u` = force enable 256 colors & UTF-8
--    `new-session -s auto -d` = start a new session with name `auto` (as in automatically started) and detach it
--    `tmux send -t auto weechat ENTER` type `weechat` to tmux session named auto and press ENTER to execute it.
-
-
+[![settings](http://weechat.arza.us/weechat-color-settings-small.png)](http://anti.teamidiot.de/static/nei/*/Code/WeeChat/weechat-color-settings.png)
 ## Keybindings
 
 #### Modify a key binding
@@ -43,9 +20,9 @@ TZ=Europe/Helsinki
 
 	/filter add changesamenick * irc_nick ^(\S+) is now known as \1$
 
-#### filter join/left/quit/nick messages in backlog (for english only!)
+#### Filter join/left/quit/nick messages in backlog (for english only!)
 
-        /filter add backlogtidy * logger_backlog ^\S+ \(\S+\) has (joined|left|quit) |^\S+ is now known as \S+$
+	/filter add backlogtidy * logger_backlog ^\S+ \(\S+\) has (joined|left|quit) |^\S+ is now known as \S+$
 
 
 ## Miscellaneous
@@ -66,7 +43,27 @@ TZ=Europe/Helsinki
 
 	/eval /set weechat.look.prefix_same_nick ${color:${weechat.color.chat_nick_suffix}}${weechat.look.nick_suffix}
 
-#### backup weechat configs
+#### Backup weechat configs
 
-       tar --exclude ~/.weechat/logs -acvf ~/weechat-backup-$(date +%y-%m-%d).tar.gz ~/.weechat
-       /exec -sh -bg tar --exclude ~/.weechat/logs -acvf ~/weechat-backup-$(date +%y-%m-%d).tar.gz ~/.weechat
+	tar --exclude ~/.weechat/logs -acvf ~/weechat-backup-$(date +%y-%m-%d).tar.gz ~/.weechat
+	/exec -sh -bg tar --exclude ~/.weechat/logs -acvf ~/weechat-backup-$(date +%y-%m-%d).tar.gz ~/.weechat
+
+#### Autostart tmux + WeeChat
+```
+## Environment
+# To avoid having to type absolute paths, append output of `printf "$PATH"`
+PATH=
+# Locale you wish to use
+LANG=fi_FI.UTF-8
+# Timezone
+TZ=Europe/Helsinki
+
+# The actual autostart magic
+@reboot sleep 500 && tmux -2u new-session -s auto -d && tmux send -t auto weechat ENTER
+```
+
+-    `@reboot` = tell cron to do this on reboot
+-    `sleep 500` = the shell where I intent to use this primarily is using NFS and I think it’s reasonable to expect everything to be mounted in five minutes.
+-    `tmux -2u` = force enable 256 colors & UTF-8
+-    `new-session -s auto -d` = start a new session with name `auto` (as in automatically started) and detach it
+-    `tmux send -t auto weechat ENTER` type `weechat` to tmux session named auto and press ENTER to execute it.
