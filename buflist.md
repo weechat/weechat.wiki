@@ -1,6 +1,6 @@
 **IMPORTANT**: all these settings require WeeChat >= 1.8.
 
-#### a very complex buflist in a more readable form
+#### a very beautiful, but complex buflist (as command and in a more readable form)
 ##### Note: the separator "------" is not variable. Meaning, it has to be manually changed for various bar sizes
 
 ![squigz buflist](http://i.imgur.com/wSBlEQu.png)
