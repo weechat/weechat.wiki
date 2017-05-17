@@ -2,6 +2,7 @@
 
 #### a very beautiful, but complex buflist (as command and in a more readable form)
 ##### Note: the separator "------" is not variable. Meaning, it has to be manually changed for various bar sizes
+#####       mouse events does not work properly, because of the separator
 
 ![squigz buflist](http://i.imgur.com/wSBlEQu.png)
 
