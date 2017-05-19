@@ -74,6 +74,7 @@ ${if:${type}==server?
 }}
 ```
 
+
 #### display server buffers with different forground and background color, also specific buffers will have its own color
 Courtesy of `jokrebel` on IRC
 
@@ -84,6 +85,7 @@ Courtesy of `jokrebel` on IRC
 /set buflist.format.buffer_current "${color:,88}${cut:20,,${format_buffer}<<<<<<<<<<<<<<<<<}"
 /set buflist.format.buffer "${format_number}${indent}${format_nick_prefix}${if:${buffer.type}==1||${type}==0?${color:23}:${color_hotlist}${if:${type}==private?${color:104,238}:${color_hotlist}${if:${type}==server?${color:10,89}:${color_hotlist}}${if:${buffer.name}=*freenode.#weechat*||${buffer.name}=*freenode.##android-de*||${buffer.name}=*freenode.#debian*?${color:,16}:${color:hotlist}}}}${cutscr:+15,+,${name}}${format_hotlist}"
 ```
+
 
 #### darken server and non-channel buffer (eg /script, /color buffer) , size of buffername is 12 chars:
 ```
