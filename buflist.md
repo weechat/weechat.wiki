@@ -1,6 +1,6 @@
 **IMPORTANT**: all these settings require WeeChat >= 1.8.
 
-#### a very beautiful, but complex buflist (as command and in a more readable form)
+#### a very beautiful, but complex buflist (provided as command and in a more readable form)
 Courtesy of `squigz` on IRC
 ##### Notes: #####
 
@@ -74,6 +74,18 @@ ${if:${type}==server?
 }}
 ```
 
-#### darken server and non-channel buffer (eg /script, /color buffer) , size of buffername is 12 chars:
-	/set buflist.format.buffer "${format_number}${indent}${format_nick_prefix}${if:${buffer.type}==1||${type}==0||${type}==server?${color:238}:${color_hotlist}}${cutscr:+12,+,${name}}${format_hotlist}
+#### display server buffer with another forground and background also specific buffer will have there own color
+Courtesy of `jokrebel` on IRC
 
+![jokrebel buflist](http://storage6.static.itmages.com/i/17/0519/h_1495224079_6732505_62ae2a3f61.jpeg)
+
+```
+/set buflist.format.indent "├"
+/set buflist.format.buffer_current "${color:,88}${cut:20,,${format_buffer}<<<<<<<<<<<<<<<<<}"
+/set buflist.format.buffer "${format_number}${indent}${format_nick_prefix}${if:${buffer.type}==1||${type}==0?${color:23}:${color_hotlist}${if:${type}==private?${color:104,238}:${color_hotlist}${if:${type}==server?${color:10,89}:${color_hotlist}}${if:${buffer.name}=*freenode.#weechat*||${buffer.name}=*freenode.##android-de*||${buffer.name}=*freenode.#debian*?${color:,16}:${color:hotlist}}}}${cutscr:+15,+,${name}}${format_hotlist}"
+```
+
+#### darken server and non-channel buffer (eg /script, /color buffer) , size of buffername is 12 chars:
+```
+/set buflist.format.buffer "${format_number}${indent}${format_nick_prefix}${if:${buffer.type}==1||${type}==0||${type}==server?${color:238}:${color_hotlist}}${cutscr:+12,+,${name}}${format_hotlist}
+```
