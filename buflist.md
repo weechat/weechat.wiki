@@ -8,7 +8,7 @@ Courtesy of `squigz` on IRC
 
 -The separator (───────) is currently 20 characters wide, which means your buflist bar has to be this wide. Variable width will be added later
 
--The Weechat setup pictured also uses the `buflist.look.sort` setting to sort disconnected servers after others. This, however, can result in non-intuitive buffer movement, due to this not actually changing the buffer number. 
+-The WeeChat setup pictured also uses the `buflist.look.sort` setting to sort disconnected servers after others. This, however, can result in non-intuitive buffer movement, due to this not actually changing the buffer number. 
 
 ![squigz buflist](http://i.imgur.com/wSBlEQu.png)
 
@@ -75,7 +75,7 @@ ${if:${type}==server?
 ```
 
 
-#### display server buffers with different forground and background color, also specific buffers will have its own color
+#### display server buffers with different forground and background color, also some buffers have its own background color (##android-de*, #weechat*, #debian*)
 Courtesy of `jokrebel` on IRC
 
 ![jokrebel buflist](http://storage6.static.itmages.com/i/17/0519/h_1495224079_6732505_62ae2a3f61.jpeg)
