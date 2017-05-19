@@ -88,6 +88,7 @@ Courtesy of `jokrebel` on IRC
 
 
 #### darken server and non-channel buffer (eg /script, /color buffer) , size of buffername is 12 chars:
+![nils_2 buflist](http://i.imgur.com/mmogE5c.png)
 ```
 /set buflist.format.buffer "${format_number}${indent}${format_nick_prefix}${if:${buffer.type}==1||${type}==0||${type}==server?${color:238}:${color_hotlist}}${cutscr:+12,+,${name}}${format_hotlist}
 ```
