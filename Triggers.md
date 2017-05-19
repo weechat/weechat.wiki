@@ -226,6 +226,13 @@ After creating this trigger you can run `/toggle_time` followed by format of tim
 
 	/trigger add force_redraw signal "window_switch;buffer_switch" "" "" "/wait 1ms /redraw"
 
+#### Hide buffers after 100 seconds of inactivity, if they aren't on the hotlist (requires perlexec.pl)
+	/trigger addreplace detach timer 10000;0;0 "" "" "/allchan /eval /perlexec weechat::command('', '/command -buffer irc.\${server}.\${channel} core /buffer hide') if ((${date:%s} - \${buffer[\${info:irc_buffer,\${server},\${channel}}].lines.last_line.data.date}) > 100 && '\${window.buffer.full_name}' !~ 'irc.\${server}.\${channel}' && '\${buffer[\${info:irc_buffer,\${server},\${channel}}].hotlist}' eq '0x0')"
+
+And unhide them on any new messages
+
+	/trigger addreplace reattach print "" "${buffer.hidden} == 1 && ${tg_tag_notify} == message" "" "/command -buffer irc.$server.$channel core /buffer unhide"
+
 
 ## Input line
 
