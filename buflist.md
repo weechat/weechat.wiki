@@ -96,7 +96,7 @@ Courtesy of `jokrebel` on IRC
 #### different background color for servers buffers, display the current filter in iset, cut the name of the channels at 8 characters add a + then the hotlist. Channel's name with less than 8 character are filled with space to align the hotlist with the others
 Courtesy of `r3m` on IRC
 
-![r3m buflist](http://ircwhoisguard.com/2017-05-20-032347_1920x1080_scrot.png)
+![r3m buflist](http://ircwhoisguard.com/2017-05-20-032740_205x697_scrot.png)
 
 ```
 /set buflist.format.buffer "${if:${type}==server?${color:black,31}${format_number}${color:white}:${color:239}${format_number}${indent}${color_hotlist}}${if:${type}!=0&&${type}!=exec?${if:${cutscr:8,+,${name}}!=${name}?${cutscr:8,${color:${weechat.color.chat_prefix_more}}+,${name}}:${cutscr:8, ,${name}        }}:${name}}${format_hotlist}${if:${buffer.full_name}==perl.iset? ${color:31}${buffer.local_variables.iset_filter}}"
