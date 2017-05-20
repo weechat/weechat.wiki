@@ -92,3 +92,15 @@ Courtesy of `jokrebel` on IRC
 ```
 /set buflist.format.buffer "${format_number}${indent}${format_nick_prefix}${if:${buffer.type}==1||${type}==0||${type}==server?${color:238}:${color_hotlist}}${cutscr:+12,+,${name}}${format_hotlist}
 ```
+
+![r3m buflist](http://ircwhoisguard.com/2017-05-20-012505_201x716_scrot.png)
+#### different background color for servers buffers, display the current filter in iset, cut the name of the channels at 8 characters add a + then the hotlist. Channel's name with less than 8 character are filled with space to align the hotlist with the others
+Courtesy of `r3m` on IRC
+```
+/set buflist.format.buffer "${if:${type}==server?${color:black,31}${format_number}${color:white}:${color:239}${format_number}${indent}${color_hotlist}}${if:${type}!=0&&${type}!=exec?${if:${cutscr:8,+,${name}}!=${name}?${cutscr:8,${color:${weechat.color.chat_prefix_more}}+,${name}}:${cutscr:8, ,${name}        }}:${name}}${format_hotlist}${if:${buffer.full_name}==perl.iset? ${color:31}${buffer.local_variables.iset_filter}}"
+/set buflist.format.buffer_current "${if:${type}==server?${color:*white,31}:${color:*white}}>> ${indent}${color_hotlist}${name}${if:${buffer.full_name}==perl.iset? ${color:31}${buffer.local_variables.iset_filter}}"
+/set buflist.format.hotlist_highlight "${color:163}"
+/set buflist.format.hotlist_message "${color:229}"
+/set buflist.format.hotlist_private "${color:121}"
+/set buflist.format.number "${number}${if:${number_displayed}?.: }"
+```
