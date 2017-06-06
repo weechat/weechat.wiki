@@ -87,7 +87,7 @@ Courtesy of `jokrebel` on IRC
 ```
 
 
-#### darken server and non-channel buffer (eg /script, /color buffer) , size of buffer name is limited to 12 chars and buffers without action will be hidden, to shorten the list:
+#### darken server and non-channel buffer (eg /script, /color buffer) , size of buffer name is limited to 12 chars and buffers without action will be hidden, to shorten the list (does not effect freenode.#weechat*):
 ![nils_2 buflist](http://i.imgur.com/8hUIQgA.png)
 ```
 /set buflist.format.buffer "${format_number}${indent}${format_nick_prefix}${if:${buffer.type}==1||${type}==0||${type}==server?${color:238}:${color_hotlist}}${cutscr:+15,+,${name}}${format_hotlist}"
