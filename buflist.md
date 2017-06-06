@@ -87,10 +87,12 @@ Courtesy of `jokrebel` on IRC
 ```
 
 
-#### darken server and non-channel buffer (eg /script, /color buffer) , size of buffername is 12 chars:
-![nils_2 buflist](http://i.imgur.com/mmogE5c.png)
+#### darken server and non-channel buffer (eg /script, /color buffer) , size of buffer name is limited to 12 chars and buffers without action will be hidden, to shorten the list:
+![nils_2 buflist](http://i.imgur.com/8hUIQgA.png)
 ```
-/set buflist.format.buffer "${format_number}${indent}${format_nick_prefix}${if:${buffer.type}==1||${type}==0||${type}==server?${color:238}:${color_hotlist}}${cutscr:+12,+,${name}}${format_hotlist}
+/set buflist.format.buffer "${format_number}${indent}${format_nick_prefix}${if:${buffer.type}==1||${type}==0||${type}==server?${color:238}:${color_hotlist}}${cutscr:+15,+,${name}}${format_hotlist}"
+/set buflist.format.buffer_current "${color:,red}${hide:>,${buffer[last_gui_buffer].number}}${indent}${format_nick_prefix}${color_hotlist}${cutscr:+15,+,${name}}"
+/set buflist.look.display_conditions "${buffer.type}==1||${type}==server&&${buffer.active}>0||${type}==private||${buffer.name}=*freenode.#weechat* || ${buffer.hotlist.priority}>0||${buffer.num_displayed}>0 && ${buffer.hidden}==0 && ${buffer.active}>0"
 ```
 
 #### different background color for servers buffers, display the current filter in iset, cut the name of the channels at 8 characters add a + then the hotlist. Channel's name with less than 8 character are filled with space to align the hotlist with the others
