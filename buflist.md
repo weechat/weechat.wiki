@@ -110,9 +110,11 @@ Courtesy of `r3m` on IRC
 ```
 
 #### Combine merged buffer names down from many rows into one single row; Mark merged buffers with a prefix symbol; Shrink buffer names that exceed 12 characters in length and mark with a suffix symbol
-With help from r3m in #Weechat on Freenode
+Courtesy of Pinapl with help from r3m on IRC
 
 ![pinapl buflist](http://i.imgur.com/zBt6EGb.png)
+
+When buffers are merged together, they all share one buffer number. If a buffer's ${buffer.number} is the same as the number of the next buffer ${buffer.next_buffer.number} or the previous buffer ${buffer.prev_buffer.number}, then it must be merged with that buffer. 
 
 ```
 /set buflist.format.buffer "${if:${buffer.number}==${buffer.next_buffer.number} || ${buffer.number}==${buffer.prev_buffer.number}?+: }${format_number}${indent}${format_nick_prefix}${color_hotlist}${cut:12,+,${name}}"
