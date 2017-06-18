@@ -95,18 +95,21 @@ Courtesy of `jokrebel` on IRC
 /set buflist.look.display_conditions "${buffer.type}==1||${type}==server&&${buffer.active}>0||${type}==private||${buffer.name}=*freenode.#weechat* || ${buffer.hotlist.priority}>0||${buffer.num_displayed}>0 && ${buffer.hidden}==0 && ${buffer.active}>0"
 ```
 
-#### different background color for servers buffers, display the current filter in iset, cut the name of the channels at 8 characters add a + then the hotlist. Channel's name with less than 8 character are filled with space to align the hotlist with the others
+#### Different foreground and background colors for servers buffers. Display the real network name instead of the one you create in WeeChat. For example, if you add a server BNCFreenode, it will appears as freenode. Servers, channels and privates names that exceed 8 characters will be cut to 8 followed by a + sign. Those who have less than 8 characters will be filled with space to make them align their hotlist with those that exceed 8 characters. Here, I added 25 spaces even if my bar is only 18, if you're bar is more than 25 characters wide, add spaces. Finally, if you type /iset something, the something text will appears at the right of iset.
 Courtesy of `r3m` on IRC
 
-![r3m buflist](http://ircwhoisguard.com/2017-05-20-032740_205x697_scrot.png)
+![r3m buflist](http://ircwhoisguard.com/2017-06-17-234245_205x698_scrot.png)
 
 ```
-/set buflist.format.buffer "${if:${type}==server?${color:black,31}${format_number}${color:white}:${color:239}${format_number}${indent}${color_hotlist}}${if:${type}!=0&&${type}!=exec?${if:${cutscr:8,+,${name}}!=${name}?${cutscr:8,${color:${weechat.color.chat_prefix_more}}+,${name}}:${cutscr:8, ,${name}                             }}:${name}}${format_hotlist}${if:${buffer.full_name}==perl.iset? ${color:31}${buffer.local_variables.iset_filter}} ${color:31}${buffer.local_variables.buflist}"
-/set buflist.format.buffer_current "${if:${type}==server?${color:*white,31}:${color:*white}}${hide:>,${buffer[last_gui_buffer].number}} ${indent}${color_hotlist}${name}${if:${buffer.full_name}==perl.iset? ${color:31}${buffer.local_variables.iset_filter}} ${color:31}${buffer.local_variables.buflist}"
+/set buflist.format.buffer "${format_number}${if:${type}==server?${color:white}:${indent}${color_hotlist}}${if:${type}==server||${type}==channel||${type}==private?${if:${cutscr:8,+,${name}}!=${name}?${cutscr:8,${color:${weechat.color.chat_prefix_more}}+,${if:${type}==server&&${info:irc_server_isupport_value,${name},NETWORK}?${info:irc_server_isupport_value,${name},NETWORK}:${name}}}:${cutscr:8, ,${if:${type}==server&&${info:irc_server_isupport_value,${name},NETWORK}?${info:irc_server_isupport_value,${name},NETWORK}                              :${name}                              }}}:${name}}${format_hotlist}${if:${buffer.full_name}==perl.iset? ${color:31}${buffer.local_variables.iset_filter}} ${color:31}${buffer.local_variables.buflist}"
+/set buflist.format.buffer_current ${if:${type}==server?${color:*white,31}:${color:*white}}${hide:>,${buffer[last_gui_buffer].number}} ${indent}${if:${type}==server&&${info:irc_server_isupport_value,${name},NETWORK}?${info:irc_server_isupport_value,${name},NETWORK}:${name}}${if:${buffer.full_name}==perl.iset? ${color:31}${buffer.local_variables.iset_filter}} ${color:31}${buffer.local_variables.buflist}
+/set buflist.format.hotlist " ${color:239}${hotlist}${color:239}"
 /set buflist.format.hotlist_highlight "${color:163}"
 /set buflist.format.hotlist_message "${color:229}"
 /set buflist.format.hotlist_private "${color:121}"
-/set buflist.format.number "${number}${if:${number_displayed}?.: }"
+/set buflist.format.number "${if:${type}==server?${color:black,31}:${color:239}}${number}${if:${number_displayed}?.: }"
+/set weechat.bar.buflist.size 18
+/set weechat.bar.buflist.size_max 18
 ```
 
 #### Combine merged buffer names down from many rows into one single row; Mark merged buffers with a prefix symbol; Shrink buffer names that exceed 12 characters in length and mark with a suffix symbol
