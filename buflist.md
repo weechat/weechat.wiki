@@ -94,8 +94,7 @@ Courtesy of Pinapl on IRC
 /set buflist.look.sort number
 /set buflist.format.buffer "${color_hotlist}${format_number}${if:${buffer.name}=~^server?┬:${if:${type}==channel||${type}==private?: }}${indent}${color_hotlist}${format_nick_prefix}${cut:12,…,${name}} ${hotlist}"
 /set buflist.format.buffer_current "${color:magenta}->${if:${type}==server?${color:brown}:${color:cyan}}${if:${buffer.name}=~^server?┬:${if:${type}==channel||${type}==private?: }}${indent}${color_hotlist}${format_nick_prefix}${cut:12,…,${name}} ${hotlist}"
-/set buflist.format.indent
-"${color:brown}${if:${buffer.active}>0?${if:${buffer.next_buffer.name}=~^server?└:${if:${buffer.next_buffer.number}>0?├:└}}:${if:${buffer.next_buffer.name}=~^server? :│}}${if:${merged}?${if:${buffer.prev_buffer.number}!=${buffer.number}?${if:${buffer.active}>0?┬:┌}:${if:${buffer.next_buffer.number}!=${buffer.number}?${if:${buffer.active}>0?┴:└}:${if:${buffer.active}?┼:├}}}}"
+/set buflist.format.indent "${color:brown}${if:${buffer.active}>0?${if:${buffer.next_buffer.name}=~^server?└:${if:${buffer.next_buffer.number}>0?├:└}}:${if:${buffer.next_buffer.name}=~^server? :│}}${if:${merged}?${if:${buffer.prev_buffer.number}!=${buffer.number}?${if:${buffer.active}>0?┬:┌}:${if:${buffer.next_buffer.number}!=${buffer.number}?${if:${buffer.active}>0?┴:└}:${if:${buffer.active}?┼:├}}}}"
 /set buflist.format.number "${if:${number}<10||${number}>20?${number}:${if:${number}==10? 0:${if:${number}==11? Q:${if:${number}==12? W:${if:${number}==13? E:${if:${number}==14? R:${if:${number}==15? T:${if:${number}==16? Y:${if:${number}==17? U:${if:${number}==18? I:${if:${number}==19? O:${if:${number}==20? P}}}}}}}}}}}}"
 ```
 
