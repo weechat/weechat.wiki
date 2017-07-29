@@ -89,7 +89,7 @@ Courtesy of `jokrebel` on IRC
 #### Add a tree to the left showing buffer hierarchy; If using 'meta-0' to open buffer 10 and meta-[qwertyuiop] to open buffers 11-20 (meta-q=11, meta-w=12, meta-e=13, etc), reflect that in the buflist numbering.
 Courtesy of Pinapl on IRC
 
-![PinaplBuflist](http://i.imgur.com/q1QmckV.png)
+![PinaplBuflist2](http://i.imgur.com/BOoCIZH.png)
 
 Jul-28 - Updated buflist.format.indent to work better with merged buffers
 ```
