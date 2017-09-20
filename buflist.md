@@ -116,7 +116,7 @@ Courtesy of `r3m` on IRC
 ![r3m buflist](http://ircwhoisguard.com/2017-06-17-234245_205x698_scrot.png)
 
 ```
-/set buflist.format.buffer "${format_number}${indent}${format_name}${format_hotlist} ${color:31}${buffer.local_variables.iset_filter}${buffer.local_variables.buflist}"
+/set buflist.format.buffer "${format_number}${indent}${eval:${format_name}}${format_hotlist} ${color:31}${buffer.local_variables.filter}${buffer.local_variables.buflist}"
 /set buflist.format.buffer_current ${if:${type}==server?${color:*white,31}:${color:*white}}${hide:>,${buffer[last_gui_buffer].number}} ${indent}${if:${type}==server&&${info:irc_server_isupport_value,${name},NETWORK}?${info:irc_server_isupport_value,${name},NETWORK}:${name}} ${color:31}${buffer.local_variables.iset_filter}${buffer.local_variables.buflist}
 /set buflist.format.hotlist " ${color:239}${hotlist}${color:239}"
 /set buflist.format.hotlist_highlight "${color:163}"
