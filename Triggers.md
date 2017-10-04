@@ -87,7 +87,7 @@ Adds /dim and /undim commands
 ![screenshot of dimmed user](https://jii.moe/Vk6XBqV4l.png)
 
 	/alias add dim trigger addreplace dim_$server_$1 modifier weechat_print "${tg_tag_nick} == $1 && \${server} == $server" "/(.*)/${color:darkgray}${tg_prefix_nocolor}\t${color:darkgray}${tg_message_nocolor}/"; print \---\t$1 is now dimmed on $server
-	/alias add undim trigger del dim_$server_$1; print \---\t$1 is longer dimmed
+	/alias add undim trigger del dim_$server_$1; print \---\t$1 is no longer dimmed
 
 Modifies dim trigger when the user changes nick
 
