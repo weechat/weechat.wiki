@@ -212,6 +212,11 @@ The `\n` in the regex part is needed because WeeChat's regex can not replace emp
 
 After creating this trigger you can run `/toggle_time` followed by format of time. For example: `/toggle_time %H:%M:%S`
 
+On Weechat >= 1.8, you can simplify the trigger by removing the regex part and just use the new `${if:}` format:
+
+	/trigger set cmd_toggle_time regex ""
+	/trigger set cmd_toggle_time command /mute /set weechat.look.buffer_time_format "${if:${weechat.look.buffer_time_format}==?${tg_argv1}:}"
+
 [toggle_time.py]: https://weechat.org/files/temp/scripts/toggle_time.py
 
 #### Enable hotlist changes for buffers displayed in inactive windows (requires perlexec.pl)
