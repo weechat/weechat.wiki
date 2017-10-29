@@ -404,6 +404,9 @@ To run the command `/upgrade -quit` when SIGTERM is received by WeeChat:
 	/trigger add autojoin signal "*,irc_in_join" "" "" "/autojoinem add ${server} ${channel};/mute save" "ok" "none"
 	/trigger add autopart signal "*,irc_in_part" "" "" "/autojoinem del ${server} ${channel};/mute save" "ok" "none"
 
+## Cycle through buffer list after ten second of inactivity
+
+       /trigger add cycle timer 5000 "${info:inactivity} > 10" "" "/buffer +1"
 
 ## Stuck?
 
