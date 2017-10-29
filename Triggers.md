@@ -406,7 +406,7 @@ To run the command `/upgrade -quit` when SIGTERM is received by WeeChat:
 
 ## Cycle through buffer list after ten second of inactivity
 
-       /trigger add cycle timer 5000 "${info:inactivity} > 10" "" "/buffer +1"
+`/trigger add cycle timer 5000 "${info:inactivity} > 10" "" "/buffer +1"`
 
 ## Stuck?
 
