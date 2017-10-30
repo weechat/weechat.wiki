@@ -89,7 +89,7 @@ Courtesy of `jokrebel` on IRC
 #### Add a tree to the left showing buffer hierarchy; If using 'meta-0' to open buffer 10 and meta-[qwertyuiop] to open buffers 11-20 (meta-q=11, meta-w=12, meta-e=13, etc), reflect that in the buflist numbering.
 Inspired by jokrebel's use of '├' in their buflist config above this one
 
-The sorting is handled by the script autosort.py; Another option is to set irc.look.server_buffer to independent.
+The sorting is handled by the script autosort.py.
 
 Courtesy of Pinapl on IRC
 
@@ -98,6 +98,7 @@ Courtesy of Pinapl on IRC
 Sep-23 - Added color settings; Having to apply this config from here taught me how important those are!
 Jul-28 - Updated buflist.format.indent to work better with merged buffers
 ```
+/set irc.look.server_buffer independent
 /set buflist.look.sort number
 /set buflist.format.buffer "${color_hotlist}${format_number}${if:${buffer.name}=~^server?${if:${buffer.prev_buffer.number}==${buffer.number}?├:┬}:${if:${type}==channel||${type}==private?: }}${indent}${color_hotlist}${format_nick_prefix}${cut:15,…,${name}} ${hotlist}"
 /set buflist.format.buffer_current "${color:magenta}>>${if:${type}==server?${color:brown,default}:${color:cyan,default}}${if:${buffer.name}=~^server?${if:${buffer.prev_buffer.number}==${buffer.number}?├:┬}:${if:${type}==channel||${type}==private?: }}${indent}${color_hotlist}${format_nick_prefix}${cut:15,…,${name}} ${hotlist}"
