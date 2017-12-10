@@ -67,3 +67,29 @@ TZ=Europe/Helsinki
 -    `tmux -2u` = force enable 256 colors & UTF-8
 -    `new-session -s auto -d` = start a new session with name `auto` (as in automatically started) and detach it
 -    `tmux send -t auto weechat ENTER` type `weechat` to tmux session named auto and press ENTER to execute it.
+
+
+#### Aggregate old logs
+- I assume logger.file.mask="$plugin.$name/%Y/%m/%d.log"
+- Clean up per day logs manually *after* this script has run successfully
+- Have backups, be careful and improve this script :)
+```
+cd ~/.weechat/logs/
+for ITEM in */ ; do
+        for YEAR in $(seq 2014 2017) ; do
+                test -d "$ITEM/$YEAR" || continue
+                test -f "$ITEM/$YEAR.log" && continue
+                echo -n "${ITEM%%/*} :: $YEAR ::       " >&2
+                for MONTH in $(seq  -f "%02.0f" 1 12) ; do
+                        test -d "$ITEM/$YEAR/$MONTH" || continue
+                        echo -n -e "\b\b\b\b\b\b$MONTH :: " >&2
+                        for DAY in $(seq -f "%02.0f" 01 31) ; do
+                                test -f "$ITEM/$YEAR/$MONTH/$DAY.log" \
+                                        && cat "$ITEM/$YEAR/$MONTH/$DAY.log"
+                        done
+                done > "$ITEM/$YEAR.log"
+                echo -e "\b\b\b\b\b\bdone ($(du -h "$ITEM/$YEAR.log" |sed -e 's,\s.*,,'))" >&2
+        done
+done
+
+```
