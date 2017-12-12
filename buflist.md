@@ -147,5 +147,5 @@ When buffers are merged together, they all share one buffer number. If a buffer'
 
 ```
 /set buflist.format.buffer "${if:${buffer.number}==${buffer.next_buffer.number} || ${buffer.number}==${buffer.prev_buffer.number}?+: }${format_number}${indent}${format_nick_prefix}${color_hotlist}${cut:12,+,${name}}"
-/set buflist.format.display_conditions "${buffer.hidden}==0 && ${buffer.active}"
+/set buflist.look.display_conditions "${buffer.hidden}==0 && ${buffer.active}"
 ```
