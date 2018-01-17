@@ -104,6 +104,11 @@ Hides core.weechat messages for dim_ triggers (so your core buffer doensn't get 
 
 	/trigger add znctoserver modifier "irc_in_privmsg" "${host} == *status!znc@znc.in || ${host} == *controlpanel!znc@znc.in || ${host} == *identfile!znc@znc.in || ${host} == *q!znc@znc.in" "/.*//" "/print -buffer server.${server} znc: ${text}"
 
+#### Max size for nicks when `prefix_align` is `none`
+`prefix_align_max` only works when using prefix alignment but nick length limiting may be useful without as well. Modify the length after `${curscr:` as desired.
+
+	/trigger addreplace nick_cut modifier weechat_print "" "/^([^\t]*)\t(.*)$/${cutscr:10,+,${re:1}}\t${re:2}/"
+
 
 ## React to incoming messages
 
