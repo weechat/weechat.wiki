@@ -32,6 +32,10 @@
 
 	/trigger add irc_nick modifier 2000|weechat_print "${tg_tags} =~ ,irc_nick," "/.*irc_nick1_([^,]*),irc_nick2_([^,]*).*/You are now known as ${re:2}, formerly known as ${re:1}/tg_tags /.*/${tg_prefix}\t${tg_tags}"
 
+#### Customize ACTION message, using the nick color for the prefix
+
+	/trigger add nick_color_action modifier "weechat_print" "${tg_tags} =~ ,irc_action, && ${tg_tags} !~ ,self_msg," "/.*/${info:nick_color,${tg_tag_nick}}${tg_prefix_nocolor}\t${tg_message}" "" "" "none"
+
 #### Colors for join/part/quit/nick/mode/disconnect
 ![join/part/quit colors](http://weechat.arza.us/joinpartquit-colors.png)
 
