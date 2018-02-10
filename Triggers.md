@@ -208,6 +208,10 @@ The above can be made generic using /alias like in the first example. irc_in_* i
 
 	/trigger add replacebox modifier irc_out1_PRIVMSG "" "/\[x\]/☑/ /\[ \]/☐"
 
+#### Remove spaces at the end of message/command sent
+
+	/trigger add spaces_out modifier "input_text_for_buffer" "" "/ +$//"
+
 
 ## Display
 
@@ -250,10 +254,6 @@ And unhide them on any new messages, or if you manually switch to a hidden buffe
 
 
 ## Input line
-
-#### Remove spaces at the end of message/command sent
-
-	/trigger add spaces_out modifier "input_text_for_buffer" "" "/ +$//"
 
 #### Different color for commands
 
@@ -358,6 +358,9 @@ Finally to test it just run `/trigger enable autoaway_idle_timer` and idle for 5
 
 	/trigger add upgrade_scripts signal day_changed "" "" "/script update;/wait 10s /script upgrade" "ok"
 
+#### Cycle through buffer list after ten second of inactivity
+
+	/trigger add cycle timer 5000 "${info:inactivity} > 10" "" "/buffer +1"
 
 
 ## Other
@@ -370,7 +373,7 @@ There is a little problem: we /who the user in case his host do not figure in th
 
 	/key bindctxt cursor @item(buffer_nicklist):b /window ${_window_number};/who ${channel};/wait 2s /perlexec my $infolist = weechat::infolist_get("irc_nick", "", q(${server},${channel},${nick}))\;weechat::infolist_next($infolist)\;my $host = (split("@", weechat::infolist_string($infolist, "host")))[1]\;if (!defined($host)) { weechat::command("", q(/print -core I dont have the host of ${nick} please try again))\; } else { weechat::command("", q(/trigger addreplace auto_kb_${server}_${channel}_${date:%Y_%m_%d_%H_%M_%S} signal ${server},irc_in_join "\${channel} =~ ${channel} && \${host} =~ ) . $host . q(" "" "/command -buffer irc.${server}.${channel} irc /kickban ${channel} ${nick}!*@) . $host . q( bye bye" "ok"))\;weechat::command("", q(/kickban ${channel} ${nick} bye bye))\; } weechat::infolist_free($infolist);/cursor stop
 
-#### Post-join Commands
+#### Post-join commands
 
 Use this to run a command *after* joining a channel, through `autojoin` or manually:
 
@@ -393,7 +396,6 @@ Prints full buffer names into core buffer when they are closed. Useful for seein
 
 	/trigger add close_report signal "buffer_closing" "" "" "/print -core Buffer closed: ${buffer[${tg_signal_data}].full_name}"
 
-
 #### Run /upgrade -quit on signal SIGTERM
 
 To run the command `/upgrade -quit` when SIGTERM is received by WeeChat:
@@ -413,12 +415,10 @@ To run the command `/upgrade -quit` when SIGTERM is received by WeeChat:
 	/trigger add autojoin signal "*,irc_in_join" "" "" "/autojoinem add ${server} ${channel};/mute save" "ok" "none"
 	/trigger add autopart signal "*,irc_in_part" "" "" "/autojoinem del ${server} ${channel};/mute save" "ok" "none"
 
-## Cycle through buffer list after ten second of inactivity
-
-`/trigger add cycle timer 5000 "${info:inactivity} > 10" "" "/buffer +1"`
 
 ## Stuck?
 
 Remember /trigger monitor trigger_name and /debug tags (run again to disable).
 
 Documentation: https://weechat.org/files/doc/devel/weechat_user.en.html#trigger_plugin
+
