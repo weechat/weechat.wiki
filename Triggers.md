@@ -212,6 +212,13 @@ The above can be made generic using /alias like in the first example. irc_in_* i
 
 	/trigger add spaces_out modifier "input_text_for_buffer" "" "/ +$//"
 
+#### Replace `'`  by `’` in outgoing messages (except commands):
+
+        /trigger add apostrophe modifier "input_text_for_buffer" "${tg_string} !~ ^/"  "/([a-zA-Z])'([a-zA-Z])/${re:1}’${re:2}/"
+
+#### Same trigger and replace also in input display:
+
+        /trigger add apostrophe modifier "input_text_for_buffer;input_text_display" "${tg_string} !~ ^/"  "/([a-zA-Z])'([a-zA-Z])/${re:1}’${re:2}/"
 
 ## Display
 
