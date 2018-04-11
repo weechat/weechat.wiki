@@ -114,8 +114,15 @@ Hides core.weechat messages for dim_ triggers (so your core buffer doensn't get 
 	/trigger addreplace nick_cut modifier weechat_print "" "/^([^\t]*)\t(.*)$/${cutscr:10,+,${re:1}}\t${re:2}/"
 
 #### Bitlbee Twitter - replace t.co links with expanded URLs
+Only replace full URLs:
 
-	/trigger addreplace tcoexpand modifier weechat_print "${channel} =~ #twitter_" "!https://t.co/[^ ]+ <([^>]+)>!https://${re:1}!"
+	/trigger addreplace tcoexpand modifier weechat_print "${channel} =~ #twitter_" "!https://t.co/[^ ]+ <([^>…]+)>!https://${re:1}!"
+
+Remove truncated expanded URLs:
+
+	/trigger addreplace notcoexpand modifier weechat_print "${channel} =~ #twitter_" "!<[^…]+…>!!"
+
+
 ## React to incoming messages
 
 #### Execute a command when "FlashCode" joins Channel #weechat on freenode
