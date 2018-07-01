@@ -78,7 +78,7 @@ ${if:${type}==server?
 #### display server buffers with different forground and background color, also some buffers have its own background color (##android-de*, #weechat*, #debian*)
 Courtesy of `jokrebel` on IRC
 
-![jokrebel buflist](http://storage6.static.itmages.com/i/17/0519/h_1495224079_6732505_62ae2a3f61.jpeg)
+![jokrebel buflist](https://i.imgur.com/WF1EZU7.jpg)
 
 ```
 /set buflist.format.indent "├"
