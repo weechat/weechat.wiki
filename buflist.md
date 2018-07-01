@@ -105,12 +105,53 @@ Jul-28 - Updated buflist.format.indent to work better with merged buffers
 /set buflist.format.buffer_current "${color:magenta}>>${if:${type}==server?${color:brown,default}:${color:cyan,default}}${if:${buffer.name}=~^server?${if:${buffer.prev_buffer.number}==${buffer.number}?├:┬}:${if:${type}==channel||${type}==private?: }}${indent}${color_hotlist}${format_nick_prefix}${cut:15,…,${name}} ${hotlist}"
 /set buflist.format.indent "${color:brown}${if:${merged}?${if:${buffer.prev_buffer.number}!=${buffer.number}?│┌:${if:${buffer.next_buffer.number}==${buffer.number}?│├:${if:${buffer.next_buffer.name}=~^server||${buffer.next_buffer.number}<0?└┴:├┴}}}:${if:${buffer.active}>0?${if:${buffer.next_buffer.name}=~^server?└:${if:${buffer.next_buffer.number}>0?├:└}}:${if:${buffer.next_buffer.name}=~^server? :│}}}─"
 /set buflist.format.number "${if:${number}<10||${number}>20?${number}:${if:${number}==10? 0:${if:${number}==11? Q:${if:${number}==12? W:${if:${number}==13? E:${if:${number}==14? R:${if:${number}==15? T:${if:${number}==16? Y:${if:${number}==17? U:${if:${number}==18? I:${if:${number}==19? O:${if:${number}==20? P}}}}}}}}}}}}"
+```
+Hotlist colors:
+```
 /set buflist.format.hotlist_highlight ${color:148}
 /set buflist.format.hotlist_low ${color:white}
 /set buflist.format.hotlist_message ${color:magenta}
 /set buflist.format.hotlist_none ${if:${type}==server?${color:brown}:${color:cyan}}
 /set buflist.format.hotlist_private ${color:226}
+```
 
+#### Wiretree-blue
+
+Courtesy of Pinapl on IRC
+
+![PinaplBuflistBlue](https://ptpb.pw/FSZq.png)
+
+I have made many modifications to my buflist since the above wiretree config was written. 
+
+In this example, #xkcd, #bitlbar, and #bitlbee have new messages in them. Bitlbee &channels are merged, as are server buffers freenode and Gitter, and channels freenode.#termux and Gitter.#termux/termux.
+
+The new settings:
+```
+/set irc.look.server_buffer independent
+/set buflist.look.sort number
+/set buflist.format.buffer = "${color_hotlist}${format_number}${if:${buffer.name}=~^server?${color:136}${if:${buffer.prev_buffer.number}==${buffer.number}?├:┬}:${if:${type}==channel||${type}==private?: }}${color:136}${indent}${color_hotlist}${format_nick_prefix}${format_name} ${if:${buffer.hotlist.3|count}?${buffer.hotlist.3|count}}${if:${buffer.hotlist.2|count}?${if:${buffer.hotlist.3|count}?,}${buffer.hotlist.2|count}}${if:${buffer.hotlist.1|count}?${if:${buffer.hotlist.3|count}||${buffer.hotlist.2|count}?,}${if:${buffer.hotlist.1|count}>=10000?${cut:2,k,${buffer.hotlist.1|count}}:${if:${buffer.hotlist.1|count}>=1000?${cut:1,k,${buffer.hotlist.1|count}}:${buffer.hotlist.1|count}}}}"
+buffer_current = "${if:${type}==server?${color:black,136}:${color:black,cyan}}${format_number}${if:${buffer.name}=~^server?${if:${buffer.prev_buffer.number}==${buffer.number}?├:┬}:${if:${type}==channel||${type}==private?: }}${indent}${format_nick_prefix}${format_name}"
+hotlist = " ${color:green}(${hotlist}${color:green})"
+hotlist_highlight = "${if:${type}==server?${color:yellow}:${color:10}}"
+hotlist_low = "${color:31}"
+hotlist_message = "${color:81}"
+hotlist_none = "${if:${type}==server?${color:136}:${color:31}}"
+hotlist_private = "${if:${type}==server?${color:yellow}:${color:10}}"
+hotlist_separator = "${color:default},"
+/set buflist.format.indent "${if:${merged}?${if:${buffer.prev_buffer.number}!=${buffer.number}?│┌:${if:${buffer.next_buffer.number}==${buffer.number}?│├:${if:${buffer.next_buffer.name}=~^server||${buffer.next_buffer.number}<0?└┴:├┴}}}:${if:${buffer.active}>0?${if:${buffer.next_buffer.name}=~^server?└:${if:${buffer.next_buffer.number}>0?├:
+└}}:${if:${buffer.next_buffer.name}=~^server? :│}}}─"
+/set buflist.format.name "${cut:15,…,${if:${type}==server&&${info:irc_server_isupport_value,${name},NETWORK}?${info:irc_server_isupport_value,${name},NETWORK}:${name}}}"
+/set buflist.format.nick_prefix "${color_nick_prefix}${nick_prefix}"
+/set buflist.format.number "${if:${number}<10||${number}>30?${number}:${if:${number}==10? 0:${if:${number}==11? Q:${if:${number}==12? W:${if:${number}==13? E:${if:${number}==14? R:${if:${number}==15? T:${if:${number}==16? Y:${if:${number}==17? U:${if:${number}==18? I:${if:${number}==19? O:${if:${number}==20? P:${if:${number}==21?J1:${if:${number}==22?J2:${if:${number}==23?J3:${if:${number}==24?J4:${if:${number}==25?J5:${if:${number}==26?J6:${if:${number}==27?J7:${if:${number}==28?J8:${if:${number}==29?J9:${if:${number}==30?J0}}}}}}}}}}}}}}}}}}}}}}"
+```
+
+Hotlist colors:
+```
+/set buflist.format.hotlist_highlight ${if:${type}==server?${color:yellow}:${color:10}}
+/set buflist.format.hotlist_low ${color:39}
+/set buflist.format.hotlist_message ${color:81}
+/set buflist.format.hotlist_none ${if:${type==server?${color:136}:${color:31}}
+/set buflist.format.hotlist_private ${if:${type}==server?${color:yellow}:${color:10}}
 ```
 
 #### darken server and non-channel buffer (eg /script, /color buffer) , size of buffer name is limited to 12 chars and buffers without action will be hidden, to shorten the list (does not effect freenode.#weechat*):
