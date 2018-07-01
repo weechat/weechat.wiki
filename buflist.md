@@ -123,7 +123,7 @@ Courtesy of Pinapl on IRC
 
 I have made many modifications to my buflist since the above wiretree config was written. 
 
-In this example, #xkcd, #bitlbar, and #bitlbee have new messages in them. Bitlbee &channels are merged, as are server buffers freenode and Gitter, and channels freenode.#termux and Gitter.#termux/termux.
+In this example, freenode.#weechat is the active buffer. Foonetic.#xkcd, OFTC.#bitlbar, and OFTC.#bitlbee have new messages in them. Bitlbee command channels (&bitlbee, &discord...) are merged, as are server buffers freenode and Gitter, and channels freenode.#termux and Gitter.#termux/termux.
 
 The new settings:
 ```
