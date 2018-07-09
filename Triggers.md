@@ -331,6 +331,12 @@ To use modifiers in `key_combo_*` signal triggers the following has to be taken 
 
 	/trigger add relay_setaway signal relay_client_disconnected "${info:relay_client_count,connected} == 0" "" "/away -all I am away"
 
+#### Reload SSL certificate on SIGHUP
+
+Useful for calling from an ACME client post-renew hook (`killall -s HUP weechat` or similar).
+
+	/trigger addreplace hup_relay_ssl signal "3000|signal_sighup" "" "" "/relay sslcertkey" "ok_eat"
+
 
 ## Timers
 
