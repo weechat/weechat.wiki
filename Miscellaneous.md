@@ -95,19 +95,19 @@ done
 
 ## text_item.py examples, create your own items.
 
-#### show status of global filter AND filter per buffer (item name 'filter_item')
+#### show status of global filter AND filter per buffer (item name: 'filter_item')
 
-/set plugins.var.python.text_item.filter_item "!all|*filters* ${if:${info:filters_enabled}==1?${color:yellow}F:${color:243}F}${if:${buffer.filter}==1?${color:yellow}@:${color:243}@}"
+	/set plugins.var.python.text_item.filter_item "!all|*filters* ${if:${info:filters_enabled}==1?${color:yellow}F:${color:243}F}${if:${buffer.filter}==1?${color:yellow}@:${color:243}@}"
 
-#### show number of relay clients (item name 'relay_count')
+#### show number of relay clients (item name: 'relay_count')
 
-/set plugins.var.python.text_item.relay_count "all|relay_client_* ${info:relay_client_count,connected}"
+	/set plugins.var.python.text_item.relay_count "all|relay_client_* ${info:relay_client_count,connected}"
 
-#### show different text for away (item name 'my_away')
+#### show different text for away (item name: 'my_away')
 
-/set plugins.var.python.text_item.my_away "!all|buffer_switch ${if:${away}!=0?${color:gray}zZzZ}"
+	/set plugins.var.python.text_item.my_away "!all|buffer_switch ${if:${away}!=0?${color:gray}zZzZ}"
 
-#### show terminal size (item name 'dimension')
+#### show terminal size (item name: 'dimension')
 
-/set plugins.var.python.text_item.dimension "all|signal_sigwinch width: ${info:term_width} height: ${info:term_height}"
+	/set plugins.var.python.text_item.dimension "all|signal_sigwinch width: ${info:term_width} height: ${info:term_height}"
 
