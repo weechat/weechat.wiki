@@ -92,9 +92,10 @@ for ITEM in */ ; do
 done
 
 ```
+
 ## text_item.py examples, create your own items.
 
-#### show status of global AND filter per buffer (item name 'filter_item')
+#### show status of global filter AND filter per buffer (item name 'filter_item')
 
 /set plugins.var.python.text_item.filter_item "!all|*filters* ${if:${info:filters_enabled}==1?${color:yellow}F:${color:243}F}${if:${buffer.filter}==1?${color:yellow}@:${color:243}@}"
 
