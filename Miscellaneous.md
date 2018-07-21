@@ -111,3 +111,5 @@ done
 
 	/set plugins.var.python.text_item.dimension "all|signal_sigwinch width: ${info:term_width} height: ${info:term_height}"
 
+#### replace the original 'scroll' (-MORE-) item  (item name: 'my_scroll')
+	/set plugins.var.python.text_item.my_scroll "!all|window_scrolled ${window.scroll.lines_after}"
