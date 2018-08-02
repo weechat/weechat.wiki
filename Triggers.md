@@ -277,7 +277,7 @@ And unhide them on any new messages, or if you manually switch to a hidden buffe
 
 #### Different color for commands
 
-	/trigger add input_command_color modifier "input_text_display" "${tg_string} =~ ^/($|[^/])" "#/(.+)#${color:39}/${color:74}${re:1}#"
+	/trigger add input_command_color modifier "500|input_text_display" "${tg_string} =~ ^/($|[^/])" "#/(.+)#${color:39}/${color:74}${re:1}#"
 
 #### Preview colors of `weechat.color.chat_nick_colors` in input bar ([demo](http://gfycat.com/EquatorialDenseGoldenretriever))
 
