@@ -3,6 +3,7 @@
 #### a very beautiful, but complex buflist (provided as command and in a more readable form)
 Courtesy of `squigz` on IRC
 ##### Notes: #####
+-This setup has not been tested in some time and likely has broken with updates to buflist. Furthermore, the author no longer uses buflist, and can't offer any support. Provided now for inspiration for custom buflist setups
 
 -Mouse interaction with the buflist does not work, due to the separators
 
