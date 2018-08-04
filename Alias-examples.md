@@ -44,3 +44,9 @@
 
 	/alias add nf /mute filter add $1 * nick_$1,irc_nick2_$1  * ; /mute /filter add $1_2 * * $1 ;/wait 2h /mute filter del $1 ;/wait 2h /mute filter del $1_2
 
+#### Set/Del a localvar from buffer
+
+	/alias add /LOCALVAR_SET /buffer set localvar_set_$1 $2
+	/alias add /LOCALVAR_DEL /buffer set localvar_del_$1
+
+
