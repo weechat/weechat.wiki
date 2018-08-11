@@ -70,7 +70,8 @@ IRC message level change:
 
 #### Relaybot 2
 
-	/trigger add relaybot modifier "weechat_print" "${tg_tag_nick} =~ ${plugins.var.trigger.relaybot.nick}" "/^([^\t]*)\t<([^>]+)>\s?(.*)$/ ${info:irc_nick_color,${re:2}}${re:2}\t${re:3}/" ""
+	/trigger add relaybot modifier "weechat_print" "${buffer.full_name} != perl.highmon && ${tg_tag_nick} =~ ${plugins.var.trigger.relaybot.nick}" "/^([^\t]*)\t[[<]([^]>]+)(\]|>)\s?(.*)$/${color:red}→${info:nick_color,${re:2}}${re:2}\t${re:4}/" "" "" "none"
+	/trigger add relaybot_action modifier "weechat_print" "${tg_tags} =~ ,irc_action, && ${buffer.full_name} != perl.highmon && ${tg_tag_nick} =~ ${plugins.var.trigger.relaybot.nick}" "/^[^\t]*\t(\S*)\s[[<]([^]>]+)(\]|>)\s?(.*)$/${tg_prefix}\t${color:red}→${info:nick_color,${re:2}}${re:2}${color:reset} ${re:4}/" "" "" "none"
 
 Create option `plugins.var.trigger.relaybot.nick` and into it write a regex by which nicknames are matched for relay bots, for example `^relaybot*$`.
 
