@@ -418,6 +418,22 @@ Put it all together and the trigger should look close to this:
 
 *Huge thanks to nils_2 and sim642 in `#weechat` for the information needed to put this together.*
 
+#### Post-rejoin commands
+
+The above triggers will not work if you reconnect to the irc-server and then rejoin the channels you were in, because the channel buffer already exists and so the `irc_channel_opened` signal doesn't fire. In that case it's necessary to hook your trigger to the `irc_in_join` signal.
+
+        /trigger addreplace [name] signal '*,irc_in_join' "${server}.${channel}.${nick} =~ [server].[channel].[your_nick]" "" "[command]"
+
+The command stays the same, but I like to run it with `/wait` because I want to make sure my nick is properly registered with NickServ before it runs:
+
+	/wait 60 /msg -server freenode foobot login myname mypass
+
+Put it all together and the trigger should look close to this:
+
+        /trigger addreplace postjoincmd signal "*,irc_in_join" "${server}.${channel}.${nick} =~ freenode.#funtimes.MyNick" "" "/wait 60 /msg -server freenode chanbot login MyNick mypass"
+
+*Thanks to sim642, catbeard and echelon on `#weechat` for their help.*
+
 #### Show closed buffers
 Prints full buffer names into core buffer when they are closed. Useful for seeing what buffer you closed if you used `/close` accidentally.
 
