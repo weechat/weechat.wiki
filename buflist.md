@@ -1,5 +1,27 @@
 **IMPORTANT**: all these settings require WeeChat >= 1.8.
 
+### How do I...
+#### Hide server buffers merged with core buffer
+From the weechat documentation. "Show if: not hidden && ((not a server buffer && not the core buffer) || currently focused buffer)"
+
+`/set buflist.look.display_conditions "${buffer.hidden}==0 && ((${type}!=server && ${buffer.full_name}!=core.weechat) || ${buffer.active}==1)"`
+
+
+#### Hide inactive buffers
+`${buffer.hotlist.priority}` is zero when a buffer isn't on the hotlist
+
+Example - Hide hidden (`/buffer hide`) buffers unless there's activity:
+
+`/set buflist.look.display_conditions "${buffer.hidden}==0 || ${buffer.hotlist.priority}!=0"`
+
+#### Letters for buffers 11-20
+From the Wiretree example below. This is basically a long `if 11 x, if 12 y, if...`
+```
+/set buflist.format.number "${if:${number}<10||${number}>20?${number}:${if:${number}==10? 0:${if:${number}==11? Q:${if:${number}==12? W:${if:${number}==13? E:${if:${number}==14? R:${if:${number}==15? T:${if:${number}==16? Y:${if:${number}==17? U:${if:${number}==18? I:${if:${number}==19? O:${if:${number}==20? P}}}}}}}}}}}}"
+```
+
+### Community premades
+
 #### A complex example
 a very beautiful, but complex buflist (provided as command and in a more readable form)
 Courtesy of `squigz` on IRC
@@ -89,7 +111,7 @@ Courtesy of `jokrebel` on IRC
 /set buflist.format.buffer "${format_number}${indent}${format_nick_prefix}${if:${buffer.type}==1||${type}==0?${color:23}:${color_hotlist}${if:${type}==private?${color:104,238}:${color_hotlist}${if:${type}==server?${color:10,89}:${color_hotlist}}${if:${buffer.name}=*freenode.#weechat*||${buffer.name}=*freenode.##android-de*||${buffer.name}=*freenode.#debian*?${color:,16}:${color:hotlist}}}}${cutscr:+15,+,${name}}${format_hotlist}"
 ```
 
-#### Wiretree
+#### Wiretree example
 This config adds a tree to the left showing buffer hierarchy. If using 'meta-0' to open buffer 10 and meta-[qwertyuiop] to open buffers 11-20 (meta-q=11, meta-w=12, meta-e=13, etc), reflect that in the buflist numbering.
 Inspired by jokrebel's use of '├' in their buflist config above this one
 
@@ -118,7 +140,7 @@ Hotlist colors:
 /set buflist.format.hotlist_private ${color:226}
 ```
 
-#### Wiretree-blue
+#### Wiretree-blue example
 
 Courtesy of Pinapl on IRC
 
