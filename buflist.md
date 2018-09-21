@@ -1,6 +1,7 @@
 **IMPORTANT**: all these settings require WeeChat >= 1.8.
 
-#### a very beautiful, but complex buflist (provided as command and in a more readable form)
+#### A complex example
+a very beautiful, but complex buflist (provided as command and in a more readable form)
 Courtesy of `squigz` on IRC
 ##### Notes: #####
 -This setup has not been tested in some time and likely has broken with updates to buflist. Furthermore, the author no longer uses buflist, and can't offer any support. Provided now for inspiration for custom buflist setups
@@ -76,7 +77,8 @@ ${if:${type}==server?
 ```
 
 
-#### display server buffers with different forground and background color, also some buffers have its own background color (##android-de*, #weechat*, #debian*)
+#### Different colors for server buffers
+also some buffers have its own background color (##android-de*, #weechat*, #debian*)
 Courtesy of `jokrebel` on IRC
 
 ![jokrebel buflist](https://i.imgur.com/WF1EZU7.jpg)
@@ -147,7 +149,8 @@ Hotlist colors:
 /set buflist.format.hotlist_private ${if:${type}==server?${color:yellow}:${color:10}}
 ```
 
-#### darken server and non-channel buffer (eg /script, /color buffer) , size of buffer name is limited to 12 chars and buffers without action will be hidden, to shorten the list (does not effect freenode.#weechat*):
+#### Inactive buffers hidden
+darken server and non-channel buffer (eg /script, /color buffer), size of buffer name is limited to 12 chars, and buffers without action will be hidden to shorten the list (excludes freenode.#weechat*):
 ![nils_2 buflist](http://i.imgur.com/8hUIQgA.png)
 ```
 /set buflist.format.buffer "${format_number}${indent}${format_nick_prefix}${if:${buffer.type}==1||${type}==0||${type}==server?${color:238}:${color_hotlist}}${cutscr:+15,+,${name}}${format_hotlist}"
@@ -155,7 +158,8 @@ Hotlist colors:
 /set buflist.look.display_conditions "${buffer.type}==1||${type}==server&&${buffer.active}>0||${type}==private||${buffer.name}=*freenode.#weechat* || ${buffer.hotlist.priority}>0||${buffer.num_displayed}>0 && ${buffer.hidden}==0 && ${buffer.active}>0"
 ```
 
-#### Different foreground and background colors for servers buffers. Display the real network name instead of the one you create in WeeChat. For example, if you add a server BNCFreenode, it will appears as freenode. Servers, channels and privates names that exceed 8 characters will be cut to 8 followed by a + sign. Those who have less than 8 characters will be filled with space to make them align their hotlist with those that exceed 8 characters. Here, I added 25 spaces even if my bar is only 18, if you're bar is more than 25 characters wide, add spaces. Finally, if you type /iset something, the something text will appears at the right of iset.
+#### Display real network name
+Different foreground and background colors for servers buffers. Display the real network name instead of the one you create in WeeChat. For example, if you add a server BNCFreenode, it will appears as freenode. Servers, channels and privates names that exceed 8 characters will be cut to 8 followed by a + sign. Those who have less than 8 characters will be filled with space to make them align their hotlist with those that exceed 8 characters. Here, I added 25 spaces even if my bar is only 18, if you're bar is more than 25 characters wide, add spaces. Finally, if you type /iset something, the something text will appears at the right of iset.
 Courtesy of `r3m` on IRC
 
 ![r3m buflist](http://ircwhoisguard.com/2017-06-17-234245_205x698_scrot.png)
@@ -173,7 +177,8 @@ Courtesy of `r3m` on IRC
 /set weechat.bar.buflist.size_max 18
 ```
 
-#### Combine merged buffer names down from many rows into one single row; Mark merged buffers with a prefix symbol; Shrink buffer names that exceed 12 characters in length and mark with a suffix symbol
+#### Combine merged buffers with prefix
+Combine merged buffer names down from many rows into one single row; Mark merged buffers with a prefix symbol; Shrink buffer names that exceed 12 characters in length and mark with a suffix symbol
 Courtesy of Pinapl with help from r3m on IRC
 
 ![pinapl buflist](http://i.imgur.com/zBt6EGb.png)
