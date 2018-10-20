@@ -40,6 +40,10 @@
 
 	/alias add shorten /exec -o -norc curl -s http://tinyurl.com/api-create.php?url=$1
 
+#### Filter a nick
+
+	/alias add filternick /filter add $1 * nick_$1,irc_nick2_$1 *
+
 #### Filter a nick for 2 hours
 
 	/alias add nf /mute filter add $1 * nick_$1,irc_nick2_$1  * ; /mute /filter add $1_2 * * $1 ;/wait 2h /mute filter del $1 ;/wait 2h /mute filter del $1_2
