@@ -17,7 +17,7 @@ Usage:
 	/toggleint weechat.bar.title.size!1!0
 	/toggleint weechat.bar.input.size_max!1!0
 
-#### Toggle multi-colomn bars:
+#### Toggle multi-column bars:
 
 	/togglestr weechat.bar.buffers.filling_left_right!vertical!columns_vertical
 
