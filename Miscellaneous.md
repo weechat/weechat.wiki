@@ -93,6 +93,57 @@ done
 
 ```
 
+#### Script to filter weechat logs to remove non-user messages
+
+This will show a log file excluding lines that have `--`, `<--`, or `-->` in the third column.
+It also optional can take a start and end date to filter the range it will show from.  
+(This outputs to stdout and does not modify the log file, so you can pipe, or redirect the output wherever you need.)
+
+```
+#!/bin/sh
+
+#==========================
+#
+# TODO: 
+#  1. Add checks for correct date format, trigger showHelp if bad
+#
+#==========================
+
+showHelp() {
+    printf '==== Weechat Log Filter ====\n\n'
+    printf 'Usage: %s <log file> [start date] [end date]\n\n' "$(basename "${0}")"
+    printf 'Start and end dates should be in dashed ISO 8601 Format\n    Example: 2018-01-01\n\n'
+}
+
+case "${1}" in
+    "-h"|"--help")
+        showHelp
+        exit 0
+        ;;
+esac
+
+if [ -n "${1}" ] && [ -f "${1}" ]; then
+    if [ -n "${2}" ]; then
+        if [ -n "${3}" ]; then
+            awk \
+                -v startdate="${2}" \
+                -v enddate="${3}" \
+                '$3 !~ "<?-->?" && $1>=startdate && $1<=enddate {print $0}' "${1}"
+        else
+            awk \
+                -v startdate="${2}" \
+                '$3 !~ "<?-->?" && $1>=startdate {print $0}' "${1}"
+        fi
+    else
+        awk '$3 !~ "<?-->?" { print $0 }' "${1}"
+    fi
+else
+    echo "File Not Specified or Specified File Does Not Exist"
+fi
+```
+
+
+
 ## text_item.py examples, create your own items.
 
 #### show status of global filter AND filter per buffer (item name: 'filter_item')
