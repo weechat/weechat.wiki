@@ -172,12 +172,12 @@ Hotlist colors:
 ```
 
 #### Inactive buffers hidden
-darken server and non-channel buffer (eg /script, /color buffer), size of buffer name is limited to 12 chars, and buffers without action will be hidden to shorten the list (excludes freenode.#weechat*):
-![nils_2 buflist](http://i.imgur.com/8hUIQgA.png)
+darken server and non-channel buffer (eg /fset, /script, /color buffer...), size of buffer name is limited to 15 chars, and buffers without action will be hidden to shorten the list (excludes all weechat related channels):
+![nils_2 buflist](https://imgur.com/a/lRlrFGA)
 ```
-/set buflist.format.buffer "${format_number}${indent}${format_nick_prefix}${if:${buffer.type}==1||${type}==0||${type}==server?${color:238}:${color_hotlist}}${cutscr:+15,+,${name}}${format_hotlist}"
-/set buflist.format.buffer_current "${color:,red}${hide:>,${buffer[last_gui_buffer].number}}${indent}${format_nick_prefix}${color_hotlist}${cutscr:+15,+,${name}}"
-/set buflist.look.display_conditions "${buffer.type}==1||${type}==server&&${buffer.active}>0||${type}==private||${buffer.name}=*freenode.#weechat* || ${buffer.hotlist.priority}>0||${buffer.num_displayed}>0 && ${buffer.hidden}==0 && ${buffer.active}>0"
+/set buflist.format.buffer "${if:${buffer.number}==${buffer.next_buffer.number} || ${buffer.number}==${buffer.prev_buffer.number}?${color:white}♻: }${format_number}${indent}${format_nick_prefix}${if:${buffer.type}==1||${plugin}==python||${type}==0||${type}==server?${color:238}:${color_hotlist}}${cutscr:+15,+,${format_name}}${format_hotlist}"
+/set buflist.format.buffer_current "${color:,237}${if:${buffer.number}==${buffer.next_buffer.number} || ${buffer.number}==${buffer.prev_buffer.number}?${color:white}♻: }${format_number}${format_nick_prefix}${color_hotlist}${indent}${cutscr:+15,+,${format_name}}"
+/set buflist.look.display_conditions "${buffer.type}==1 || ${type}==server && ${buffer.active}>0 || ${type}==private || ${type}==debug || ${buffer.full_name}==core.weechat && ${buffer.active}>0 || ${type}==private || ${type}==debug || ${plugin}==python || ${buffer.name}=*freenode.#glowing-bear || ${buffer.name}=*freenode.#wee* || ${buffer.name}=*hackint.#weechat* || ${buffer.hotlist.priority}>0 || ${buffer.num_displayed}>0 && ${buffer.hidden}==0 && ${buffer.active}>0"
 ```
 
 #### Display real network name
