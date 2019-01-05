@@ -173,6 +173,7 @@ Hotlist colors:
 
 #### Inactive buffers hidden
 darken server and non-channel buffer (eg /fset, /script, /color buffer...), size of buffer name is limited to 15 chars, and buffers without action will be hidden to shorten the list (excludes all weechat related channels):
+
 ![nils_2 buflist](https://i.imgur.com/nqSJ0cI.png)
 ```
 /set buflist.format.buffer "${if:${buffer.number}==${buffer.next_buffer.number} || ${buffer.number}==${buffer.prev_buffer.number}?${color:white}♻: }${format_number}${indent}${format_nick_prefix}${if:${buffer.type}==1||${plugin}==python||${type}==0||${type}==server?${color:238}:${color_hotlist}}${cutscr:+15,+,${format_name}}${format_hotlist}"
