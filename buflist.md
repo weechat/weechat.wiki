@@ -1,6 +1,10 @@
 **IMPORTANT**: all these settings require WeeChat >= 1.8.
 
 ### How do I...
+#### Change current buffer foreground color
+In `buflist.format.buffer`, replace `${color_hotlist}` with `${if:${current_buffer}?${color:green}:${color_hotlist}}`. Otherwise `${color_hotlist}` overrides the foreground color you try to set in `buflist.format.buffer_current`.
+
+
 #### Hide server buffers merged with core buffer
 From the weechat documentation. "Show if: not hidden && ((not a server buffer && not the core buffer) || currently focused buffer)"
 
