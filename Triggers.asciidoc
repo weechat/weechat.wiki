@@ -194,6 +194,21 @@ The above can be made generic using /alias like in the first example. irc_in_* i
 
 	/trigger add awaylog print "" "${tg_highlight} && ${away}" "" "/print -buffer server.${server} ${color:darkgray}${buffer.short_name} ${tg_prefix}${color:${weechat.color.chat_nick_suffix}}${weechat.look.nick_suffix} ${tg_message}"
 
+## Beep with custom sound on messages
+### Highlights, private messages
+
+ trigger.trigger.beep.command       string   "/print -beep;/exec -bg /usr/bin/play /home/user1/.weechat/glass.ogg"
+ trigger.trigger.beep.conditions    string   "${tg_displayed} && (${tg_highlight} || ${tg_msg_pv})"
+
+
+### Specific word
+
+ trigger.trigger.beep1.command      string   "/print -beep;/exec -bg /usr/bin/play /home/user1/.weechat/glassdouble.ogg"
+ trigger.trigger.beep1.conditions   string   "${tg_message} =~ urgent"
+
+
+
+
 
 ## Block incoming messages
 
