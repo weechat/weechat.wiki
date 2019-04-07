@@ -205,7 +205,7 @@ Explanation:
 ----
 /trigger           - this is the weechat command we are using.
 add                - add this trigger to weechat.
-mybeep               - name of the trigger to work with.
+mybeep             - name of the trigger to work with.
 print              - hook type. 
 ""                 - arguments, in this example it is not used.
 ${tg_displayed}... - conditions, what the trigger will test against to decide if action shall be taken.
