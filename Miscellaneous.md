@@ -164,3 +164,6 @@ fi
 
 #### replace the original 'scroll' (-MORE-) item  (item name: 'my_scroll')
 	/set plugins.var.python.text_item.my_scroll "!all|window_scrolled ${window.scroll.lines_after}"
+
+#### show Loglevel for current buffer (item name: 'loglevel')
+	/set plugins.var.python.text_item.loglevel "all|buffer_switch ${if:${logger.level.${window.buffer.full_name}}>0?${logger.level.${window.buffer.full_name}}:}"
