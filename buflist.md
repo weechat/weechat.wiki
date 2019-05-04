@@ -148,7 +148,7 @@ Hotlist colors:
 
 Courtesy of Pinapl on IRC
 
-![PinaplBuflistBlue](https://ptpb.pw/FSZq.png)
+![PinaplBuflistBlue](https://i.imgur.com/xwTA1XO.png)
 
 I have made many modifications to my buflist since the above wiretree config was written. 
 
