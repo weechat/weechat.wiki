@@ -53,4 +53,7 @@
 	/alias add /LOCALVAR_SET /buffer set localvar_set_$1 $2
 	/alias add /LOCALVAR_DEL /buffer set localvar_del_$1
 
+#### Collapse/uncollapse current server's buffers in buflist
 
+	/alias add collapse /allchan -current /buffer hide; /allpv -current /buffer hide
+	/alias add uncollapse /allchan -current /buffer unhide; /allpv -current /buffer unhide
