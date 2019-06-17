@@ -57,3 +57,8 @@
 
 	/alias add collapse /allchan -current /buffer hide; /allpv -current /buffer hide
 	/alias add uncollapse /allchan -current /buffer unhide; /allpv -current /buffer unhide
+
+#### Close window
+Focuses other window instead of the current line like `/window merge`.
+
+	/alias add window_close /window swap; /window merge
