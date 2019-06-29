@@ -82,9 +82,13 @@ Shows messages in pink when a woman is talking and blue if he's a man. You need 
 	/key bindctxt cursor @item(buffer_nicklist):f /window ${_window_number};/trigger add female_${nick} modifier weechat_print "\${tg_tags} =~ ,irc_privmsg, && \${tg_tag_nick} == ${nick}" "/(.*)/\${tg_prefix}\t\${color:magenta}\${tg_message}/";/cursor stop
 	/key bindctxt cursor @item(buffer_nicklist):m /window ${_window_number};/trigger add male_${nick} modifier weechat_print "\${tg_tags} =~ ,irc_privmsg, && \${tg_tag_nick} == ${nick}" "/(.*)/\${tg_prefix}\t\${color:lightblue}\${tg_message}/";/cursor stop
 
-#### Color your own messages
+#### Color your own messages (replace YOURNICK with your nick)
 
 	/trigger add color_my_lines modifier "weechat_print" "${tg_tags} =~ ,nick_YOURNICK," "/.*/${tg_prefix}\t${color:196}${tg_message_nocolor}" ""
+
+#### colorize line with highlight color
+
+	/trigger addreplace colorize_line_highlight line * "${highlight}" "/.*/${color:default,${weechat.color.chat_highlight_bg}}${re:0}/message
 
 #### Dim messages coming from a certain nick (alternative to ignoring)
 Adds /dim and /undim commands
@@ -125,6 +129,9 @@ Remove truncated expanded URLs:
 
 
 ## React to incoming messages
+
+#### delete topic changes in channel #weechat on irc server freenode
+	/trigger addreplace delete_topic line "*;irc.freenode.#weechat" "${tags} =~ ,irc_topic," "/.*//buffer_name"
 
 #### Execute a command when "FlashCode" joins Channel #weechat on freenode
 
