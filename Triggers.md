@@ -204,28 +204,13 @@ The above can be made generic using /alias like in the first example. irc_in_* i
 ## Beep with custom sound on messages
 ### Highlights, private messages
 
-----
-/trigger add mybeep print "" "${tg_displayed} && (${tg_highlight} || ${tg_msg_pv})" "" "/print -beep;/exec -bg /usr/bin/play /home/user1/.weechat/glass.ogg" "ok" "none"
-----
+	/trigger add mybeep print "" "${tg_displayed} && (${tg_highlight} || ${tg_msg_pv})" "" "/print -beep;/exec -bg /usr/bin/play /home/user1/.weechat/glass.ogg" "ok" "none"
 
-Explanation:
-----
-/trigger           - this is the weechat command we are using.
-add                - add this trigger to weechat.
-mybeep             - name of the trigger to work with.
-print              - hook type. 
-""                 - arguments, in this example it is not used.
-${tg_displayed}... - conditions, what the trigger will test against to decide if action shall be taken.
-""                 - regex, in this example it is not used.
-"/print -beep;...  - command, two commands here. /print -beep(if terminal is enabled for beep); /exec -bg... 
-ok                 - return code
-none               - post action
-----
 
 ### Specific word
-----
-/trigger add otherbeep print "" "${tg_tags} !~ nick_someBot && ${tg_message} =~ urgent && ${tg_tags} =~ ,notify_message" "" "/print -beep;/exec -bg /usr/bin/play /home/user1/.weechat/glassdouble.ogg" "ok" "none"
-----
+
+	/trigger add otherbeep print "" "${tg_message} =~ urgent" "" "/print -beep;/exec -bg /usr/bin/play /home/user1/.weechat/glassdouble.ogg" "ok" "none"
+
 
 ## Block incoming messages
 
