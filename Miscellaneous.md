@@ -169,4 +169,4 @@ fi
 	/set plugins.var.python.text_item.loglevel "all|buffer_switch ${if:${logger.level.${window.buffer.full_name}}>0?${logger.level.${window.buffer.full_name}}:}"
 
 #### Simple ZNC connection with terminal dialog password prompt (.bashrc)
-		alias weechat='ZNCPASS=$(dialog --passwordbox "Enter ZNC Bouncer Password" 0 0 3>&1- 1>&2- 2>&3-) ; weechat -t -r "/set irc.server_default.ssl_verify off ; /server add freenode ${ZNC_SERVER_IP}/${ZNC_SERVER_PORT} -ssl -username=${YOUR_USERNAME}/freenode -password=${YOUR_ZNC_PASSWORD} -autoconnect"'
+	alias weechat='ZNCPASS=$(dialog --passwordbox "Enter ZNC Bouncer Password" 0 0 3>&1- 1>&2- 2>&3-) ; weechat -t -r "/set irc.server_default.ssl_verify off ; /server add freenode ${ZNC_SERVER_IP}/${ZNC_SERVER_PORT} -ssl -username=${YOUR_USERNAME}/freenode -password=${YOUR_ZNC_PASSWORD} -autoconnect"'
