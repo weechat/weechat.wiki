@@ -22,7 +22,7 @@
 
 #### manually JOIN channels listed in server.autojoin
 
-	/eval /join ${irc.server.${server}.autojoin}
+	/alias add MJOIN /eval /join ${irc.server.${server}.autojoin}
 
 #### Test a pending script
 
