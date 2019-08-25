@@ -20,6 +20,10 @@
 
 	/alias add addautojoin  /eval /set irc.server.$server.autojoin ${irc.server.$server.autojoin},$channel
 
+#### manually JOIN channels listed in server.autojoin
+
+	/eval /join ${irc.server.${server}.autojoin}
+
 #### Test a pending script
 
 	/alias add /runpendingscript /exec -norc wget -P /tmp/ 'http://weechat.org/files/scripts/pending/$1' ; /wait 1 /script load /tmp/$1
