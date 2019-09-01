@@ -289,6 +289,12 @@ And unhide them on any new messages, or if you manually switch to a hidden buffe
 	/trigger addreplace reattach print "" "${buffer.hidden} == 1 && ${tg_tag_notify} == message" "" "/command -buffer irc.$server.$channel core /buffer unhide"
 	/trigger addreplace reattach_on_switch signal buffer_switch "${buffer[${tg_signal_data}].hidden} == 1" "" "/command -buffer ${buffer[${tg_signal_data}].full_name} core /buffer unhide"
 
+#### Temporarily unhide manually hidden buffers when they are relevant
+
+If you have a manually hidden buffer, such as a large tech support channel, you might want to temporarily have this channel unhidden during a conversation that you are participating in. This trigger will unhide a hidden buffer whenever you say something in it. By default the buffer will be visible for an hour since your last message; you can adjust this time by setting `plugins.var.trigger.unhide.time` to the desired number of seconds.
+
+	/trigger add unhide print "" "(${buffer.hidden} || ${trigger.trigger.hide_${buffer}.enabled}) && ${tg_displayed} && ${tg_tags} =~ ,self_msg," "" "/buffer unhide; /mute /trigger addreplace hide_${buffer} timer ${if:${plugins.var.trigger.unhide.time}?${plugins.var.trigger.unhide.time}:3600}000\;1\;1 '' '' '/buffer hide ${buffer.full_name}' '' delete"
+
 #### print an empty line after each message
 	/trigger add space signal "*,irc_in_privmsg;*,irc_out_privmsg" "" "" "/print -buffer ${server}.${channel}" "ok" "none"
 
