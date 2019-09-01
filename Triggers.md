@@ -130,6 +130,9 @@ Remove truncated expanded URLs:
 
 ## React to incoming messages
 
+#### delete join/part/quit messages on irc server freenode
+	/trigger addreplace delete_jpq line "*;irc.freenode.*" "${tags} =~ ,irc_(join|part|quit)," "/.*//buffer_name"
+
 #### delete topic changes in channel #weechat on irc server freenode
 	/trigger addreplace delete_topic line "*;irc.freenode.#weechat" "${tags} =~ ,irc_topic," "/.*//buffer_name"
 
