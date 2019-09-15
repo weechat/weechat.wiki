@@ -332,6 +332,9 @@ The second one is for inserting the value of localvar `last_nick` to input bar.
 
 	/trigger add spacecmd modifier input_text_for_buffer "${tg_string} =~ ^\s+/" /.*// "/print "${tg_string_nocolor}" prevented"
 
+#### Avoid sending misformatted commands/messages, starting with a space (this /trigger replaces the unwanted_msg.py script)
+	/trigger add unwanted_msg modifier "input_text_for_buffer" "${tg_string} =~ ^\s+(/|.|,)" "/.*//" "/print -current -tags no_log unwanted message deleted:${tg_string_nocolor}" "" "none"
+
 
 ## Keys
 
