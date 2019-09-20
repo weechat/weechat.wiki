@@ -336,6 +336,10 @@ The second one is for inserting the value of localvar `last_nick` to input bar.
 	/trigger add unwanted_msg modifier "input_text_for_buffer" "${tg_string} =~ ^\s+(/|.|,)" "/.*//" "/print -current -tags no_log unwanted message deleted:${tg_string_nocolor}" "" "none"
 
 
+#### join #channel only by giving channel name or jump to buffer with channel name, eg #weechat
+	/trigger addreplace joinwithoutjoin modifier "input_text_for_buffer" "${tg_string} =~ ^#" "/.*//" "/join -server ${server} ${tg_string_nocolor}" ""
+
+
 ## Keys
 
 #### Run on key combo
