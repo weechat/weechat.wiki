@@ -24,6 +24,13 @@ From the Wiretree example below. This is basically a long `if 11 x, if 12 y, if.
 /set buflist.format.number "${if:${number}<10||${number}>20?${number}:${if:${number}==10? 0:${if:${number}==11? Q:${if:${number}==12? W:${if:${number}==13? E:${if:${number}==14? R:${if:${number}==15? T:${if:${number}==16? Y:${if:${number}==17? U:${if:${number}==18? I:${if:${number}==19? O:${if:${number}==20? P}}}}}}}}}}}}"
 ```
 
+#### Change color of unjoined IRC channel buffers
+Prepend to `buflist.format.name` the following:
+```
+${if:${buffer.local_variables.type}==channel&&${irc_channel.nicks_count}==0?${color:245}:}
+```
+
+
 ### Community premades
 
 #### A complex example
