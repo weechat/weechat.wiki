@@ -70,3 +70,7 @@ Focuses other window instead of the current line like `/window merge`.
 #### Mark current buffer as unread and highlighted
 
     /alias add unread /eval /eval -s /buffer weechat\;/command -buffer ${window.buffer.full_name} * /buffer set hotlist 3
+
+#### View the log of current buffer in tmux
+
+    /alias add log /eval /exec -bg tmux new-window sh -c "less +G $(echo ~/.weechat/logs/${buffer.full_name}.weechatlog | tr '[:upper:]' '[:lower:]')"
