@@ -66,3 +66,7 @@
 Focuses other window instead of the current line like `/window merge`.
 
 	/alias add window_close /window swap; /window merge
+
+#### Mark current buffer as unread and highlighted
+
+    /alias add unread /eval /eval -s /buffer weechat\;/command -buffer ${window.buffer.full_name} * /buffer set hotlist 3
