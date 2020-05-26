@@ -127,6 +127,20 @@ Remove truncated expanded URLs:
 
 	/trigger addreplace notcoexpand modifier weechat_print "${channel} =~ #twitter_" "!<[^…]+…>!!"
 
+#### Color server notice to make an oper's life convenient (InspIRCd flavored)
+* Highlight the connect msgs and the nick
+* Highlight if the connect class is "main" (Inspircd)
+  * Makes it easy to see that a user is on an external connection
+* Highlight the quit msgs and the nick
+* Highlight xline msgs
+  * Makes it quick to see when dnsbl catches connections
+
+````
+/trigger addreplace ircd_notice_con modifier weechat_print "${tg_tags} =~ irc_notice" "/(CONNECT:)(.*: )([^ !]+)(!.*)/${color:02}${re:1}${color:reset}${re:2}${color:14}${re:3}${color:reset}${re:4}/" ""
+/trigger addreplace ircd_notice_con_main modifier weechat_print "${tg_tags} =~ irc_notice" "/(CONNECT:)(.*class )(main)(.*)/${re:1}${re:2}${color:01}${re:3}${color:reset}${re:4}/" ""
+/trigger addreplace ircd_notice_quit modifier weechat_print "${tg_tags} =~ irc_notice" "/(QUIT:)(.*: )([^ !]+)(!.*)/${color:03}${re:1}${color:reset}${re:2}${color:06}${re:3}${color:reset}${re:4}/" ""
+/trigger addreplace ircd_notice_xline modifier weechat_print "${tg_tags} =~ irc_notice" "/(XLINE:)(.*)/${color:01}${re:1}${color:reset}${re:2}/" ""
+````
 
 ## React to incoming messages
 
