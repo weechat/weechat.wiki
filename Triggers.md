@@ -283,10 +283,10 @@ On Weechat >= 1.8, you can simplify the trigger by removing the regex part and j
 
 [toggle_time.py]: https://weechat.org/files/temp/scripts/toggle_time.py
 
-#### Enable hotlist changes for buffers displayed in inactive windows (requires perlexec.pl)
+#### Enable hotlist changes for buffers displayed in inactive windows
 
 	/set weechat.look.hotlist_add_conditions "${away} || ${buffer} != ${window.buffer}"
-	/trigger addreplace windowswitch signal window_switch "" "" "/perlexec weechat::buffer_set(weechat::window_get_pointer('${tg_signal_data}','buffer'), 'hotlist', -1);"
+	/trigger addreplace windowswitch signal window_switch "" "" "/command -buffer ${buffer.full_name} * /buffer set hotlist -1"
 
 #### Reset read marker when switching away from a buffer displayed in an inactive window (requires perlexec.pl)
 	/trigger add bufferswitch signal "buffer_switch" "" "" "/perlexec weechat::buffer_set(weechat::hdata_get_list(weechat::hdata_get('buffer'),'gui_buffer_last_displayed'), 'unread', 0)\;"
