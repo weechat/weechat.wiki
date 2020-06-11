@@ -14,8 +14,8 @@
 
 #### Make text in `` `backticks` `` appear on grey background, like in Markdown
 
-    /trigger addreplace input_backtick modifier "500|input_text_display" "" "/(^| )(`[^`]+`?)([,.?!:;| ]|$)/${re:1}${color:,darkgray}${re:2}${color:,default}${re:3}/"
-    /trigger addreplace print_backtick modifier "weechat_print" "" "/(^|\t|\d| )(`[^`]+`)([,.?!:;| ]|$)/${re:1}${color:,darkgray}${re:2}${color:,default}${re:3}/"
+    /trigger addreplace input_backtick modifier "500|input_text_display" "" "/(^| )(`[^`]+)($|(`)($|[,.?!:; ]))/${re:1}${color:,darkgray}${re:2}${re:4}${color:,default}${re:5}/"
+    /trigger addreplace print_backtick modifier "weechat_print" "" "/(^|\t|\d| )(`[^`]+`)([,.?!:; ]|$)/${re:1}${color:,darkgray}${re:2}${color:,default}${re:3}/"
 
 #### Darker join messages (with color 237)
 
