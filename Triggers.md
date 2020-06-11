@@ -12,6 +12,11 @@
 
 	/trigger add greentext modifier "weechat_print" "${tg_message_nocolor} =~ ^>[^:._]" "/(.*)/${tg_prefix}\t${color:34}${tg_message}" ""
 
+#### Make text in `` `backticks` `` appear on grey background, like in Markdown
+
+    /trigger addreplace input_backtick modifier "500|input_text_display" "" "/(^| )(`[^`]+`?)([,.?!:;| ]|$)/${re:1}${color:,darkgray}${re:2}${color:,default}${re:3}/"
+    /trigger addreplace print_backtick modifier "weechat_print" "" "/(^|\t|\d| )(`[^`]+`)([,.?!:;| ]|$)/${re:1}${color:,darkgray}${re:2}${color:,default}${re:3}/"
+
 #### Darker join messages (with color 237)
 
 	/trigger add irc_join modifier 2000|weechat_print "${tg_tags} =~ ,irc_join," "/.*/${tg_prefix}\t${color:237}${tg_message_nocolor}"
