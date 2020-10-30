@@ -390,6 +390,16 @@ Useful for calling from an ACME client post-renew hook (`killall -s HUP weechat`
 
 	/trigger addreplace hup_relay_ssl signal "3000|signal_sighup" "" "" "/relay sslcertkey" "ok_eat"
 
+#### Reduce Server Notice Priority for Opers to Cutdown Notice Spam
+Using the google play nightly build (or newer), Opers will likely get a deluge of android notices due to connect/quits.  
+The following will reduce all server notices on all networks to be a normal message level, preventing android notices:
+
+	/trigger addreplace server_notice_priority line "" "${tags} =~ irc_notice" "/notify_private/notify_message/tags"
+
+And this inspircd flavored version will leave XLINE (gline/etc) messages at the higher priority:
+
+	/trigger addreplace server_notice_priority line "" "${tags} =~ irc_notice && ${message} !~ XLINE:" "/notify_private/notify_message/tags"
+
 
 ## Timers
 
