@@ -520,6 +520,9 @@ To run the command `/upgrade -quit` when SIGTERM is received by WeeChat:
 	/trigger add autojoin signal "*,irc_in_join" "" "" "/autojoinem add ${server} ${channel};/mute save" "ok" "none"
 	/trigger add autopart signal "*,irc_in_part" "" "" "/autojoinem del ${server} ${channel};/mute save" "ok" "none"
 
+#### Configure autojoin for all servers according to currently joined channels during /QUIT (requires autojoinem.py)
+	/trigger add autojoinem_on_quit signal "quit" "" "" "/allchan /autojoinem add" "ok" "none"
+
 #### Fix /notify on freenode
 Freenode incorrectly announced `MONITOR` support in 005 message but actually doesn't support it so /notify doesn't work. This removes the incorrect support announcement, allowing fallback to polling.
 
