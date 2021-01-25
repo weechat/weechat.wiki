@@ -480,6 +480,9 @@ Put it all together and the trigger should look close to this:
 
 *Huge thanks to nils_2 and sim642 in `#weechat` for the information needed to put this together.*
 
+### automatically kick a nick on join
+/trigger add kick_on_nick signal "*,irc_in_join" "${server}.${channel}.${nick} =* freenode.#weechat.flash*" "" "/wait 3 /command -buffer irc.${server}.${channel} irc /ban ${channel} ${nick}; /wait 3 /command -buffer irc.${server}.${channel} irc /kick ${channel} ${nick} Bye bye" "ok" "none"
+
 #### Post-rejoin commands
 
 The above triggers will not work if you reconnect to the irc-server and then rejoin the channels you were in, because the channel buffer already exists and so the `irc_channel_opened` signal doesn't fire. In that case it's necessary to hook your trigger to the `irc_in_join` signal.
