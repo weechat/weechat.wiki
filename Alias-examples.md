@@ -74,3 +74,7 @@ Focuses other window instead of the current line like `/window merge`.
 #### View the log of current buffer in tmux
 
     /alias add log /eval /exec -bg tmux new-window sh -c "less +G $(echo ~/.weechat/logs/${buffer.full_name}.weechatlog | tr '[:upper:]' '[:lower:]')"
+
+#### Close all buffers named *status (ZNC)
+
+    /alias add statusclose /allpv -include=*status /close
