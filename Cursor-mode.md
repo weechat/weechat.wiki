@@ -75,3 +75,14 @@ You need a keybinding:
 2. Navigate to a channel name in the chat area with arrow keys.
 3. Press `j`.
 4. Exit cursor mode.
+
+
+## Copy Text to Clipboard
+```
+/trigger add cursor_copy hsignal cursor_copy "" "" "/exec -bg -stdin -name cursor_copy_xclip xclip -in -sel c -r; /exec -inclose cursor_copy_xclip ${_chat_line_message}" 
+```
+
+You need a keybinding:
+```
+/key bindctxt cursor @chat:c hsignal:cursor_copy
+```
