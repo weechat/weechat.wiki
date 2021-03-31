@@ -78,6 +78,8 @@ You need a keybinding:
 
 
 ## Copy Text to Clipboard
+### Setup
+You need a trigger:
 ```
 /trigger add cursor_copy hsignal cursor_copy "" "" "/exec -bg -stdin -name cursor_copy_xclip xclip -in -sel c -r; /exec -inclose cursor_copy_xclip ${_chat_line_message}" 
 ```
@@ -86,3 +88,8 @@ You need a keybinding:
 ```
 /key bindctxt cursor @chat:c hsignal:cursor_copy
 ```
+### Usage
+1. Enter cursor mode.
+2. Navigate to the line you want to copy with arrow keys.
+3. Press `c`.
+4. Exit cursor mode.
