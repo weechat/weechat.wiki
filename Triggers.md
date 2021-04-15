@@ -159,6 +159,10 @@ Remove truncated expanded URLs:
 
 	/trigger add jnotify signal *,irc_in_join "${server}.${channel}.${nick} =~ freenode.#weechat.FlashCode" "" "/exec -bg beep -f 400"
 
+#### Roll the dice when someone writes "!dice" in server.#my_channel
+
+	/trigger add dice_bot print "" "${name} == server.#my_channel && ${tg_message_nocolor} =~ ^!dice" "" "/exec -o -sh shuf -i 1-6 -n 1" "ok" "none" 
+
 #### Show a libnotify desktop notification via `notify-send`
 
 *More complicated than it needs to be because it HTML escapes "\", """, "&", "<" and ">" because of [libnotify oddities](https://wiki.ubuntu.com/NotificationDevelopmentGuidelines#If_a_notification_uses_a_.2BIBw.3C.2BIB0_or_.2BIBw.26.2BIB0_character.2C_and_it_has_missing_or_wrong_text) and uses `tg_message` as a temporary variable.*
