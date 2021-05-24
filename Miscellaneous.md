@@ -169,3 +169,6 @@ fi
 
 #### show Loglevel for current buffer (item name: 'loglevel')
 	/set plugins.var.python.text_item.loglevel "all|buffer_switch ${if:${logger.level.${window.buffer.full_name}}>0?${logger.level.${window.buffer.full_name}}:}"
+
+#### show the char "C" when you are in cursor mode (item name: 'cursor_mode')
+	/set plugins.var.python.text_item.cursor_mode "all|key_combo_cursor ${if:${info:cursor_mode}==1?${color:yellow}C}"
