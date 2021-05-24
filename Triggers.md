@@ -227,6 +227,10 @@ The above can be made generic using /alias like in the first example. irc_in_* i
 
 	/trigger add awaylog print "" "${tg_highlight} && ${away}" "" "/print -buffer server.${server} ${color:darkgray}${buffer.short_name} ${tg_prefix}${color:${weechat.color.chat_nick_suffix}}${weechat.look.nick_suffix} ${tg_message}"
 
+#### Trigger the terminal bell for all non-filtered messages in channel #weechat on irc server freenode
+
+	/trigger add beep_all_in_weechat print "irc.freenode.#weechat" "${tg_displayed} && ${tg_tags} !!- ,notify_none," "" "/print -beep"
+
 ## Beep with custom sound on messages
 ### Highlights, private messages
 
