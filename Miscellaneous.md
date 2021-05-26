@@ -172,5 +172,5 @@ fi
 
 #### show the char "C" when you are in cursor mode (item name: 'cursor_mode'), for Weechat <= 3.1
 	/set plugins.var.python.text_item.cursor_mode "all|key_combo_cursor ${if:${info:cursor_mode}==1?${color:yellow}C}"
-##### with WeeChat >= 3.2 (less CPU usage!)
+	with WeeChat >= 3.2 (less CPU usage!)
 	/set plugins.var.python.text_item.cursor_mode "all|cursor_* ${if:${info:cursor_mode}==1?${color:yellow}C}"
