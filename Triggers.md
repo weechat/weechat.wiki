@@ -325,6 +325,18 @@ If you have a manually hidden buffer, such as a large tech support channel, you 
 #### print an empty line after each message
 	/trigger add space signal "*,irc_in_privmsg;*,irc_out_privmsg" "" "" "/print -buffer ${server}.${channel}" "ok" "none"
 
+#### Display active buffer's server buffer in a target window
+This trigger will automatically change the buffer in a target window to that of the current buffer's server buffer. 
+
+First we have to store the target window's number in a variable, `plugins.var.trigger.switch_active_server_buffer.target_window`. For instance, set it to the current window's number:
+
+	/eval /set plugins.var.trigger.switch_active_server_buffer.target_window "${window.number}"
+
+Now we can use this variable in the trigger:
+
+  /trigger add switch_active_server_buffer signal "window_switch;buffer_switch" "${window.number} != ${plugins.var.trigger.switch_active_server_buffer.target_window} && ${server} !=" "" "/eval /set plugins.var.trigger.switch_active_server_buffer.previous_window ${window.number}; /eval /set plugins.var.trigger.switch_active_server_buffer.server_buffer ${server}; /window ${plugins.var.trigger.switch_active_server_buffer.target_window}; /buffer ${plugins.var.trigger.switch_active_server_buffer.server_buffer}; /window ${plugins.var.trigger.switch_active_server_buffer.previous_window}"
+
+When you switch between windows, or buffers, it will now briefly switch to your target window, change its displayed buffer to the server buffer of the buffer you switched to, and immediately make the previous window active again.
 
 
 ## Input line
