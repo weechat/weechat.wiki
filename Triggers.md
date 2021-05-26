@@ -541,7 +541,7 @@ Freenode incorrectly announced `MONITOR` support in 005 message but actually doe
 
 ## Stuck?
 
-Remember /trigger monitor trigger_name and /debug tags (run again to disable).
+Remember `/trigger monitor trigger_name` and `/debug tags` (run again to disable).
 
 Documentation: https://weechat.org/files/doc/devel/weechat_user.en.html#trigger_plugin
 
