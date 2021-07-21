@@ -193,7 +193,7 @@ darken server and non-channel buffer (eg /fset, /script, /color buffer...), size
 ```
 
 #### r3m's buflist
-The buflist is split in two sections. The sections can be resized individually. The buffer name of a buffer can be scrolled. You can fold servers and a lot more. Visit ![https://gist.github.com/pascalpoitras/8406501](https://gist.github.com/pascalpoitras/8406501)
+The buflist is split in two sections. The sections can be resized individually. The buffer name of a buffer can be scrolled. You can fold servers and a lot more. Visit ![r3m's gist](https://gist.github.com/pascalpoitras/8406501)
 
 ![r3m buflist](https://user-images.githubusercontent.com/3608314/126437745-690fa7c1-8f73-405c-a0ee-6b68518673e2.gif)
 
