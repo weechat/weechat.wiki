@@ -192,24 +192,10 @@ darken server and non-channel buffer (eg /fset, /script, /color buffer...), size
 /set buflist.look.display_conditions "${buffer.type}==1 || ${type}==server && ${buffer.active}>0 || ${type}==private || ${type}==debug || ${buffer.full_name}==core.weechat && ${buffer.active}>0 || ${type}==private || ${type}==debug || ${plugin}==python || ${buffer.name}=*freenode.#glowing-bear || ${buffer.name}=*freenode.#wee* || ${buffer.name}=*hackint.#weechat* || ${buffer.hotlist.priority}>0 || ${buffer.num_displayed}>0 && ${buffer.hidden}==0 && ${buffer.active}>0"
 ```
 
-#### Display real network name
-Different foreground and background colors for servers buffers. Display the real network name instead of the one you create in WeeChat. For example, if you add a server BNCFreenode, it will appears as freenode. Servers, channels and privates names that exceed 8 characters will be cut to 8 followed by a + sign. Those who have less than 8 characters will be filled with space to make them align their hotlist with those that exceed 8 characters. Here, I added 25 spaces even if my bar is only 18, if you're bar is more than 25 characters wide, add spaces. Finally, if you type /iset something, the something text will appears at the right of iset.
-Courtesy of `r3m` on IRC
+#### r3m's buflist
+The buflist is split in two sections. The sections can be resized individually. The buffer name of a buffer can be scrolled. You can fold servers and a lot more. Visit ![https://gist.github.com/pascalpoitras/8406501](https://gist.github.com/pascalpoitras/8406501)
 
-![r3m buflist](http://ircwhoisguard.com/2017-06-17-234245_205x698_scrot.png)
-
-```
-/set buflist.format.buffer "${format_number}${indent}${eval:${format_name}}${format_hotlist} ${color:31}${buffer.local_variables.filter}${buffer.local_variables.buflist}"
-/set buflist.format.buffer_current ${if:${type}==server?${color:*white,31}:${color:*white}}${hide:>,${buffer[last_gui_buffer].number}} ${indent}${if:${type}==server&&${info:irc_server_isupport_value,${name},NETWORK}?${info:irc_server_isupport_value,${name},NETWORK}:${name}} ${color:31}${buffer.local_variables.iset_filter}${buffer.local_variables.buflist}
-/set buflist.format.hotlist " ${color:239}${hotlist}${color:239}"
-/set buflist.format.hotlist_highlight "${color:163}"
-/set buflist.format.hotlist_message "${color:229}"
-/set buflist.format.hotlist_private "${color:121}"
-/set buflist.format.name "${if:${type}==server?${color:white}:${color_hotlist}}${if:${type}==server||${type}==channel||${type}==private?${if:${cutscr:8,+,${name}}!=${name}?${cutscr:8,${color:${weechat.color.chat_prefix_more}}+,${if:${type}==server&&${info:irc_server_isupport_value,${name},NETWORK}?${info:irc_server_isupport_value,${name},NETWORK}:${name}}}:${cutscr:8, ,${if:${type}==server&&${info:irc_server_isupport_value,${name},NETWORK}?${info:irc_server_isupport_value,${name},NETWORK}                              :${name}                              }}}:${name}}"
-/set buflist.format.number "${if:${type}==server?${color:black,31}:${color:239}}${number}${if:${number_displayed}?.: }"
-/set weechat.bar.buflist.size 18
-/set weechat.bar.buflist.size_max 18
-```
+![r3m buflist](https://user-images.githubusercontent.com/3608314/126437745-690fa7c1-8f73-405c-a0ee-6b68518673e2.gif)
 
 #### Combine merged buffers with prefix
 Combine merged buffer names down from many rows into one single row; Mark merged buffers with a prefix symbol; Shrink buffer names that exceed 12 characters in length and mark with a suffix symbol
