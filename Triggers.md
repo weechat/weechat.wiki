@@ -67,7 +67,7 @@ To test, set label `[idiot]` for user with host `unaffiliated/tomoe-mami/x-17697
 
 weechat_print level change:
 
-	/trigger add relaybot modifier weechat_print "${tg_tag_host} == ~bot@botmask" "/.*<([^>]+)> (.*)/${re:1}\t${re:2}/"
+	/trigger add relaybot modifier weechat_print "${tg_tag_host} == ~bot@botmask" "/[^<]*<([^>]+)> (.*)/${re:1}\t${re:2}/"
 
 IRC message level change:
 
