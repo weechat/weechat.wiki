@@ -5,12 +5,12 @@
 
 #### Nick color palettes for 256-color terminal
 
-###### saturation 1.0, value 0.4, suitable for light background
+###### saturation 1.0, value 0.53, suitable for light background
 ![](https://i.imgur.com/KbeFTFx.png)
 
 	/set weechat.color.chat_nick_colors 88,94,100,64,28,29,30,24,18,54,90,89
 
-###### saturation 0.4, value 1.0, suitable for dark background
+###### saturation 0.31, value 1.0, suitable for dark background
 ![](https://i.imgur.com/MrTKUtv.png)
 
 	/set weechat.color.chat_nick_colors 217,223,229,193,157,158,159,153,147,183,219,218
