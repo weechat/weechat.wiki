@@ -8,7 +8,7 @@ There are two ways to do this depending on if you just want to change the order 
 
 ##### To just change the buflist order
 
-Run `/set buflist.look.sort "irc_server.name,irc_channel.name,number,-active"`
+Run `/set buflist.look.sort "irc_server.name,irc_channel.type,number,-active"`
 
 ##### To reorder the buffers, which also changes the order in the buflist
 
