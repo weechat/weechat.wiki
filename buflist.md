@@ -1,6 +1,16 @@
 **IMPORTANT**: all these settings require WeeChat >= 1.8.
 
 ### How do I...
+
+#### Group irc channels under each respective server
+
+First you need each server buffer as an independent buffer so they don't appear together. Do this by running `/set irc.look.server_buffer independent`.
+
+Then you need to reorder the buffers so the channel buffers appear under the correct server buffer. You can choose between two ways to do this:
+
+1. Set new buffers to appear under the correct server by running `/set irc.look.new_channel_position near_server` and `/set irc.look.new_pv_position near_server`. This will make new buffers be placed under the correct server buffer. It will not move existing buffers however, so you will have to do that manually with `/buffer move`.
+2. Install the `autosort.py` script by running `/script install autosort.py`. This will automatically place both existing and new buffers under the correct server. It is possible to configure the sorting (see `/help autosort` after installing it).
+
 #### Change current buffer foreground color
 In `buflist.format.buffer`, replace `${color_hotlist}` with `${if:${current_buffer}?${color:green}:${color_hotlist}}`. Otherwise `${color_hotlist}` overrides the foreground color you try to set in `buflist.format.buffer_current`.
 
