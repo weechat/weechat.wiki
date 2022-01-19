@@ -12,7 +12,10 @@ Run `/set buflist.look.sort "irc_server.name,irc_channel.type,number,-active"`
 
 ##### To reorder the buffers, which also changes the order in the buflist
 
-First you need each server buffer as an independent buffer so they don't appear together. Do this by running `/set irc.look.server_buffer independent`.
+First you need to ungroup the server buffers in the buflist so they don't appear together. You can do this in one of two ways:
+
+1. Unmerge the server buffers, so they appear as separate buffers with individual buffer numbers. Do this by running `/set irc.look.server_buffer independent`.
+2. If you rather still want the server buffers merged into one buffer you can instead just change where the server buffers are placed in the buflist. Do this by running `/set buflist.look.sort "irc_server.name,number,-active"`. Note that this sorts the servers alphabetically. If you want the servers sorted a different way, you will have to go for option 1 instead.
 
 Then you need to reorder the buffers so the channel buffers appear under the correct server buffer. You can choose between two ways to do this:
 
