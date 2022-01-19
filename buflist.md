@@ -4,6 +4,14 @@
 
 #### Group irc channels under each respective server
 
+There are two ways to do this depending on if you just want to change the order in the buflist and not change the buffer numbers, or if you want the buffers ordered by server as well.
+
+##### To just change the buflist order
+
+Run `/set buflist.look.sort "irc_server.name,irc_channel.name,number,-active"`
+
+##### To reorder the buffers, which also changes the order in the buflist
+
 First you need each server buffer as an independent buffer so they don't appear together. Do this by running `/set irc.look.server_buffer independent`.
 
 Then you need to reorder the buffers so the channel buffers appear under the correct server buffer. You can choose between two ways to do this:
