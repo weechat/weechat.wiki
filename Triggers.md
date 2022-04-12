@@ -109,7 +109,7 @@ Modifies dim trigger when the user changes nick
 
 Hides core.weechat messages for dim_ triggers (so your core buffer doensn't get spammed with "trigger not found", "trigger renamed" and "trigger modified" messages)
 
-	/filter add block_dim_messages core.weechat no_trigger dim_
+	/filter add block_dim_messages core.weechat no_filter dim_
 
 #### Remove colors from nick and message (in channel #weechat)
 	/trigger add no_color modifier "weechat_print" "${channel} =~ #weechat && ${tg_tags} =~ ,irc_privmsg," "/(.*)/${tg_prefix_nocolor}\t${tg_message_nocolor}" ""
