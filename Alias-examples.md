@@ -7,18 +7,20 @@
 	/alias add /ff /repeat -interval 500 $1 /window scroll +1
 	
 #### /on, /off, /toggle an option (boolean)
-
+<WeeChat 3.4:
 	/alias add /on /set $1 on
 	/alias add /off /set $1 off
 	/alias add /toggle /set $1 toggle
+>=WeeChat 3.4: use /toggle command
 
 #### Append to a setting
 
 	/alias add append /eval /set $1 ${$1}$2-
 
 #### Add current channel to autojoin
-
+<WeeChat 3.5:
 	/alias add addautojoin  /eval /set irc.server.$server.autojoin ${irc.server.$server.autojoin},$channel
+>=WeeChat 3.5: use /autojoin command
 
 #### manually JOIN channels listed in server.autojoin
 
