@@ -7,11 +7,11 @@
 	/alias add /ff /repeat -interval 500 $1 /window scroll +1
 	
 #### /on, /off, /toggle an option (boolean)
-<WeeChat 3.4:
+	<WeeChat 3.4:
 	/alias add /on /set $1 on
 	/alias add /off /set $1 off
 	/alias add /toggle /set $1 toggle
->=WeeChat 3.4: use /toggle command
+	>=WeeChat 3.4: use /toggle command
 
 #### Append to a setting
 
