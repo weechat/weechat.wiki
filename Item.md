@@ -1,4 +1,5 @@
 **IMPORTANT**: all these items require WeeChat >= 3.6.
+If you are using an older WeeChat Version, you will have to use the text_item.py script to create customise Items.
 
 #### Create an indicator for global filter and filter per buffer
 	/item addreplace filter_item "${buffer.type} == 0" "${if:${info:filters_enabled}==1?${color:yellow}F:${color:243}F}${if:${buffer.filter}==1?${color:yellow}@:${color:243}@}"
