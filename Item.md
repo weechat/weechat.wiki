@@ -1,0 +1,19 @@
+**IMPORTANT**: all these items require WeeChat >= 3.6.
+
+#### Create an indicator for global filter and filter per buffer
+	/item addreplace filter_item "${buffer.type} == 0" "${if:${info:filters_enabled}==1?${color:yellow}F:${color:243}F}${if:${buffer.filter}==1?${color:yellow}@:${color:243}@}"
+	/trigger addreplace filter_refresh_for_item signal "*filters*" "" "" "/item refresh filter_item" "ok" "none"
+
+#### Create an Item to show if Cursor mode is ON
+	/item addreplace cursor_mode "" "${if:${info:cursor_mode}==1?${color:yellow}--CURSOR MODE ON--}"
+	/trigger addreplace cursor_mode_for_item signal "cursor_*" "" "" "/item refresh cursor_mode" "ok" "none"
+
+#### Create an Item to show beat time (internet time)
+	/item addreplace beat "" "${plugins.var.beat}"
+	/trigger addreplace beat timer "60000;0;0" "" "" "/python eval weechat.command('','/mute /set plugins.var.beat ${color:244}${date:%H:%M} @%d' % int(((int(weechat.string_eval_expression('${date:%s}', {}, {}, {})) + 3600 *1 + 0) % 86400)/86.4 ))" "ok" │
+"none"
+	/trigger addreplace beat_refresh_item timer "60000;60" "" "" "/item refresh beat" "ok" "none"
+
+#### Create an indicator for the status of dict
+	/item addreplace my_spell_dict "" "${if:${eval:${spell.dict.${buffer.full_name}}}!=?${if:${eval:${spell.check.enabled}}==1?${color:yellow}${eval:${spell.dict.${buffer.full_name}}}:${color:238}${eval:${spell.dict.${buffer.full_name}}}}:}"
+	/trigger addreplace my_spell_dict_for_item signal "window_switch;buffer_switch" "" "" "/item refresh my_spell_dict" "ok" "none"
