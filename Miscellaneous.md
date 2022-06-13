@@ -160,6 +160,7 @@ fi
 
 
 ## text_item.py examples, create your own items.
+**IMPORTANT**: all these items are for WeeChat <= 3.5. For WeeChat >=3.6 use the /item command
 
 #### show status of global filter AND filter per buffer (item name: 'filter_item')
 
