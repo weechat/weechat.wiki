@@ -17,3 +17,4 @@
 #### Create an indicator for the status of spell-dict
 	/item addreplace my_spell_dict "" "${if:${eval:${spell.dict.${buffer.full_name}}}!=?${if:${eval:${spell.check.enabled}}==1?${color:yellow}${eval:${spell.dict.${buffer.full_name}}}:${color:238}${eval:${spell.dict.${buffer.full_name}}}}:}"
 	/trigger addreplace my_spell_dict_for_item signal "window_switch;buffer_switch" "" "" "/item refresh my_spell_dict" "ok" "none"
+	/trigger addreplace my_spell_dict_for_item2 command_run "/spell enable;/spell disable;/spell toggle" "" "" "/item refresh my_spell_dict" "ok" "none"
