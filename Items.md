@@ -11,8 +11,7 @@ If you are using an older WeeChat Version, you will have to use the text_item.py
 
 #### Create an Item to show beat time (internet time) (item name: beat)
 	/item addreplace beat "" "${plugins.var.beat}"
-	/trigger addreplace beat timer "60000;0;0" "" "" "/python eval weechat.command('','/mute /set plugins.var.beat ${color:244}${date:%H:%M} @%d' % int(((int(weechat.string_eval_expression('${date:%s}', {}, {}, {})) + 3600 *1 + 0) % 86400)/86.4 ))" "ok" │
-"none"
+	/trigger addreplace beat timer "60000;0;0" "" "" "/python eval weechat.command('','/mute /set plugins.var.beat ${color:244}${date:%H:%M} @%d' % int(((int(weechat.string_eval_expression('${date:%s}', {}, {}, {})) + 3600 *1 + 0) % 86400)/86.4 ))" "ok" "none"
 	/trigger addreplace beat_refresh_item timer "60000;60" "" "" "/item refresh beat" "ok" "none"
 
 #### Create an indicator for the status of spell-dict (item name: my_spell_dict)
