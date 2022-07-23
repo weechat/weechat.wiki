@@ -345,8 +345,7 @@ When you switch between windows, or buffers, it will now briefly switch to your 
 
 	/trigger add input_command_color modifier "500|input_text_display" "${tg_string} =~ ^/($|[^/])" "#/(.+)#${color:39}/${color:74}${re:1}#"
 
-#### Preview colors of `weechat.color.chat_nick_colors` in input bar ([demo](http://gfycat.com/EquatorialDenseGoldenretriever))
-
+#### Preview colors of `weechat.color.chat_nick_colors` in input bar
 	/trigger add preview_nick_colors modifier 2000|input_text_display
 	/trigger set preview_nick_colors conditions ${tg_string} =~ ^/set\s+weechat\.color\.chat_nick_colors\s+
 	/trigger set preview_nick_colors regex /^\S+\s+\S+(.+)$/${re:1}/tg_string_nocolor /([^",]+)/${color:${re:1}}${re:1}${color:default}/tg_string_nocolor /^(\S+\s+\S+).*$/${re:1}${tg_string_nocolor}/tg_string
