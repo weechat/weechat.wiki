@@ -2,28 +2,41 @@
 
 #### Install perlexec.pl:
 
-	/script install perlexec.pl
+```
+/script install perlexec.pl
+```
 
 #### Toggle between two values in a setting:
 
-	/alias add togglestr /mute /perlexec my ($o,$a,$b)=split /!/, '$*'\; weechat::command "", weechat::config_string(weechat::config_get $o) eq $a ? "/set $o $b" : "/set $o $a"
-	/alias add toggleint /mute /perlexec my ($o,$a,$b)=split /!/, '$*'\; weechat::command "", weechat::config_integer(weechat::config_get $o) eq $a ? "/set $o $b" : "/set $o $a"
+```
+/alias add togglestr /mute /perlexec my ($o,$a,$b)=split /!/, '$*'\; weechat::command "", weechat::config_string(weechat::config_get $o) eq $a ? "/set $o $b" : "/set $o $a"
+/alias add toggleint /mute /perlexec my ($o,$a,$b)=split /!/, '$*'\; weechat::command "", weechat::config_integer(weechat::config_get $o) eq $a ? "/set $o $b" : "/set $o $a"
+```
+
 Usage:
 
-	/key bind <key> /togglestr setting!value1!value2
+```
+/key bind <key> /togglestr setting!value1!value2
+```
 
 #### Toggle multi-row bars:
 
-	/toggleint weechat.bar.title.size!1!0
-	/toggleint weechat.bar.input.size_max!1!0
+```
+/toggleint weechat.bar.title.size!1!0
+/toggleint weechat.bar.input.size_max!1!0
+```
 
 #### Toggle multi-column bars:
 
-	/togglestr weechat.bar.buffers.filling_left_right!vertical!columns_vertical
+```
+/togglestr weechat.bar.buffers.filling_left_right!vertical!columns_vertical
+```
 
 #### Toggle date in timestamps:
 
-	/alias add toggletime /togglestr weechat.look.buffer_time_format!${color:240}%H${color:239}%M${color:236}%S!${color:238}%d${color:237}%m${color:240}%H${color:239}%M${color:236}%S
+```
+/alias add toggletime /togglestr weechat.look.buffer_time_format!${color:240}%H${color:239}%M${color:236}%S!${color:238}%d${color:237}%m${color:240}%H${color:239}%M${color:236}%S
+```
 
 #### Toggle truncating long nicks when they are aligned:
 
