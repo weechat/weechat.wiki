@@ -1,7 +1,7 @@
 Welcome to the weechat wiki!
 
 * [Alias examples](Alias-examples)
-* [Buflist](buflist)
+* [Buflist](Buflist)
 * [Cursor mode](Cursor-mode)
 * [Bar items](Items)
 * [Links](Links)
