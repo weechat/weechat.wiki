@@ -1,67 +1,91 @@
 ## Tips, keybindings, ideas...
 
 #### Image of color settings
+
 [![settings](http://weechat.arza.us/weechat-color-settings-small.png)](http://anti.teamidiot.de/static/nei/*/Code/WeeChat/weechat-color-settings.png)
 
 #### Nick color palettes for 256-color terminal
 
 ###### saturation 1.0, value 0.53, suitable for light background
+
 ![](https://i.imgur.com/KbeFTFx.png)
 
-	/set weechat.color.chat_nick_colors 88,94,100,64,28,29,30,24,18,54,90,89
+```
+/set weechat.color.chat_nick_colors 88,94,100,64,28,29,30,24,18,54,90,89
+```
 
 ###### saturation 0.31, value 1.0, suitable for dark background
+
 ![](https://i.imgur.com/MrTKUtv.png)
 
-	/set weechat.color.chat_nick_colors 217,223,229,193,157,158,159,153,147,183,219,218
+```
+/set weechat.color.chat_nick_colors 217,223,229,193,157,158,159,153,147,183,219,218
+```
 
 ## Keybindings
 
 #### Modify a key binding
 
-	/key bind meta-+ /input insert /bind\x20; /input grab_key_command
+```
+/key bind meta-+ /input insert /bind\x20; /input grab_key_command
+```
 
 #### Scroll an hour up/down (alt-shift-p/n)
 
-	/key bind meta-P /window scroll -1h
-	/key bind meta-N /window scroll +1h
-
+```
+/key bind meta-P /window scroll -1h
+/key bind meta-N /window scroll +1h
+```
 
 ## Filter
 
 #### Filter nick changes in which only letter case changes
 
-	/filter add changesamenick * irc_nick ^(\S+) is now known as \1$
+```
+/filter add changesamenick * irc_nick ^(\S+) is now known as \1$
+```
 
 #### Filter join/left/quit/nick messages in backlog (for english only!)
 
-	/filter add backlogtidy * logger_backlog ^\S+ \(\S+\) has (joined|left|quit) |^\S+ is now known as \S+$
-
+```
+/filter add backlogtidy * logger_backlog ^\S+ \(\S+\) has (joined|left|quit) |^\S+ is now known as \S+$
+```
 
 ## Miscellaneous
 
 #### Go to cursor mode on the last chat line
 
-	/cursor go status ; /cursor move up ; /cursor move area_right ; /cursor move up ; /cursor move up
+```
+/cursor go status ; /cursor move up ; /cursor move area_right ; /cursor move up ; /cursor move up
+```
 	
 #### Swap two non-active windows
 
-	/window swap -window 2 right
+```
+/window swap -window 2 right
+```
 
 #### Add colors to places without a dedicated color setting
 
-	/eval /set weechat.look.hotlist_prefix "${color:red}H: "
+```
+/eval /set weechat.look.hotlist_prefix "${color:red}H: "
+```
 
 #### Use normal nick suffix in same nick prefix
 
-	/eval /set weechat.look.prefix_same_nick ${color:${weechat.color.chat_nick_suffix}}${weechat.look.nick_suffix}
+```
+/eval /set weechat.look.prefix_same_nick ${color:${weechat.color.chat_nick_suffix}}${weechat.look.nick_suffix}
+```
 
 #### Backup weechat configs
 
-	tar --exclude ~/.weechat/logs -acvf ~/weechat-backup-$(date +%y-%m-%d).tar.gz ~/.weechat
-	/exec -sh -bg tar --exclude ~/.weechat/logs -acvf ~/weechat-backup-$(date +%y-%m-%d).tar.gz ~/.weechat
+```
+tar --exclude ~/.weechat/logs -acvf ~/weechat-backup-$(date +%y-%m-%d).tar.gz ~/.weechat
+/exec -sh -bg tar --exclude ~/.weechat/logs -acvf ~/weechat-backup-$(date +%y-%m-%d).tar.gz ~/.weechat
+```
 
 #### Autostart tmux + WeeChat
+
 ```
 ## Environment
 # To avoid having to type absolute paths, append output of `printf "$PATH"`
@@ -75,16 +99,17 @@ TZ=Europe/Helsinki
 @reboot sleep 300 && tmux -2u new-session -s auto -d weechat
 ```
 
--    `@reboot` = tell cron to do this on reboot
--    `sleep 300` = the shell where I intent to use this primarily is using NFS and I think it’s reasonable to expect everything to be mounted in five minutes.
--    `tmux -2u` = force enable 256 colors & UTF-8
--    `new-session -s auto -d weechat` = start a new session with name `auto` (as in automatically started), detach it and run command `weechat` in it
-
+- `@reboot` = tell cron to do this on reboot
+- `sleep 300` = the shell where I intent to use this primarily is using NFS and I think it’s reasonable to expect everything to be mounted in five minutes.
+- `tmux -2u` = force enable 256 colors & UTF-8
+- `new-session -s auto -d weechat` = start a new session with name `auto` (as in automatically started), detach it and run command `weechat` in it
 
 #### Aggregate old logs
+
 - I assume logger.file.mask="$plugin.$name/%Y/%m/%d.log"
 - Clean up per day logs manually *after* this script has run successfully
 - Have backups, be careful and improve this script :)
+
 ```
 cd ~/.weechat/logs/
 for ITEM in */ ; do
@@ -103,7 +128,6 @@ for ITEM in */ ; do
                 echo -e "\b\b\b\b\b\bdone ($(du -h "$ITEM/$YEAR.log" |sed -e 's,\s.*,,'))" >&2
         done
 done
-
 ```
 
 #### Script to filter weechat logs to remove non-user messages
@@ -156,39 +180,67 @@ fi
 ```
 
 #### Simple ZNC connection with terminal dialog password prompt (.bashrc)
-	alias weechat='ZNCPASS=$(dialog --passwordbox "Enter ZNC Bouncer Password" 0 0 3>&1- 1>&2- 2>&3-) ; weechat -t -r "/set irc.server_default.ssl_verify off ; /server add freenode ${ZNC_SERVER_IP}/${ZNC_SERVER_PORT} -ssl -username=${YOUR_USERNAME}/freenode -password=${YOUR_ZNC_PASSWORD} -autoconnect"'
 
+```
+alias weechat='ZNCPASS=$(dialog --passwordbox "Enter ZNC Bouncer Password" 0 0 3>&1- 1>&2- 2>&3-) ; weechat -t -r "/set irc.server_default.ssl_verify off ; /server add freenode ${ZNC_SERVER_IP}/${ZNC_SERVER_PORT} -ssl -username=${YOUR_USERNAME}/freenode -password=${YOUR_ZNC_PASSWORD} -autoconnect"'
+```
 
 ## text_item.py examples, create your own items.
-**IMPORTANT**: all these items are for WeeChat <= 3.5. For WeeChat >=3.6 use the /item command
 
-#### show status of global filter AND filter per buffer (item name: 'filter_item')
+**IMPORTANT**: all these items are for WeeChat ≤ 3.5. For WeeChat ≥ 3.6 use the `/item` command.
 
-	/set plugins.var.python.text_item.filter_item "!all|*filters* ${if:${info:filters_enabled}==1?${color:yellow}F:${color:243}F}${if:${buffer.filter}==1?${color:yellow}@:${color:243}@}"
+#### Show status of global filter AND filter per buffer (item name: 'filter_item')
 
-#### show number of relay clients (item name: 'relay_count')
+```
+/set plugins.var.python.text_item.filter_item "!all|*filters* ${if:${info:filters_enabled}==1?${color:yellow}F:${color:243}F}${if:${buffer.filter}==1?${color:yellow}@:${color:243}@}"
+```
 
-	/set plugins.var.python.text_item.relay_count "all|relay_client_* ${info:relay_client_count,connected}"
+#### Show number of relay clients (item name: 'relay_count')
 
-#### show different text for away (item name: 'my_away')
+```
+/set plugins.var.python.text_item.relay_count "all|relay_client_* ${info:relay_client_count,connected}"
+```
 
-	/set plugins.var.python.text_item.my_away "!all|buffer_switch ${if:${away}!=0?${color:gray}zZzZ}"
+#### Show different text for away (item name: 'my_away')
 
-#### show terminal size (item name: 'dimension')
+```
+/set plugins.var.python.text_item.my_away "!all|buffer_switch ${if:${away}!=0?${color:gray}zZzZ}"
+```
 
-	/set plugins.var.python.text_item.dimension "all|signal_sigwinch width: ${info:term_width} height: ${info:term_height}"
+#### Show terminal size (item name: 'dimension')
 
-#### replace the original 'scroll' (-MORE-) item  (item name: 'my_scroll')
-	/set plugins.var.python.text_item.my_scroll "!all|window_scrolled ${if:${window.scroll.lines_after}==0?:${color:*yellow}${window.scroll.lines_after}}"
+```
+/set plugins.var.python.text_item.dimension "all|signal_sigwinch width: ${info:term_width} height: ${info:term_height}"
+```
 
-#### show Loglevel for current buffer (item name: 'loglevel')
-	/set plugins.var.python.text_item.loglevel "all|buffer_switch ${if:${logger.level.${window.buffer.full_name}}>0?${logger.level.${window.buffer.full_name}}:}"
+#### Replace the original 'scroll' (-MORE-) item  (item name: 'my_scroll')
 
-#### show the char "C" when you are in cursor mode (item name: 'cursor_mode')
-	for Weechat <= 3.1
-	/set plugins.var.python.text_item.cursor_mode "all|key_combo_cursor ${if:${info:cursor_mode}==1?${color:yellow}C}"
-	for WeeChat >= 3.2 (less CPU usage!)
-	/set plugins.var.python.text_item.cursor_mode "all|cursor_* ${if:${info:cursor_mode}==1?${color:yellow}C}"
+```
+/set plugins.var.python.text_item.my_scroll "!all|window_scrolled ${if:${window.scroll.lines_after}==0?:${color:*yellow}${window.scroll.lines_after}}"
+```
 
-#### the dict indicator will also show the status of the spell plugin (enabled|disabled) (item name: 'my_spell_dict')
-	/set plugins.var.python.text_item.my_spell_dict "!all|buffer_switch ${if:${eval:${spell.dict.${buffer.full_name}}}!=''?${if:${eval:${spell.check.enabled}}==1?${color:yellow}${eval:${spell.dict.${buffer.full_name}}}:${color:238}${eval:${spell.dict.${buffer.full_name}}}}:}"
+#### Show Loglevel for current buffer (item name: 'loglevel')
+
+```
+/set plugins.var.python.text_item.loglevel "all|buffer_switch ${if:${logger.level.${window.buffer.full_name}}>0?${logger.level.${window.buffer.full_name}}:}"
+```
+
+#### Show the char "C" when you are in cursor mode (item name: 'cursor_mode')
+
+For Weechat <= 3.1:
+
+```
+/set plugins.var.python.text_item.cursor_mode "all|key_combo_cursor ${if:${info:cursor_mode}==1?${color:yellow}C}"
+```
+
+For WeeChat ≥ 3.2 (less CPU usage!):
+
+```
+/set plugins.var.python.text_item.cursor_mode "all|cursor_* ${if:${info:cursor_mode}==1?${color:yellow}C}"
+```
+
+#### The dict indicator will also show the status of the spell plugin (enabled|disabled) (item name: 'my_spell_dict')
+
+```
+/set plugins.var.python.text_item.my_spell_dict "!all|buffer_switch ${if:${eval:${spell.dict.${buffer.full_name}}}!=''?${if:${eval:${spell.check.enabled}}==1?${color:yellow}${eval:${spell.dict.${buffer.full_name}}}:${color:238}${eval:${spell.dict.${buffer.full_name}}}}:}"
+```
