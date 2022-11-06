@@ -7,4 +7,4 @@ Welcome to the weechat wiki!
 * [Links](Links)
 * [Miscellaneous](Miscellaneous)
 * [Script aliases](Script-aliases)
-* [Trigger examples](Triggers) (for WeeChat ≥ 1.1)
+* [Trigger examples](Triggers)
