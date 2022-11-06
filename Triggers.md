@@ -1,6 +1,8 @@
-**IMPORTANT**: all these triggers require WeeChat >= 1.1.
+**Important compatibility notes**:
 
-**Note:** You may need to replace `\S` with `[^ ]` on non-GNU platform (eg. FreeBSD).
+* All these triggers require WeeChat ≥ 1.1.
+* With WeeChat ≥ 3.8, the trigger regex can start with a command letter: `s` for regex replace (default) or `y` for chars translation. If using WeeChat ≤ 3.7, you must remove the leading `s` (if present), and the command `y` is not supported. 
+* You may need to replace `\S` with `[^ ]` in regular expressions on non-GNU platform (eg. FreeBSD).
 
 ## Change messages displayed
 
