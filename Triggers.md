@@ -148,13 +148,7 @@ Adds /dim and /undim commands
 Modifies dim trigger when the user changes nick
 
 ```
-/trigger addreplace dim_change_nick signal *,irc_in_nick "" "" "/trigger rename dim_${server}_${nick} dim_${server}_${text}; /trigger set dim_${server}_${text} conditions \"\${tg_tag_nick} == ${text} && \${server} == ${server}\""
-```
-
-Hides core.weechat messages for dim_ triggers (so your core buffer doensn't get spammed with "trigger not found", "trigger renamed" and "trigger modified" messages)
-
-```
-/filter add block_dim_messages core.weechat no_filter dim_
+/trigger addreplace dim_change_nick signal *,irc_in_nick "" "" "/mute /trigger rename dim_${server}_${nick} dim_${server}_${text}; /mute /trigger set dim_${server}_${text} conditions \"\${tg_tag_nick} == ${text} && \${server} == ${server}\""
 ```
 
 #### Remove colors from nick and message (in channel #weechat)
