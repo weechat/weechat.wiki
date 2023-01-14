@@ -138,8 +138,6 @@ Shows messages in pink when a woman is talking and blue if he's a man. You need 
 
 Adds /dim and /undim commands
 
-![screenshot of dimmed user](https://jii.moe/Vk6XBqV4l.png)
-
 ```
 /alias add dim trigger addreplace dim_$server_$1 modifier weechat_print "${tg_tag_nick} == $1 && \${server} == $server" "/(.*)/${color:darkgray}${tg_prefix_nocolor}\t${color:darkgray}${tg_message_nocolor}/"; print \---\t$1 is now dimmed on $server
 /alias add undim trigger del dim_$server_$1; print \---\t$1 is no longer dimmed
