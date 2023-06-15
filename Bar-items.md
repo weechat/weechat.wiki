@@ -38,3 +38,11 @@ If you are using an older WeeChat Version, you will have to use the text_item.py
 /item addreplace my_buffer_title "${window.buffer.type} == 1" "${window.buffer.title}"
 /trigger addreplace my_buffer_title_for_item signal "window_switch;buffer_switch" "" "" "/item refresh my_buffer_title" "ok" "none"
 ```
+
+#### Create an Item to show cpu-temp on an RaspberryPi (update every 10 mins and runs an external command to get temp!) (item name: temp) 
+
+```
+/item addreplace temp "" "${plugins.var.temp}"
+/trigger addreplace temp timer "600000;0;0" "" "" "/exec -pipe \"/mute /set plugins.var.temp ${color:244}\" vcgencmd measure_temp"
+/trigger addreplace temp_refresh_item timer "600000;60" "" "" "/item refresh temp" "ok" "none"
+```
