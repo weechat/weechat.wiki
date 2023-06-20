@@ -57,7 +57,7 @@ From the Wiretree example below. This is basically a long `if 11 x, if 12 y, if.
 Prepend to `buflist.format.name` the following:
 
 ```
-${if:${buffer.local_variables.type}==channel&&${irc_channel.nicks_count}==0?${color:245}:}
+${if:${buffer.local_variables.type}==channel&&${irc_channel.nicks_count}==0?${color:245}:}${name}
 ```
 
 ### Community premades
