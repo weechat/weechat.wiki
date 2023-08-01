@@ -397,6 +397,13 @@ On Weechat >= 1.8, you can simplify the trigger by removing the regex part and j
 /trigger set cmd_toggle_time regex ""
 /trigger set cmd_toggle_time command /mute /set weechat.look.buffer_time_format "${if:${weechat.look.buffer_time_format}==?${tg_argv1}:}"
 ```
+On Weechat >= 3.4, `/toggle` is available and you no longer need a trigger to toggle the display of time in the chat area.  Instead, you can simply run:
+
+    /mute /toggle weechat.look.buffer_time_format
+
+Which you can bind to a key:
+
+    /key bind meta-t /mute /toggle weechat.look.buffer_time_format
 
 [toggle_time.py]: https://weechat.org/files/temp/scripts/toggle_time.py
 
