@@ -423,7 +423,7 @@ Which you can bind to a key:
 #### Fix artefacts seen in some circumstances after a buffer switch
 
 ```
-/trigger add force_redraw signal "window_switch;buffer_switch" "" "" "/wait 1ms /redraw"
+/trigger add force_redraw signal "window_switch;buffer_switch" "" "" "/wait 1ms /window refresh"
 ```
 
 #### Hide buffers after 100 seconds of inactivity, if they aren't on the hotlist (requires perlexec.pl)
