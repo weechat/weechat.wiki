@@ -66,7 +66,7 @@ Usage:
 #### Close current buffer if it isn't a server buffer:
 
 ```
-/alias add closeifnotserver /perlexec if(weechat::buffer_get_string($buffer, "localvar_type") ne "server"){ weechat::command($buffer, "/close")\; }
+/alias add closeifnotserver /perlexec if(weechat::buffer_get_string($buffer, "localvar_type") ne "server"){ weechat::command($buffer, "/buffer close")\; }
 ```
 
 #### Temporarily disable one filter in current buffer (modify the filter arguments):
