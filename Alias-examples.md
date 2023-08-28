@@ -123,5 +123,5 @@ Focuses other window instead of the current line like `/window merge`.
 #### Close all buffers named *status (ZNC)
 
 ```
-/alias add statusclose /allpv -include=*status /close
+/alias add statusclose /allpv -include=*status /buffer close
 ```
