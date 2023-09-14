@@ -7,6 +7,7 @@
 ```
 
 #### Toggle between two values in a setting:
+(This alias is obsolete with WeeChat ≥ 3.4, use /toggle command).
 
 ```
 /alias add togglestr /mute /perlexec my ($o,$a,$b)=split /!/, '$*'\; weechat::command "", weechat::config_string(weechat::config_get $o) eq $a ? "/set $o $b" : "/set $o $a"
