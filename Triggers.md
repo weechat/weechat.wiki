@@ -740,14 +740,14 @@ To run the command `/upgrade -quit` when SIGTERM is received by WeeChat:
 ```
 
 #### Add/remove a channel to autojoin option (requires autojoinem.py)
-
+(This trigger is obsolete with WeeChat ≥ 3.5).
 ```
 /trigger add autojoin signal "*,irc_in_join" "" "" "/autojoinem add ${server} ${channel};/mute save" "ok" "none"
 /trigger add autopart signal "*,irc_in_part" "" "" "/autojoinem del ${server} ${channel};/mute save" "ok" "none"
 ```
 
 #### Configure autojoin for all servers according to currently joined channels during /QUIT (requires autojoinem.py)
-
+(This trigger is obsolete with WeeChat ≥ 3.5).
 ```
 /trigger add autojoinem_on_quit signal "quit" "" "" "/allchan /autojoinem add" "ok" "none"
 ```
