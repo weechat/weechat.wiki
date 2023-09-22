@@ -199,6 +199,14 @@ Remove truncated expanded URLs:
 /trigger addreplace ircd_notice_xline modifier weechat_print "${tg_tags} =~ irc_notice" "/(XLINE:)(.*)/${color:01}${re:1}${color:reset}${re:2}/" ""
 ````
 
+#### Change the tags of a message
+
+E.g. to change the `notify_message` tag to `notify_private` for all messages in #weechat so messages shows as private messages in the hotlist and buflist:
+
+```
+/trigger addreplace weechat_notify_private line *;irc.libera.#weechat "" /,notify_message,/,notify_private,/tags
+```
+
 ## React to incoming messages
 
 #### delete join/part/quit messages on irc server freenode
