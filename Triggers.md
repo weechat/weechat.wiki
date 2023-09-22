@@ -760,6 +760,20 @@ Freenode incorrectly announced `MONITOR` support in 005 message but actually doe
 /trigger add freenode_monitor modifier "irc_in_005" "${tg_modifier_data} == freenode" "/MONITOR ?//" ""
 ```
 
+#### Click on a channel name in the chat with the left mouse button to join the channel
+
+```
+/trigger add click_channel_join focus chat "${_key} == button1 && ${_chat_word} ==* #*" "" "/command -buffer ${_buffer_full_name} * /join ${_chat_word}"
+```
+
+To only add the `/join` command to the input line, rather than joining the channel directly:
+
+```
+/trigger add click_channel_join focus chat "${_key} == button1 && ${_chat_word} ==* #*" "" "/command -buffer ${_buffer_full_name} * /input insert /join ${_chat_word}"
+```
+
+Before using these, make sure to enable mouse mode by pressing alt+m if you haven't already.
+
 ## Stuck?
 
 Remember `/trigger monitor trigger_name` and `/debug tags` (run again to disable).
