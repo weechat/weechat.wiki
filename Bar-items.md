@@ -2,11 +2,12 @@
 
 If you are using an older WeeChat Version, you will have to use the text_item.py script to create customise Items.
 
-#### Create an indicator for global filter and filter per buffer (item name: filter_item)
+#### Create an indicator for global filter, filter per buffer and shows if smart_filter is enabled or not (item name: filter_item)
 
 ```
-/item addreplace filter_item "${buffer.type} == 0" "${if:${info:filters_enabled}==1?${color:yellow}F:${color:243}F}${if:${buffer.filter}==1?${color:yellow}@:${color:243}@}"
+/item addreplace filter_item "${buffer.type} == 0" "${if:${info:filters_enabled}==1?${color:yellow}:${color:243}}F${if:${buffer.filter}==1?${color:yellow}:${color:243}}@${if:${irc.look.smart_filter}==1?${color:yellow}SF}"
 /trigger addreplace filter_refresh_for_item signal "*filters*" "" "" "/item refresh filter_item" "ok" "none"
+/trigger addreplace filter_refresh_for_item_command_run command_run "/set irc.look.smart_filter *" "" "" "/item refresh filter_item" "ok" "none"
 ```
 
 #### Create an Item to show if Cursor mode is ON (item name: cursor_mode)
