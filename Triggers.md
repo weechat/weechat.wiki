@@ -221,6 +221,12 @@ E.g. to change the `notify_message` tag to `notify_private` for all messages in 
 /trigger addreplace delete_topic line "*;irc.freenode.#weechat" "${tags} =~ ,irc_topic," "/.*//buffer_name"
 ```
 
+#### send private notices from idlebot to channel buffer
+
+```
+/trigger addreplace idlebot line "*;*;irc_notice+notify_private+nick_idlebot" "" "/.*/irc.libera.#idleRPG/buffer_name"
+```
+
 #### Execute a command when "FlashCode" joins Channel #weechat on freenode
 
 ```
