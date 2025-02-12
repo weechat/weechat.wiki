@@ -44,6 +44,13 @@ Example - Hide hidden (`/buffer hide`) buffers unless there's activity:
 /set buflist.look.display_conditions "${buffer.hidden}==0 && ${buffer.hotlist.priority}!=0"
 ```
 
+#### Close buffers with middle mouse click
+
+```
+/set weechat.look.mouse on
+/key bindctxt mouse @item(buflist):button3 /buffer close ${full_name}
+```
+
 #### Letters for buffers 11-20
 
 From the Wiretree example below. This is basically a long `if 11 x, if 12 y, if...`
