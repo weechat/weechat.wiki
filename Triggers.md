@@ -207,6 +207,14 @@ E.g. to change the `notify_message` tag to `notify_private` for all messages in 
 /trigger addreplace weechat_notify_private line *;irc.libera.#weechat "" /,notify_message,/,notify_private,/tags
 ```
 
+#### Force highlight based on incoming nick and message content
+
+Highlight any message from nick "joe", if the message contains "world":
+
+```
+/trigger addreplace highlight_joe_world line "*;*;nick_joe" "${tg_message_nocolor} =~ world"  "/.*/1/highlight"
+```
+
 ## React to incoming messages
 
 #### delete join/part/quit messages on irc server freenode
