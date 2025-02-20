@@ -218,14 +218,14 @@ Highlight any message from nick "joe", if the message contains "world":
 #### Colorize regex matches in chat messages from 'weechat.look.highlight_regex' option
 ![image](https://github.com/user-attachments/assets/1a1b2063-849a-4254-904e-bfda8f944efc)
 
-Notes:
 * Regex pattern from the option needs to be copied to the trigger's regex.
-* If the regex pattern is too long, it can be copied to Weechat's internal clipboard (`Ctrl+y` to paste):
+* If the regex pattern is too long, it can be copied to weechat's internal clipboard (`Ctrl+y` to paste):
 ```
 /command -s /fset weechat.look.highlight_regex; /fset -set; /buffer jump last_displayed; /input delete_beginning_of_line; /input move_end_of_line; /input delete_previous_char; /input delete_beginning_of_line; /buffer close fset
 ```
 
-* Regex escaped patterns like `\w` need to be escaped again (i.e. `\\\\w`) to be interpreted by Weechat.
+* Regex escaped patterns like `\w` need to be escaped again (i.e. `\\\\w`) to be interpreted by weechat.
+* Consider editing the [word_chars_highlight](https://weechat.org/files/doc/stable/weechat_user.en.html#option_weechat.look.word_chars_highlight) option to `"!\u00A0,_,alnum"` to follow naming convention, so strings such as `-WeeChat-` will match correctly in regex word boundaries.
 
 ```
 /trigger addreplace colorize_hl_regex line * "${highlight}" "/\\\\b(weechat)\\\\b/${color:yellow,blue}${re:0}${color:reset}/message"
