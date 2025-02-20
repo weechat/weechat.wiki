@@ -215,6 +215,22 @@ Highlight any message from nick "joe", if the message contains "world":
 /trigger addreplace highlight_joe_world line "*;*;nick_joe" "${tg_message_nocolor} =~ world"  "/.*/1/highlight"
 ```
 
+#### Colorize regex matches in chat messages from 'weechat.look.highlight_regex' option
+![image](https://github.com/user-attachments/assets/1a1b2063-849a-4254-904e-bfda8f944efc)
+
+Notes:
+* Regex pattern from the option needs to be copied to the trigger's regex.
+* If the regex pattern is too long, it can be copied to Weechat's internal clipboard (`Ctrl+y` to paste):
+```
+/command -s /fset weechat.look.highlight_regex; /fset -set; /buffer jump last_displayed; /input delete_beginning_of_line; /input move_end_of_line; /input delete_previous_char; /input delete_beginning_of_line; /buffer close fset
+```
+
+* Regex escaped patterns like `\w` need to be escaped again (i.e. `\\\\w`) to be interpreted by Weechat.
+
+```
+/trigger addreplace colorize_hl_regex line * "${highlight}" "/\\\\b(weechat)\\\\b/${color:yellow,blue}${re:0}${color:reset}/message"
+```
+
 ## React to incoming messages
 
 #### delete join/part/quit messages on irc server freenode
