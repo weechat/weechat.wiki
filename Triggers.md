@@ -215,7 +215,7 @@ Highlight any message from nick "joe", if the message contains "world":
 /trigger addreplace highlight_joe_world line "*;*;nick_joe" "${tg_message_nocolor} =~ world"  "/.*/1/highlight"
 ```
 
-#### Colorize regex matches in chat messages from 'weechat.look.highlight_regex' option
+#### Colorize regex matches in chat messages from [highlight_regex](https://weechat.org/files/doc/stable/weechat_user.en.html#option_weechat.look.highlight_regex) option
 ![image](https://github.com/user-attachments/assets/1a1b2063-849a-4254-904e-bfda8f944efc)
 
 * Regex pattern from the option needs to be copied to the trigger's regex.
@@ -225,10 +225,11 @@ Highlight any message from nick "joe", if the message contains "world":
 ```
 
 * Regex escaped patterns like `\w` need to be escaped again (i.e. `\\\\w`) to be interpreted by weechat.
-* Consider editing the [word_chars_highlight](https://weechat.org/files/doc/stable/weechat_user.en.html#option_weechat.look.word_chars_highlight) option to `"!\u00A0,_,alnum"` to follow naming convention, so strings such as `-WeeChat-` will match correctly in regex word boundaries.
+* weechat sets word boundaries in [word_chars_highlight](https://weechat.org/files/doc/stable/weechat_user.en.html#option_weechat.look.word_chars_highlight), so consider editing it to `"!\u00A0"` for strings such as `-WeeChat-` to match in regex word boundaries.
+* Message colors are removed in order to match and colorize the strings correctly.
 
 ```
-/trigger addreplace colorize_hl_regex line * "${highlight}" "/\\\\b(weechat)\\\\b/${color:yellow,blue}${re:0}${color:reset}/message"
+/trigger addreplace colorize_hl_regex line * "${highlight}" "/.+/${tg_message_nocolor}/message /\\\\b(weechat)\\\\b/${color:yellow,blue}${re:0}${color:reset}/message"
 ```
 
 ## React to incoming messages
