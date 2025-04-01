@@ -125,3 +125,15 @@ Focuses other window instead of the current line like `/window merge`.
 ```
 /alias add statusclose /allpv -include=*status /buffer close
 ```
+
+#### Silence a buffer for a given period (no more notifications in hotlist)
+
+```
+/alias add silence /mute /buffer notify none;/wait $1 /mute /buffer notify all
+```
+
+Then for example on an IRC channel:
+
+```
+/silence 1h
+```
