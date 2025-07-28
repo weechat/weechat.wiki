@@ -244,3 +244,33 @@ For WeeChat ≥ 3.2 (less CPU usage!):
 ```
 /set plugins.var.python.text_item.my_spell_dict "!all|buffer_switch ${if:${eval:${spell.dict.${buffer.full_name}}}!=''?${if:${eval:${spell.check.enabled}}==1?${color:yellow}${eval:${spell.dict.${buffer.full_name}}}:${color:238}${eval:${spell.dict.${buffer.full_name}}}}:}"
 ```
+
+### Shell script to save WeeChat `*.upgrade` files
+_**NOTE:** This script was tested only on Ubuntu 22.04 and newer. Edit the commands/paths according to your distro and installation_
+1. Save the script below on your user home and name it **weechatsave**
+2. Make it executable with `chmod +x weechatsave`
+3. Add `0 * * * * /home/$USER/weechatsave >/dev/null 2>&1` to your crontab (replace `$USER` with your shell username) so it saves the `*.upgrade` files every hour
+4. Enjoy!
+
+```bash
+#!/usr/bin/env bash
+
+uUID=$(id -u)
+export XDG_RUNTIME_DIR="/run/user/$uUID/weechat"
+LOG="/tmp/weechat-cron.log"
+
+# Find the FIFO that matches weechat_fifo*
+FIFO=$(find "$XDG_RUNTIME_DIR" -maxdepth 1 -type p -name 'weechat_fifo*' | head -n 1)
+
+{
+  date
+  if [[ -n "$FIFO" && -p "$FIFO" ]]; then
+      echo "Found FIFO: $FIFO"
+      echo "Sending commands..."
+      printf "*/save\n*/upgrade -save\n" > "$FIFO"
+  else
+      echo "FIFO not found or invalid."
+  fi
+  echo "---"
+} >> "$LOG" 2>&1
+```
