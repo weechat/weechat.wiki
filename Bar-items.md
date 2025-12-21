@@ -54,3 +54,11 @@ If you are using an older WeeChat Version, you will have to use the text_item.py
 /item addreplace my_mouse "" "${if:${info:mouse}?${color:yellow}:${color:243}}M"
 /trigger addreplace my_mouse_refresh_for_item signal "mouse_*" "" "" "/item refresh my_mouse" "ok" "none" 
 ```
+
+#### Create an Item to show the Lag indicator with one decimal place 
+
+```
+/item add lag_2dig "" "${plugins.var.lag}"
+/trigger addreplace lag timer "1000;0;0" "" "" "/python eval weechat.command('','/mute /eval /set plugins.var.lag ${if:${lag}?Lag ${color:${irc.color.item_lag_finished}}${cut:3,,${lag}}:\"\"}')"
+/trigger add lag_refresh_item timer "1000;60" "" "" "/item refresh lag_2dig"
+```
