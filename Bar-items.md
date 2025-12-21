@@ -48,14 +48,14 @@ If you are using an older WeeChat Version, you will have to use the text_item.py
 /trigger addreplace temp_refresh_item timer "600000;60" "" "" "/item refresh temp" "ok" "none"
 ```
 
-#### Create an Item to show mouse status (yellow = enabled / dimmed = disabled) (WeeChat ≥4.2.0)
+#### Create an Item to show mouse status (yellow = enabled / dimmed = disabled) (WeeChat ≥4.2.0) (item name: my_mouse)
 
 ```
 /item addreplace my_mouse "" "${if:${info:mouse}?${color:yellow}:${color:243}}M"
 /trigger addreplace my_mouse_refresh_for_item signal "mouse_*" "" "" "/item refresh my_mouse" "ok" "none" 
 ```
 
-#### Create an Item to show the Lag indicator with one decimal place 
+#### Create an Item to show the Lag indicator with one decimal place (item name: lag_2dig)
 
 ```
 /item add lag_2dig "" "${plugins.var.lag}"
