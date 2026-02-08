@@ -416,6 +416,12 @@ The above can be made generic using /alias like in the first example. irc_in_* i
 /trigger add apostrophe modifier "input_text_for_buffer;input_text_display" "${tg_string} !~ ^/"  "/([a-zA-Z])'([a-zA-Z])/${re:1}’${re:2}/"
 ```
 
+#### Replace three consecutive periods with unicode Horizontal Ellipsis character in both display and output
+
+```
+/trigger add triple_period modifier "input_text_for_buffer;input_text_display" "${tg_string} !~ ^/"  "/\.\.\./…/"
+```
+
 ## Display
 
 #### Toggle time display on buffer, like [toggle_time.py][]
