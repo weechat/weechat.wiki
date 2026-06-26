@@ -1,6 +1,6 @@
 **IMPORTANT**: all these items require WeeChat ≥ 3.6.
 
-If you are using an older WeeChat Version, you will have to use the text_item.py script to create customise Items.
+If you are using an older WeeChat Version, you will have to use the text_item.py script to create customise Items. You will have to add the "item name" to a bar you like, eg /fset weechat.bar.status.items "item_name"
 
 #### Create an indicator for global filter, filter per buffer and shows if smart_filter is enabled or not (item name: filter_item)
 
