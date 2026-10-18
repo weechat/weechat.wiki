@@ -544,6 +544,16 @@ Similar to script [zerotab.py][], this will complete the last nickname who sent 
 
 The second one is for inserting the value of localvar `last_nick` to input bar.
 
+With WeeChat ≥ 5.0.0 (command `/input` has option `insert_raw`):
+
+```
+/trigger add complete_last_nick command_run "/input complete_next"
+/trigger set complete_last_nick conditions ${type} == channel && ${buffer.input_buffer_length} == 0 && ${last_nick}
+/trigger set complete_last_nick command /input insert_raw ${last_nick}
+```
+
+With WeeChat < 5.0.0:
+
 ```
 /trigger add complete_last_nick command_run "/input complete_next"
 /trigger set complete_last_nick conditions ${type} == channel && ${buffer.input_buffer_length} == 0 && ${last_nick}
