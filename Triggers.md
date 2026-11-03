@@ -790,6 +790,8 @@ To run the command `/upgrade -quit` when SIGTERM is received by WeeChat:
 
 #### Jump to buffer with command: /\<nn\>
 
+For WeeChat < 5.0.0 (builtin in WeeChat ≥ 5.0.0):
+
 ```
 /trigger add numberjump modifier "2000|input_text_for_buffer" "${tg_string} =~ ^/[0-9]+$" "=\/([0-9]+)=/buffer *${re:1}=" "" "" "none"
 ```
