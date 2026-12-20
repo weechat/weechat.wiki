@@ -390,6 +390,17 @@ The above can be made generic using /alias like in the first example. irc_in_* i
 /trigger add quakenet_undernet_pm signal quakenet,irc_in_privmsg;undernet,irc_in_privmsg "${host} !~ (users.quakenet.org|users.undernet.org|znc@znc.in) && ${channel} == ${info:irc_nick,${server}}" "" "/msg -server ${server} ${nick} Please set the umode +x to chat with me.;/quote -server ${server} silence +${host}" "ok"
 ```
 
+#### Collects join/part/quit messages from all channels in a dedicated buffer (ignoring your own nick)
+
+```
+/trigger add jointpartbuffer print "*;irc_join,irc_part,irc_quit" "${tg_tag_nick} != ${buffer.local_variables.nick}" "" "/buffer add joinpart;/print -buffer core.joinpart ${buffer.short_name}\\t${tg_prefix}${tg_message}" "ok" "none"
+```
+#### Shows the latest three join/part/quit messages from all channels in a bar (ignoring your own nick)
+
+```
+/trigger addreplace jointpartbar print "*;irc_join,irc_part,irc_quit" "${tg_tag_nick} != ${buffer.local_variables.nick}" "" "/mute /unset plugins.var.jp${if:${plugins.var.jp_pid}==${info:pid}?0:1};/mute /unset plugins.var.jp${if:${plugins.var.jp_pid}==${info:pid}?0:2};/mute /set plugins.var.jp_pid ${info:pid};/mute /set plugins.var.jp3 '${plugins.var.jp2}';/mute /set plugins.var.jp2 '${plugins.var.jp1}';/mute /set plugins.var.jp1 '${date:%d.%m.%Y %H:%M:%S} ${buffer.short_name} ${tg_prefix} ${tg_message}';/mute /item add joinpart '' '${raw:${plugins.var.jp3}${\n}${plugins.var.jp2}${\n}${plugins.var.jp1}}';/mute /bar add joinpart root,${raw:${plugins.var.jp_pid}==${info:pid}} top 3 1 joinpart;/mute /set weechat.bar.joinpart.filling_top_bottom vertical;/item refresh joinpart;/mute /bar hide joinpart;/mute /bar show joinpart"
+```
+
 ## Modify outgoing messages
 
 #### Replace outgoing IRC messages, like text_replace.py
